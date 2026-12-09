@@ -1,0 +1,40 @@
+---
+import Markdown from "@components/misc/Markdown.astro";
+import { getEntry, render } from "astro:content";
+import friends from "../data/friends.json";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { url } from "../utils/url-utils";
+
+const friendsPost = await getEntry("spec", "friends");
+
+if (!friendsPost) {
+	throw new Error("Friends page content not found");
+}
+
+const { Content } = await render(friendsPost);
+---
+
+<MainGridLayout title="友链" description="朋友们的博客链接" lang="zh_CN">
+    <meta slot="head" name="referrer" content="no-referrer" />
+    <section class="card-base px-6 sm:px-9 py-6" aria-label="友链">
+        <Markdown class="mt-2">
+            <Content />
+        </Markdown>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6" data-pagefind-body>
+            {friends.map((friend) => (
+                <li class="min-w-0">
+                    <a href={friend.url} target="_blank" rel="noopener noreferrer"
+                       class="flex items-center gap-4 h-full p-4 rounded-xl bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-regular-bg-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] transition">
+                        <img src={url(friend.avatar)} alt={`${friend.name} 的头像`}
+                             width="64" height="64" loading="lazy"
+                             class="w-16 h-16 shrink-0 rounded-full object-cover" />
+                        <div class="min-w-0 [overflow-wrap:anywhere]">
+                            <span class="block font-bold text-lg text-[var(--primary)]">{friend.name}</span>
+                            <p class="text-sm text-75 mt-1">{friend.introduction}</p>
+                        </div>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </section>
+</MainGridLayout>

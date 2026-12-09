@@ -1,11 +1,6 @@
 import postcssImport from 'postcss-import';
-import postcssNesting from 'tailwindcss/nesting/index.js';
-import tailwindcss from 'tailwindcss';
 
 export default {
-    plugins: {
-        'postcss-import': postcssImport,          // to combine multiple css files
-        'tailwindcss/nesting': postcssNesting,
-        tailwindcss: tailwindcss,
-    }
+    // Astro's Tailwind integration adds nesting, Tailwind and Autoprefixer after imports.
+    plugins: [postcssImport()]
 };

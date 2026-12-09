@@ -29,9 +29,13 @@ const isPublic = src.startsWith("/");
 // biome-ignore lint/suspicious/noImplicitAnyLet: <check later>
 let img;
 if (isLocal) {
-	const files = import.meta.glob<ImageMetadata>("../../**", {
-		import: "default",
-	});
+	// A broad glob also compiles unrelated CSS without its shared classes.
+	const files = import.meta.glob<ImageMetadata>(
+		"../../**/*.{avif,gif,jpeg,jpg,png,svg,tiff,webp}",
+		{
+			import: "default",
+		},
+	);
 	let normalizedPath = path
 		.normalize(path.join("../../", basePath, src))
 		.replace(/\\/g, "/");

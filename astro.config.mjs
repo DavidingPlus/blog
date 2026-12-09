@@ -77,6 +77,7 @@ export default defineConfig({
 				},
 			},
 			styleOverrides: {
+				codeFontFamily: "'Source Code Pro', Consolas, Menlo, Monaco, 'Courier New', monospace",
 				codeBackground: "var(--codeblock-bg)",
 				borderRadius: "0.75rem",
 				borderColor: "none",

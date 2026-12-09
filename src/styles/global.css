@@ -1,0 +1,15 @@
+/* Resolve shared @apply classes in one compilation, before Tailwind runs. */
+@import "./main.css";
+@import "./markdown.css";
+@import "./scrollbar.css";
+@import "./transition.css";
+@import "./photoswipe.css";
+@import "./expressive-code.css";
+
+#banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 30%);
+    pointer-events: none;
+}

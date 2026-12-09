@@ -1,0 +1,22 @@
+---
+import photos from "../data/gallery.json";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+---
+
+<MainGridLayout title="相册" description="相册，共 12 张图片" lang="zh_CN">
+    <meta slot="head" name="referrer" content="no-referrer" />
+    <section class="card-base px-6 sm:px-9 py-6" aria-labelledby="gallery-title" data-pagefind-body>
+        <h1 id="gallery-title" class="text-3xl font-bold text-90 mt-2 mb-6">相册</h1>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            {photos.map((photo, index) => (
+                <li class="min-w-0">
+                    <a href={photo} class="gallery-photo block aspect-[4/3] overflow-hidden rounded-xl cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
+                       aria-label={`放大查看相册图片 ${index + 1}`}>
+                        <img src={photo} alt={`相册图片 ${index + 1}`} loading="lazy" decoding="async"
+                             referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </section>
+</MainGridLayout>

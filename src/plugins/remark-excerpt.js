@@ -5,7 +5,8 @@ import { toString } from "mdast-util-to-string";
 export function remarkExcerpt() {
 	return (tree, { data }) => {
 		const moreIndex = tree.children.findIndex(
-			(node) => node.type === "html" && /^<!--\s*more\s*-->$/.test(node.value.trim()),
+			(node) =>
+				node.type === "html" && /^<!--\s*more\s*-->$/.test(node.value.trim()),
 		);
 		if (moreIndex >= 0) {
 			data.astro.frontmatter.excerpt = tree.children

@@ -40,6 +40,7 @@ export type SiteConfig = {
 
 export type Favicon = {
 	src: string;
+	rel?: "icon" | "apple-touch-icon";
 	theme?: "light" | "dark";
 	sizes?: string;
 };

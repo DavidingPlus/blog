@@ -1,6 +1,6 @@
 # 内容迁移记录
 
-已完成旧博客的 38 篇文章，以及关于、友链、相册、QQ、微信和 404 页的内容迁移。旧仓库只读，未修改。用户已确认相册验证完成；本批 QQ、微信和 404 页的验证结果及边界见文末。
+已完成旧博客的 38 篇文章，以及关于、友链、相册、QQ、微信、404 页和站点身份与侧栏配置的迁移。旧仓库只读，未修改。用户已确认相册验证完成；各批验证结果及边界见对应章节。
 
 ## 转换规则
 
@@ -187,3 +187,32 @@
 - 不存在的目录路径（含多级目录、带末尾斜杠）和 `.html` 路径均返回 HTTP 404 与迁入的自定义文案。无扩展名且不带末尾斜杠的路径返回 HTTP 404，但显示 Astro 的 `trailingSlash: always` 诊断页；这是本地预览行为，生产部署仍需单独验证。
 
 验证边界：后续尝试通过已有 Edge 窗口进行浏览器验证时，工具因无法确认当前浏览器 URL 是否允许访问而终止，未能实际检查页面。桌面和手机外观、页面切换、图片放大及实际扫码仍未验证；未验证生产部署服务器的 404 路由。站点身份、全局外观、评论及部署继续留待后续。
+
+## 站点身份与侧栏配置（2026-12-09）
+
+### 迁移范围与来源
+
+来源仓库仍为 `D:/Workspace/blog/`，只读使用。
+
+| 旧站来源 | 新站配置或文件 |
+|---|---|
+| `_config.yml` 的 `title`、`author`、`language` | `src/config.ts`：标题 `DavidingPlus's Blog`，昵称 `DavidingPlus`，语言适配为 Fuwari 的 `zh_CN` |
+| `themes/stun/_config.yml` 的 `header.banner.subtitle`、`author.motto` | 站点副标题 `🕊️ world peace`、侧栏简介 `Self-discipline is key in life.`；旧站根配置的副标题和描述为空，沿用主题中的现有文案 |
+| 主题配置的 `social` | 按旧顺序迁移 GitHub、QQ、微信、邮箱：`https://github.com/DavidingPlus`、`/qq/`、`/wechat/`、`mailto:davidingplus@qq.com` |
+| `source/assets/android-chrome-512x512.webp` | `public/assets/` 同名头像，保持原始路径及 512×512 尺寸 |
+| `source/assets/favicon-16x16.webp`、`favicon-32x32.webp`、`apple-touch-icon.webp`，`source/favicon.ico` | 复制到 `public` 下对应路径；分别声明 16×16、32×32 图标、180×180 Apple Touch 图标及 ICO 图标 |
+
+- 顶部导航的 GitHub 地址改为个人主页；侧栏 QQ、微信入口接入已迁入的页面，图标复用现有 Font Awesome 图标集。
+- `Favicon` 配置增加可选的 `rel`，布局按该值输出 Apple Touch 图标；未设置时仍输出 `rel="icon"`。本批图标在浅色、深色模式下共用。
+- 本批沿用现有组件和外观。域名仍为 `astro.config.mjs` 中的示例地址 `https://fuwari.vercel.app/`，随部署阶段处理；全局外观、评论及部署配置留待后续。
+
+### 本批验证结果
+
+- `pnpm check`：60 个文件，0 错误、0 警告、0 提示。
+- `pnpm build`：首次构建通过，共生成 50 页；Pagefind 按 `zh-cn` 索引 44 页。保留已有 Mermaid 较大分块提示；Pagefind 提示不支持该语言的词干匹配，但搜索仍可用。
+- 逐一检查全部 50 个 HTML：页面标题、作者、中文语言、中文导航、头像、简介、四个社交入口及图标、四条 favicon 声明均符合配置；顶部与侧栏 GitHub 地址均已替换，不再出现示例昵称和副标题。
+- 首页、QQ、微信、归档和关于页在预览服务中均返回 HTTP 200；首页引用的 5 个样式表均返回 HTTP 200 和 CSS 内容。
+- 头像及四个图标文件在旧仓库、`public`、`dist` 和 HTTP 响应之间逐字节一致，图片响应类型正确；Sharp 确认四张 WebP 的格式及尺寸与声明一致。
+- 本次构建未复现此前的 Tailwind `@apply link` 错误，未据此认定异常已修复，部署前仍需定位。
+
+验证边界：当前工具环境没有可用的网页浏览器（内置浏览器不可用，浏览器清单仅有无标签页的 MCP Apps），未完成桌面、手机、主题切换与点击入口的浏览器检查，也未实际扫码或调用邮箱客户端。域名、RSS/sitemap 的正式地址及生产部署仍待后续配置与验证。

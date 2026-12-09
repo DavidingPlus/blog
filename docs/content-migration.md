@@ -1,0 +1,93 @@
+# 内容迁移记录
+
+本阶段仅迁移旧博客的 38 篇文章，清理模板文章和示例关于页；关于、友链、相册、联系方式等独立页面留待下一阶段。旧仓库只读，未修改。
+
+## 转换规则
+
+- 来源：`D:/Workspace/blog/source/_posts/`；目标：`src/content/posts/`，保留原目录结构。
+- `title`、`updated` 保留，`date` 改为 `published`；沿用原 YAML 日期文本，未推定新时区。
+- `abbrlink` 改为 Astro 的 `slug`，新地址为 `/posts/<abbrlink>/`。旧 `.html` 地址的部署重定向不在本阶段。
+- 多级 `categories` 以 ` / ` 合并为 `category`；原文无标签，保留空标签。
+- `lang: zh_CN` 标记文章语言，所有文章为正式文章。
+- 保留《合迅科技 实习感悟》的 `top: 1` 原始记录，当前框架仍按发布时间排序，置顶功能待后续处理。
+- 保留 `<!-- more -->`，摘要提取支持旧分隔符；数学公式使用当前已有 KaTeX；Mermaid 按需加载并适配 Swup 页面切换。
+- KaTeX 沿用旧站 `strict: false` 的设置；代码高亮保留原围栏标签，增加 `C++`、`assembly`、`dtd` 的别名，未内置语法的 `kconfig` 显示为纯文本。
+- CDN 图片保持原地址及原始缩放样式，不批量下载。
+
+## 内部链接修正
+
+旧仓库提交 `f5f31ce` 的重命名记录确认以下历史编号对应关系：
+
+| 历史编号 | 当前编号 | 文章 |
+|---|---|---|
+| b9598422 | fe75e45c | 计算机网络 期末复习 |
+| 9e44c3b9 | 6fbfe9af | UNIX 环境高级编程 |
+| 2adb5565 | ff333d31 | 牛客 Linux |
+
+正文内的旧文章链接已统一为新站内地址；课题研究的分类链接改为 `/archive/?category=实习 / 合迅科技 / 课题研究`（实际 URL 已编码）。
+
+## 待补资源
+
+《计算机高级图形学 期末复习》中以下 3 张透视投影图片在旧仓库、构建目录及 Git 历史中未找到，本地 `study-notes`、`study-note-resources` 也未找到同名文件。按文件日期推测的 CDN `/images/2025/11/22/` 路径经 HEAD 请求返回 404。
+
+- `image-20251122164955611.png`
+- `image-20251122165002544.png`
+- `image-20251122165008461.png`
+
+原始 `<img>` 引用保留在文章注释中，并显示待补说明，避免呈现损坏图片或伪造内容。需要原文件后才能恢复这 3 张图。
+
+## 文章地址映射
+
+| 原相对路径 | 新地址 |
+|---|---|
+| 一些技巧/tips.md | `/posts/642c4108/` |
+| 一些技巧/使用 git.md | `/posts/13ca1b18/` |
+| 一些技巧/搭建自己的 teamspeak 服务器.md | `/posts/eb8579d8/` |
+| 一些技巧/搭建自己的博客.md | `/posts/8cbc2e0b/` |
+| 一些技巧/编译缓存工具 CCache 介绍与基本使用.md | `/posts/2f8a8633/` |
+| 为了工作/Cpp/C++ 20 高级编程.md | `/posts/dc6df7d2/` |
+| 为了工作/Cpp/C++ Primer.md | `/posts/d23e5b67/` |
+| 为了工作/Cpp/侯捷老师 C++ 课程.md | `/posts/2abc6e08/` |
+| 为了工作/Linux/内核层/Block Device Drivers.md | `/posts/69869e7f/` |
+| 为了工作/Linux/内核层/F2FS 文件系统.md | `/posts/257909f0/` |
+| 为了工作/Linux/内核层/Linux 设备驱动开发详解.md | `/posts/484892ff/` |
+| 为了工作/Linux/内核层/Rtems Source Code.md | `/posts/4936fe45/` |
+| 为了工作/Linux/内核层/Virtual Filesystem.md | `/posts/68b0f3fd/` |
+| 为了工作/Linux/用户层/TCP IP 网络编程.md | `/posts/c5690fb7/` |
+| 为了工作/Linux/用户层/UNIX 环境高级编程.md | `/posts/6fbfe9af/` |
+| 为了工作/Linux/用户层/牛客 Linux.md | `/posts/ff333d31/` |
+| 实习/合迅科技/实习感悟/实习感悟.md | `/posts/3277d86d/` |
+| 实习/合迅科技/工作日志/实习工作记录.md | `/posts/c14bed45/` |
+| 实习/合迅科技/课题研究/LDir 和 LFileInfo 的语义和设计.md | `/posts/fceabd3a/` |
+| 实习/合迅科技/课题研究/Qt Graphics View Framework 预研.md | `/posts/e2c22a62/` |
+| 实习/合迅科技/课题研究/使用 Woboq CodeBrowser 搭建源代码网站.md | `/posts/a98e1d5b/` |
+| 实习/合迅科技/课题研究/在 X11 下使用 cairo 引擎绘制图形.md | `/posts/70513923/` |
+| 实习/合迅科技/课题研究/标准库 string 的 sso 优化对 LVector 插入影响的探究.md | `/posts/6cd9fef5/` |
+| 实验室/本科/实验室工作记录.md | `/posts/a73bc3b6/` |
+| 校内课程/操作系统/操作系统 PV 程序题.md | `/posts/cc15ddd9/` |
+| 校内课程/操作系统/操作系统 期末复习.md | `/posts/4e49f4fa/` |
+| 校内课程/操作系统/操作系统 简答题.md | `/posts/a53d022b/` |
+| 校内课程/数据库/数据库 期末复习.md | `/posts/27483ebb/` |
+| 校内课程/智能控制/智能控制 期末复习.md | `/posts/4966c01c/` |
+| 校内课程/毛概/毛概 易混淆知识点和大题总结.md | `/posts/534a5aee/` |
+| 校内课程/毛概/毛概 期末复习.md | `/posts/93794ec/` |
+| 校内课程/计算机组成原理/计算机组成原理 期末复习.md | `/posts/46678564/` |
+| 校内课程/计算机组成原理/计算机组成原理 汇编部分.md | `/posts/9ef2b034/` |
+| 校内课程/计算机网络/计算机网络 期末复习.md | `/posts/fe75e45c/` |
+| 校内课程/计算机高级图形学/计算机高级图形学 期末复习.md | `/posts/1b712153/` |
+| 校内课程/马原/马原 易混淆知识点和大题总结.md | `/posts/4d3414b8/` |
+| 校内课程/马原/马原 期末复习.md | `/posts/e27863b7/` |
+| 论文阅读/TeRM：Extending RDMA-Attached Memory with SSD.md | `/posts/2d325f6a/` |
+
+## 验证结果
+
+- 逐篇核对 38 篇文章的标题、发布时间、更新时间、短链接和分类；34 篇正文完全相同，其余 4 篇只修改站内链接或标注缺失图片。
+- 2359 处 CDN 图片引用和 16 段 Mermaid 源码保持不变。
+- `node --test scripts/markdown-compat.test.mjs`：3 项通过，覆盖摘要边界、首段回退及图表源码转义。
+- `pnpm build`：通过，生成 38 个文章页面、共 45 个页面；Pagefind 索引 39 页（含关于页占位内容）。
+- 检查最终生成的 38 个文章 HTML：站内路径、页内锚点及本地图片引用均有目标；16 个图表容器和 38 个数学公式元素已生成，无 KaTeX 解析错误。
+- Edge 中抽查 Rtems 文章，确认正文、日期、分类、代码块和流程图正常显示。未逐图核对全部 16 张图的布局，也未完成 Swup 导航的浏览器回归。
+- `pnpm check`：仍有 2 个类型错误和 1 个未使用变量提示。使用 `git archive HEAD` 提取迁移前源码，在相同依赖环境下检查，复现完全相同的结果：`Navbar.astro:54` 的 `client:only` 属性类型，以及 `archive.astro:12` 的分类可空类型。未扩大本阶段范围修改这两处。
+- 构建保留 Mermaid 依赖的较大分块提示；图表库仅在页面包含图表时动态加载。未调整打包策略。
+
+验证边界：未逐一探测 CDN 和外部链接可用性，3 张缺失原图仍待补齐；站点身份、域名、独立页面、旧地址部署重定向及置顶功能留待后续阶段。

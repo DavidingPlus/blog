@@ -1,4 +1,12 @@
 .custom-md {
+    pre.mermaid {
+        /* Keep arrows readable in both site themes without changing the diagram source. */
+        background: white;
+        border-radius: 0.5rem;
+        overflow-x: auto;
+        text-align: center;
+    }
+
     h1 {
         @apply text-3xl;
     }

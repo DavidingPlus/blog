@@ -1,5 +1,5 @@
 ---
-import BackToTop from "@components/control/BackToTop.astro";
+import PageScroll from "@components/control/PageScroll.astro";
 import Footer from "@components/Footer.astro";
 import Navbar from "@components/Navbar.astro";
 import SideBar from "@components/widget/SideBar.astro";
@@ -97,10 +97,9 @@ const mainPanelTop = siteConfig.banner.enable
                 <Footer></Footer>
             </div>
         </div>
-
-        <BackToTop></BackToTop>
     </div>
 </div>
+<PageScroll />
 
 <!-- The things that should be under the banner, only the TOC for now -->
 <div class="absolute w-full z-0 hidden 2xl:block">

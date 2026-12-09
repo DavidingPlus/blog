@@ -1,0 +1,70 @@
+---
+import { Icon } from "astro-icon/components";
+
+const buttonClass = "btn-card pointer-events-auto h-11 w-11 rounded-xl text-2xl text-[var(--primary)] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]";
+---
+
+<div class="pointer-events-none fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex flex-col gap-2">
+    <button id="scroll-to-top" type="button" aria-label="回到顶部" title="回到顶部" class={buttonClass}>
+        <Icon name="material-symbols:keyboard-arrow-up-rounded" aria-hidden="true" />
+    </button>
+    <button id="scroll-to-bottom" type="button" aria-label="跳到底部" title="跳到底部" class={buttonClass}>
+        <Icon name="material-symbols:keyboard-arrow-down-rounded" aria-hidden="true" />
+    </button>
+</div>
+
+<script>
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const grid = document.getElementById("main-grid");
+    const topButton = document.getElementById("scroll-to-top");
+    const bottomButton = document.getElementById("scroll-to-bottom");
+    const page = document.documentElement;
+    let bottomTarget: number | undefined;
+
+    function bottomPosition() {
+        return page.scrollHeight - page.clientHeight;
+    }
+
+    function followBottom() {
+        if (bottomTarget === undefined) return;
+
+        const nextTarget = bottomPosition();
+        if (nextTarget !== bottomTarget) {
+            bottomTarget = nextTarget;
+            window.scrollTo({ top: nextTarget, behavior: "instant" });
+        }
+    }
+
+    const observer = new ResizeObserver(followBottom);
+
+    function stopFollowing() {
+        bottomTarget = undefined;
+        observer.disconnect();
+    }
+
+    bottomButton?.addEventListener("click", () => {
+        bottomTarget = bottomPosition();
+        window.scrollTo({ top: bottomTarget, behavior: reducedMotion.matches ? "instant" : "smooth" });
+        // The grid is absolutely positioned, so the body may not resize as its content grows.
+        if (grid) observer.observe(grid);
+        observer.observe(page);
+    });
+
+    topButton?.addEventListener("click", () => {
+        stopFollowing();
+        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+    });
+
+    window.addEventListener("resize", followBottom);
+    window.addEventListener("wheel", stopFollowing, { passive: true });
+    window.addEventListener("touchmove", stopFollowing, { passive: true });
+    window.addEventListener("pointerdown", (event) => {
+        if (event.target instanceof Node && !bottomButton?.contains(event.target)) stopFollowing();
+    });
+    window.addEventListener("keydown", (event) => {
+        if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+            stopFollowing();
+        }
+    });
+    document.addEventListener("swup:visit:start", stopFollowing);
+</script>

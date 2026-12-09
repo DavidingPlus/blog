@@ -418,6 +418,17 @@ const setup = () => {
 
 		// increase the page height during page transition to prevent the scrolling animation from jumping
 		const heightExtend = document.getElementById('page-height-extend')
+	window.swup.hooks.before('scroll:anchor', (
+		visit: { trigger: { el?: Element }, scroll: { animate: boolean } },
+		{ hash }: { hash: string },
+	) => {
+		if (!visit.trigger.el?.closest('#toc')) return;
+
+		const heading: Element | null = window.swup.getAnchorElement(hash);
+		if (heading && Math.abs(heading.getBoundingClientRect().top) > 2 * window.innerHeight) {
+			visit.scroll.animate = false;
+		}
+	});
 		if (heightExtend) {
 			heightExtend.classList.remove('hidden')
 		}
@@ -456,19 +467,10 @@ if (window?.swup?.hooks) {
 	document.addEventListener('swup:enable', setup)
 }
 
-let backToTopBtn = document.getElementById('back-to-top-btn');
 let toc = document.getElementById('toc-wrapper');
 let navbar = document.getElementById('navbar-wrapper')
 function scrollFunction() {
 	let bannerHeight = window.innerHeight * (BANNER_HEIGHT / 100)
-
-	if (backToTopBtn) {
-		if (document.body.scrollTop > bannerHeight || document.documentElement.scrollTop > bannerHeight) {
-			backToTopBtn.classList.remove('hide')
-		} else {
-			backToTopBtn.classList.add('hide')
-		}
-	}
 
 	if (bannerEnabled && toc) {
 		if (document.body.scrollTop > bannerHeight || document.documentElement.scrollTop > bannerHeight) {

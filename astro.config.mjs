@@ -40,7 +40,13 @@ export default defineConfig({
 			// the default value `transition-` cause transition delay
 			// when the Tailwind class `transition-all` is used
 			containers: ["main", "#toc"],
-			smoothScrolling: true,
+			smoothScrolling: {
+				animateScroll: {
+					betweenPages: false,
+					samePageWithHash: true,
+					samePage: true,
+				},
+			},
 			cache: true,
 			preload: true,
 			accessibility: true,

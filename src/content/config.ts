@@ -10,6 +10,7 @@ const postsCollection = defineCollection({
 		image: z.string().optional().default(""),
 		category: z.string().optional().nullable().default(""),
 		lang: z.string().optional().default(""),
+		top: z.number().int().nonnegative().default(0),
 
 		/* For internal use */
 		prevTitle: z.string().default(""),

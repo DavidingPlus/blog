@@ -1,0 +1,15 @@
+---
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+// Match the full title Hexo used to create GitHub issues.
+const issueTerm = `${title} | DavidingPlus's Blog`;
+---
+
+<section class="card-base mt-4 min-w-0 px-3 py-6 sm:px-9" aria-labelledby="comments-title">
+    <h2 id="comments-title" class="mx-auto mb-4 max-w-[760px] text-xl font-bold text-90">评论</h2>
+    <div id="comments" class="mx-auto w-full max-w-[760px]"
+        data-issue-term={issueTerm}></div>
+</section>

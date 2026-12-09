@@ -1,7 +1,9 @@
 ---
 import path from "node:path";
+import Comments from "@components/misc/Comments.astro";
 import License from "@components/misc/License.astro";
 import Markdown from "@components/misc/Markdown.astro";
+import Reward from "@components/misc/Reward.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
@@ -47,11 +49,11 @@ const jsonLd = {
 <MainGridLayout banner={entry.data.image} title={entry.data.title} description={entry.data.description} lang={entry.data.lang} setOGTypeArticle={true} headings={headings}>
     <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
     <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
-        <div id="post-container" class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
+        <div id="post-container" data-counter-path={`/posts/${entry.slug}.html`} class:list={["card-base z-10 px-6 md:px-9 pt-6 pb-4 relative w-full ",
             {}
         ]}>
             <!-- word count and reading time -->
-            <div class="flex flex-row text-black/30 dark:text-white/30 gap-5 mb-3 transition onload-animation">
+            <div class="flex flex-row flex-wrap text-black/30 dark:text-white/30 gap-x-5 gap-y-2 mb-3 transition onload-animation">
                 <div class="flex flex-row items-center">
                     <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2">
                         <Icon name="material-symbols:notes-rounded"></Icon>
@@ -66,6 +68,7 @@ const jsonLd = {
                         {remarkPluginFrontmatter.minutes} {" " + i18n(remarkPluginFrontmatter.minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}
                     </div>
                 </div>
+                <div data-counter-group hidden class="text-sm self-center">阅读量 <span data-counter="page_pv"></span></div>
             </div>
 
             <!-- title -->
@@ -104,6 +107,11 @@ const jsonLd = {
                 <Content />
             </Markdown>
 
+            <div class="flex items-center gap-3 text-sm text-50 before:h-px before:flex-1 before:bg-[var(--line-divider)] after:h-px after:flex-1 after:bg-[var(--line-divider)]">
+                全文完
+            </div>
+            <Reward />
+
             {licenseConfig.enable && <License title={entry.data.title} slug={entry.slug} pubDate={entry.data.published} class="mb-6 rounded-xl license-container onload-animation"></License>}
 
         </div>
@@ -131,4 +139,5 @@ const jsonLd = {
         </a>
     </div>
 
+    <Comments title={entry.data.title} />
 </MainGridLayout>

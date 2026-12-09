@@ -4,6 +4,7 @@ import "../styles/variables.styl";
 import "../styles/markdown-extend.styl";
 
 import ConfigCarrier from "@components/ConfigCarrier.astro";
+import Live2D from "@components/widget/Live2D.astro";
 import { profileConfig, siteConfig } from "@/config";
 import {
 	AUTO_MODE,
@@ -152,9 +153,13 @@ const bannerOffset =
 		  data-overlayscrollbars-initialize
 	>
 		<div aria-hidden="true" class="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat dark:brightness-[.45]"
-			style={{ backgroundImage: `url('${url(siteConfig.background)}')` }}></div>
+			style={{ backgroundImage: `url('${siteConfig.background.startsWith("/") ? url(siteConfig.background) : siteConfig.background}')` }}></div>
+		<canvas id="canvas-nest" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 h-full w-full motion-reduce:hidden"></canvas>
+		<progress id="reading-progress" aria-label="文章阅读进度" max="1" value="0" hidden
+			class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 w-full appearance-none border-0 bg-transparent"></progress>
 		<ConfigCarrier></ConfigCarrier>
 		<slot />
+		<Live2D />
 
 		<!-- increase the page height during page transition to prevent the scrolling animation from jumping -->
 		<div id="page-height-extend" class="hidden h-[300vh]"></div>
@@ -167,6 +172,9 @@ const bannerOffset =
 	'banner-height': `${BANNER_HEIGHT}vh`,
 }}>
 @tailwind components;
+#reading-progress::-webkit-progress-bar { background: transparent; }
+#reading-progress::-webkit-progress-value { background: var(--primary); }
+#reading-progress::-moz-progress-bar { background: var(--primary); }
 @layer components {
 	.enable-banner.is-home #banner-wrapper {
 		@apply h-[var(--banner-height-home)] translate-y-[var(--banner-height-extend)]
@@ -198,6 +206,10 @@ const bannerOffset =
 
 <script>
 import 'overlayscrollbars/overlayscrollbars.css';
+import '../utils/comments';
+import '../utils/reading-progress';
+import '../utils/site-effects';
+import '../utils/visits';
 import {
 	OverlayScrollbars,
 	// ScrollbarsHidingPlugin,
@@ -406,6 +418,17 @@ const setup = () => {
 			navbar.classList.add('navbar-hidden')
 		}
 	})
+	window.swup.hooks.before('scroll:anchor', (
+		visit: { trigger: { el?: Element }, scroll: { animate: boolean } },
+		{ hash }: { hash: string },
+	) => {
+		if (!visit.trigger.el?.closest('#toc')) return;
+
+		const heading: Element | null = window.swup.getAnchorElement(hash);
+		if (heading && Math.abs(heading.getBoundingClientRect().top) > 2 * window.innerHeight) {
+			visit.scroll.animate = false;
+		}
+	});
 	window.swup.hooks.on('content:replace', initCustomScrollbar)
 	window.swup.hooks.on('visit:start', (visit: {to: {url: string}}) => {
 		// change banner height immediately when a link is clicked
@@ -418,17 +441,6 @@ const setup = () => {
 
 		// increase the page height during page transition to prevent the scrolling animation from jumping
 		const heightExtend = document.getElementById('page-height-extend')
-	window.swup.hooks.before('scroll:anchor', (
-		visit: { trigger: { el?: Element }, scroll: { animate: boolean } },
-		{ hash }: { hash: string },
-	) => {
-		if (!visit.trigger.el?.closest('#toc')) return;
-
-		const heading: Element | null = window.swup.getAnchorElement(hash);
-		if (heading && Math.abs(heading.getBoundingClientRect().top) > 2 * window.innerHeight) {
-			visit.scroll.animate = false;
-		}
-	});
 		if (heightExtend) {
 			heightExtend.classList.remove('hidden')
 		}

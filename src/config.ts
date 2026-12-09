@@ -7,6 +7,8 @@ import type {
 } from "./types/config";
 import { LinkPreset } from "./types/config";
 
+export const legacyAssetCdn = "https://cdn.jsdelivr.net/gh/DavidingPlus/blog@fd9b655e86308856b76266344179dc5441f56e24/source";
+
 export const siteConfig: SiteConfig = {
 	title: "DavidingPlus's Blog",
 	subtitle: "🕊️ world peace",
@@ -32,10 +34,10 @@ export const siteConfig: SiteConfig = {
 	},
 	favicon: [
 		{ src: "/favicon.ico" },
-		{ src: "/assets/favicon-16x16.webp", sizes: "16x16" },
-		{ src: "/assets/favicon-32x32.webp", sizes: "32x32" },
+		{ src: `${legacyAssetCdn}/assets/favicon-16x16.webp`, sizes: "16x16" },
+		{ src: `${legacyAssetCdn}/assets/favicon-32x32.webp`, sizes: "32x32" },
 		{
-			src: "/assets/apple-touch-icon.webp",
+			src: `${legacyAssetCdn}/assets/apple-touch-icon.webp`,
 			sizes: "180x180",
 			rel: "apple-touch-icon",
 		},
@@ -70,7 +72,7 @@ export const navBarConfig: NavBarConfig = {
 };
 
 export const profileConfig: ProfileConfig = {
-	avatar: "/assets/android-chrome-512x512.webp", // Relative to the /src directory. Relative to the /public directory if it starts with '/'
+	avatar: `${legacyAssetCdn}/assets/android-chrome-512x512.webp`,
 	name: "DavidingPlus",
 	bio: "Self-discipline is key in life.",
 	links: [

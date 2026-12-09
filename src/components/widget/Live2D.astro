@@ -1,0 +1,19 @@
+---
+// The legacy bundle rewrites document.head. Run it in its own document.
+const widget = `<!doctype html><meta charset="utf-8"><script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js';
+    script.onload = () => window.L2Dwidget.init({
+        model: { jsonPath: 'https://cdn.davidingplus.cn/files/vscode-live2d-model-library/wanko/wanko.model.json' },
+        display: { position: 'left', width: innerWidth, height: innerHeight },
+        mobile: { show: true },
+        log: false,
+    });
+    document.head.append(script);
+}
+</script>`;
+---
+
+<iframe id="live2d" srcdoc={widget} title="Live2D" sandbox="allow-scripts" aria-hidden="true" tabindex="-1"
+    class="pointer-events-none fixed bottom-0 left-0 z-[35] h-[290px] w-40 border-0 motion-reduce:hidden max-lg:absolute max-lg:bottom-auto max-lg:top-0 max-lg:h-[174px] max-lg:w-24"></iframe>

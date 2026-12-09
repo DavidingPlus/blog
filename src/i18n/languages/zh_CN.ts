@@ -7,7 +7,6 @@ export const zh_CN: Translation = {
 	[Key.archive]: "归档",
 	[Key.search]: "搜索",
 
-	[Key.tags]: "标签",
 	[Key.categories]: "分类",
 	[Key.recentPosts]: "最新文章",
 
@@ -15,7 +14,6 @@ export const zh_CN: Translation = {
 
 	[Key.untitled]: "无标题",
 	[Key.uncategorized]: "未分类",
-	[Key.noTags]: "无标签",
 
 	[Key.wordCount]: "字",
 	[Key.wordsCount]: "字",
@@ -30,7 +28,6 @@ export const zh_CN: Translation = {
 	[Key.darkMode]: "暗色",
 	[Key.systemMode]: "跟随系统",
 
-	[Key.more]: "更多",
 
 	[Key.author]: "作者",
 	[Key.publishedAt]: "发布于",

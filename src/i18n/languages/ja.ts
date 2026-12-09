@@ -7,7 +7,6 @@ export const ja: Translation = {
 	[Key.archive]: "Archive",
 	[Key.search]: "検索",
 
-	[Key.tags]: "タグ",
 	[Key.categories]: "カテゴリ",
 	[Key.recentPosts]: "最近の投稿",
 
@@ -15,7 +14,6 @@ export const ja: Translation = {
 
 	[Key.untitled]: "タイトルなし",
 	[Key.uncategorized]: "カテゴリなし",
-	[Key.noTags]: "タグなし",
 
 	[Key.wordCount]: "文字",
 	[Key.wordsCount]: "文字",
@@ -30,7 +28,6 @@ export const ja: Translation = {
 	[Key.darkMode]: "ダーク",
 	[Key.systemMode]: "システム",
 
-	[Key.more]: "もっと",
 
 	[Key.author]: "作者",
 	[Key.publishedAt]: "公開日",

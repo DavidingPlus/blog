@@ -1,0 +1,37 @@
+---
+import { Icon } from "astro-icon/components";
+import type { CategoryNode } from "../../utils/content-utils";
+import ButtonLink from "../control/ButtonLink.astro";
+
+interface Props {
+	node: CategoryNode;
+}
+
+const { label, count, category, children } = Astro.props.node;
+---
+
+<li>
+    {children.size ? (
+        <details>
+            <summary class="btn-plain flex min-h-9 cursor-pointer list-none gap-2 rounded-lg px-2 py-1 text-left [&::-webkit-details-marker]:hidden">
+                <span class="min-w-0 flex-1 break-words">{label}</span>
+                <Icon name="material-symbols:chevron-right-rounded" class="category-chevron shrink-0 text-lg text-[var(--primary)]" aria-hidden="true" />
+                <span class="shrink-0 px-1 text-xs tabular-nums text-50">{count}</span>
+            </summary>
+            <ul class="ml-4 border-l border-[var(--line-divider)] pl-2">
+                {category && (
+                    <li><ButtonLink url={category.url} badge={String(category.count)}>{label}</ButtonLink></li>
+                )}
+                {Array.from(children.values(), (node) => <Astro.self node={node} />)}
+            </ul>
+        </details>
+    ) : category && (
+        <ButtonLink url={category.url} badge={String(count)}>{label}</ButtonLink>
+    )}
+</li>
+
+<style>
+    details[open] > summary > .category-chevron {
+        transform: rotate(90deg);
+    }
+</style>

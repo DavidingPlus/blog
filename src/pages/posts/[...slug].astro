@@ -32,7 +32,6 @@ const jsonLd = {
 	"@type": "BlogPosting",
 	headline: entry.data.title,
 	description: entry.data.description || entry.data.title,
-	keywords: entry.data.tags,
 	author: {
 		"@type": "Person",
 		name: profileConfig.name,
@@ -89,7 +88,6 @@ const jsonLd = {
                         class="mb-5"
                         published={entry.data.published}
                         updated={entry.data.updated}
-                        tags={entry.data.tags}
                         category={entry.data.category}
                 ></PostMetadata>
                 {!entry.data.image && <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div>}

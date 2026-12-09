@@ -46,37 +46,37 @@ export async function getSortedPostsList(): Promise<PostForList[]> {
 
 	return sortedPostsList;
 }
-export type Tag = {
-	name: string;
-	count: number;
-};
-
-export async function getTagList(): Promise<Tag[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
-
-	const countMap: { [key: string]: number } = {};
-	allBlogPosts.forEach((post: { data: { tags: string[] } }) => {
-		post.data.tags.forEach((tag: string) => {
-			if (!countMap[tag]) countMap[tag] = 0;
-			countMap[tag]++;
-		});
-	});
-
-	// sort tags
-	const keys: string[] = Object.keys(countMap).sort((a, b) => {
-		return a.toLowerCase().localeCompare(b.toLowerCase());
-	});
-
-	return keys.map((key) => ({ name: key, count: countMap[key] }));
-}
-
 export type Category = {
 	name: string;
 	count: number;
 	url: string;
 };
+
+export type CategoryNode = {
+	label: string;
+	count: number;
+	category?: Category;
+	children: Map<string, CategoryNode>;
+};
+
+export async function getCategoryTree(): Promise<Map<string, CategoryNode>> {
+	const roots = new Map<string, CategoryNode>();
+	for (const category of await getCategoryList()) {
+		const labels = category.name.split(" / ");
+		let siblings = roots;
+		for (const [index, label] of labels.entries()) {
+			let node = siblings.get(label);
+			if (!node) {
+				node = { label, count: 0, children: new Map() };
+				siblings.set(label, node);
+			}
+			node.count += category.count;
+			if (index === labels.length - 1) node.category = category;
+			siblings = node.children;
+		}
+	}
+	return roots;
+}
 
 export async function getCategoryList(): Promise<Category[]> {
 	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {

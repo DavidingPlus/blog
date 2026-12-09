@@ -7,7 +7,6 @@ export const th: Translation = {
 	[Key.archive]: "คลัง",
 	[Key.search]: "ค้นหา",
 
-	[Key.tags]: "ป้ายกำกับ",
 	[Key.categories]: "หมวดหมู่",
 	[Key.recentPosts]: "โพสต์ล่าสุด",
 
@@ -15,7 +14,6 @@ export const th: Translation = {
 
 	[Key.untitled]: "ไม่ได้ตั้งชื่อ",
 	[Key.uncategorized]: "ไม่ได้จัดหมวดหมู่",
-	[Key.noTags]: "ไม่มีป้ายกำกับ",
 
 	[Key.wordCount]: "คำ",
 	[Key.wordsCount]: "คำ",
@@ -30,7 +28,6 @@ export const th: Translation = {
 	[Key.darkMode]: "มืด",
 	[Key.systemMode]: "ตามระบบ",
 
-	[Key.more]: "ดูเพิ่ม",
 
 	[Key.author]: "ผู้เขียน",
 	[Key.publishedAt]: "เผยแพร่เมื่อ",

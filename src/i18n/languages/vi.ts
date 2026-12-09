@@ -7,7 +7,6 @@ export const vi: Translation = {
 	[Key.archive]: "Kho bài",
 	[Key.search]: "Tìm kiếm",
 
-	[Key.tags]: "Thẻ",
 	[Key.categories]: "Danh mục",
 	[Key.recentPosts]: "Bài viết mới nhất",
 
@@ -15,7 +14,6 @@ export const vi: Translation = {
 
 	[Key.untitled]: "Không tiêu đề",
 	[Key.uncategorized]: "Chưa phân loại",
-	[Key.noTags]: "Chưa có thẻ",
 
 	[Key.wordCount]: "từ",
 	[Key.wordsCount]: "từ",
@@ -30,7 +28,6 @@ export const vi: Translation = {
 	[Key.darkMode]: "Tối",
 	[Key.systemMode]: "Hệ thống",
 
-	[Key.more]: "Thêm",
 
 	[Key.author]: "Tác giả",
 	[Key.publishedAt]: "Đăng vào lúc",

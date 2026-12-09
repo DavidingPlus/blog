@@ -7,7 +7,6 @@ export const id: Translation = {
 	[Key.archive]: "Arsip",
 	[Key.search]: "Cari",
 
-	[Key.tags]: "Tag",
 	[Key.categories]: "Kategori",
 	[Key.recentPosts]: "Postingan Terbaru",
 
@@ -15,7 +14,6 @@ export const id: Translation = {
 
 	[Key.untitled]: "Tanpa Judul",
 	[Key.uncategorized]: "Tanpa Kategori",
-	[Key.noTags]: "Tanpa Tag",
 
 	[Key.wordCount]: "kata",
 	[Key.wordsCount]: "kata",
@@ -30,7 +28,6 @@ export const id: Translation = {
 	[Key.darkMode]: "Gelap",
 	[Key.systemMode]: "Sistem",
 
-	[Key.more]: "Lainnya",
 
 	[Key.author]: "Penulis",
 	[Key.publishedAt]: "Diterbitkan pada",

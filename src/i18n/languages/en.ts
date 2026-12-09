@@ -7,7 +7,6 @@ export const en: Translation = {
 	[Key.archive]: "Archive",
 	[Key.search]: "Search",
 
-	[Key.tags]: "Tags",
 	[Key.categories]: "Categories",
 	[Key.recentPosts]: "Recent Posts",
 
@@ -15,7 +14,6 @@ export const en: Translation = {
 
 	[Key.untitled]: "Untitled",
 	[Key.uncategorized]: "Uncategorized",
-	[Key.noTags]: "No Tags",
 
 	[Key.wordCount]: "word",
 	[Key.wordsCount]: "words",
@@ -30,7 +28,6 @@ export const en: Translation = {
 	[Key.darkMode]: "Dark",
 	[Key.systemMode]: "System",
 
-	[Key.more]: "More",
 
 	[Key.author]: "Author",
 	[Key.publishedAt]: "Published at",

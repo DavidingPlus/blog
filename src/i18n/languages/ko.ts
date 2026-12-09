@@ -7,7 +7,6 @@ export const ko: Translation = {
 	[Key.archive]: "아카이브",
 	[Key.search]: "검색",
 
-	[Key.tags]: "태그",
 	[Key.categories]: "카테고리",
 	[Key.recentPosts]: "최근 게시물",
 
@@ -15,7 +14,6 @@ export const ko: Translation = {
 
 	[Key.untitled]: "제목 없음",
 	[Key.uncategorized]: "분류되지 않음",
-	[Key.noTags]: "태그 없음",
 
 	[Key.wordCount]: "단어",
 	[Key.wordsCount]: "단어",
@@ -30,7 +28,6 @@ export const ko: Translation = {
 	[Key.darkMode]: "어두운 모드",
 	[Key.systemMode]: "시스템 모드",
 
-	[Key.more]: "더 보기",
 
 	[Key.author]: "저자",
 	[Key.publishedAt]: "게시일",

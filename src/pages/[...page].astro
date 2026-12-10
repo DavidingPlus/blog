@@ -8,7 +8,9 @@ import { getSortedPosts } from "../utils/content-utils";
 
 export const getStaticPaths = (async ({ paginate }) => {
 	const allBlogPosts = await getSortedPosts();
-	allBlogPosts.sort((a, b) => b.data.top - a.data.top);
+	allBlogPosts.sort((a, b) =>
+		Number(b.data.top > 0) - Number(a.data.top > 0) || a.data.top - b.data.top,
+	);
 	return paginate(allBlogPosts, { pageSize: PAGE_SIZE });
 }) satisfies GetStaticPaths;
 // https://github.com/withastro/astro/issues/6507#issuecomment-1489916992

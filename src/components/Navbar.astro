@@ -25,7 +25,7 @@ let links: NavBarLink[] = navBarConfig.links.map(
     <div class:list={[
         className,
         "card-base !overflow-visible max-w-[var(--page-width)] h-[var(--navbar-height)] !rounded-t-none mx-auto flex items-center justify-between px-4"]}>
-        <a href={url('/')} aria-label={siteConfig.title} class="btn-plain scale-animation min-w-0 rounded-lg h-[3.25rem] px-2 sm:px-5 font-bold active:scale-95">
+        <a id="site-title-link" href={url('/')} aria-label={siteConfig.title} class="btn-plain scale-animation min-w-0 rounded-lg h-[3.25rem] px-2 sm:px-5 font-bold active:scale-95">
             <div class="flex min-w-0 flex-row text-[var(--primary)] items-center text-md">
                 <Icon name="material-symbols:home-outline-rounded" class="shrink-0 text-[1.75rem] mb-1 mr-2" />
                 <span class="truncate">{siteConfig.title}</span>

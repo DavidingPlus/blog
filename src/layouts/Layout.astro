@@ -420,8 +420,8 @@ function init() {
 init();
 
 const setup = () => {
-	const targetHomeContent = (visit: {to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {target?: string}}) => {
-		if (bannerEnabled && pathsEqual(visit.to.url, url('/')) && !visit.to.hash && !visit.history.popstate && !visit.scroll.target) {
+	const targetHomeContent = (visit: {trigger: {el?: Element}; to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {target?: string}}) => {
+		if (bannerEnabled && pathsEqual(visit.to.url, url('/')) && !visit.to.hash && !visit.history.popstate && !visit.scroll.target && !visit.trigger.el?.closest('#site-title-link')) {
 			visit.scroll.target = '#main-grid';
 		}
 	};

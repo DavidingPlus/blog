@@ -53,7 +53,7 @@ const buttonClass =
 
     topButton?.addEventListener("click", () => {
         stopFollowing();
-        window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+        grid?.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
     });
 
     window.addEventListener("resize", followBottom);

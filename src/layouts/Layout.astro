@@ -188,7 +188,7 @@ const bannerOffset =
 		@apply invisible pointer-events-none -translate-y-full;
 	}
 	.enable-banner.is-home {
-		--main-panel-offset: calc(var(--banner-height-home) - var(--navbar-offset));
+		--main-panel-offset: calc(var(--banner-height-home) + 1rem - var(--navbar-offset));
 	}
 	.enable-banner.is-home #banner-wrapper {
 		@apply visible translate-y-0;
@@ -297,7 +297,7 @@ function disableAnimation() {
 const bannerEnabled = !!document.getElementById('banner-wrapper')
 document.getElementById('banner-scroll')?.addEventListener('click', async () => {
 	await Promise.allSettled((document.getElementById('main-grid')?.getAnimations() ?? []).map(animation => animation.finished));
-	document.getElementById('swup-container')?.scrollIntoView({
+	document.getElementById('main-grid')?.scrollIntoView({
 		behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
 		block: 'start',
 	});
@@ -420,6 +420,13 @@ function init() {
 init();
 
 const setup = () => {
+	const targetHomeContent = (visit: {to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {target?: string}}) => {
+		if (bannerEnabled && pathsEqual(visit.to.url, url('/')) && !visit.to.hash && !visit.history.popstate && !visit.scroll.target) {
+			visit.scroll.target = '#main-grid';
+		}
+	};
+	window.swup.hooks.before('visit:start', targetHomeContent);
+	window.swup.hooks.before('link:self', targetHomeContent);
 	const scrollPlugin = window.swup.findPlugin('SwupScrollPlugin');
 	if (scrollPlugin) {
 		// Swup scrolls to coordinates, so native scroll-padding alone cannot clear the navbar.
@@ -448,9 +455,9 @@ const setup = () => {
 			document.getElementById('swup-container')?.setAttribute('data-scroll-positioned', '');
 		}
 	});
-	window.swup.hooks.on('visit:start', (visit: {to: {url: string; hash?: string}; history: {popstate: boolean}}) => {
+	window.swup.hooks.on('visit:start', (visit: {to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {target?: string}}) => {
 		// Keep scrolled content in place until it exits; retain the hero's layout motion at the top.
-		const instantLayout = document.body.toggleAttribute('data-layout-instant', window.scrollY > 0 || visit.history.popstate || !!visit.to.hash || matchMedia('(prefers-reduced-motion: reduce)').matches);
+		const instantLayout = document.body.toggleAttribute('data-layout-instant', window.scrollY > 0 || visit.history.popstate || !!visit.to.hash || visit.scroll.target === '#main-grid' || matchMedia('(prefers-reduced-motion: reduce)').matches);
 		if (!instantLayout) document.body.classList.toggle('is-home', pathsEqual(visit.to.url, url('/')));
 		document.documentElement.style.setProperty('--content-delay', '0ms');
 		// increase the page height during page transition to prevent the scrolling animation from jumping

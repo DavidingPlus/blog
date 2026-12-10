@@ -10,7 +10,6 @@ import TOC from "../components/widget/TOC.astro";
 import { siteConfig } from "../config";
 import {
 	BANNER_HEIGHT,
-	BANNER_HEIGHT_EXTEND,
 	MAIN_PANEL_OVERLAPS_BANNER_HEIGHT,
 } from "../constants/constants";
 import Layout from "./Layout.astro";
@@ -45,26 +44,34 @@ const mainPanelTop = siteConfig.banner.enable
 
 <!-- Navbar -->
 <slot slot="head" name="head"></slot>
-<div id="top-row" class="z-50 pointer-events-none relative transition-all duration-700 max-w-[var(--page-width)] px-0 md:px-4 mx-auto" class:list={[""]}>
+<div id="top-row" class="z-50 pointer-events-none relative transition-all duration-700 max-w-[var(--page-width)] px-[10px] min-[576px]:px-[15px] md:px-[20px] mx-auto" class:list={[""]}>
     <div id="navbar-wrapper" class="pointer-events-auto sticky top-0 transition-all">
         <Navbar></Navbar>
     </div>
 </div>
 
 <!-- Banner -->
-{siteConfig.banner.enable && <div id="banner-wrapper" class={`absolute z-10 w-full transition duration-700 overflow-hidden`} style={`top: -${BANNER_HEIGHT_EXTEND}vh`}>
+{siteConfig.banner.enable && <div id="banner-wrapper" class="absolute top-0 z-10 w-full transition-[transform,visibility] duration-700 overflow-hidden">
     <ImageWrapper id="banner" alt="Banner image of the blog" class:list={["object-cover h-full transition duration-700 opacity-0 scale-105"]}
                   src={siteConfig.banner.src} position={siteConfig.banner.position}
     >
     </ImageWrapper>
+    <div id="banner-brand" class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-[clamp(12px,4vh,40px)] px-5 text-center text-[#f5f6f7] drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]">
+        <p class="max-w-full break-words text-[clamp(24px,5vw,80px)] font-bold leading-none">{siteConfig.title}</p>
+        {siteConfig.subtitle && <p class="text-[clamp(16px,1.5vw,24px)] leading-normal">{siteConfig.subtitle}</p>}
+    </div>
+    <button id="banner-scroll" type="button" aria-label="滚动到正文" title="滚动到正文"
+        class="absolute bottom-[20px] left-1/2 z-20 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full text-[40px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+        <span class="banner-scroll-icon inline-flex"><Icon name="fa6-solid:angle-down" aria-hidden="true" /></span>
+    </button>
 </div>}
 
 <!-- Main content -->
-<div class="absolute w-full z-30 pointer-events-none" style={`top: ${mainPanelTop}`}>
+<div class="absolute w-full z-30 pointer-events-none" style={`top: var(--main-panel-top, ${mainPanelTop})`}>
     <!-- The pointer-events-none here prevent blocking the click event of the TOC -->
-    <div class="relative max-w-[var(--page-width)] mx-auto pointer-events-auto">
-        <div id="main-grid" class="transition duration-700 w-full left-0 right-0 grid grid-cols-[17.5rem_auto] grid-rows-[auto_1fr_auto] lg:grid-rows-[auto]
-    mx-auto gap-4 px-0 md:px-4"
+    <div class="relative max-w-[var(--page-width)] mx-auto pointer-events-none">
+        <div id="main-grid" class="pointer-events-auto transition duration-700 w-full left-0 right-0 grid grid-cols-2 lg:grid-cols-[300px_minmax(0,1fr)] grid-rows-[auto_1fr_auto] lg:grid-rows-[auto]
+    mx-auto gap-4 lg:gap-x-[40px] px-[10px] min-[576px]:px-[15px] md:px-[20px]"
         >
             <!-- Banner image credit -->
             {hasBannerCredit && <a href={siteConfig.banner.credit.url} id="banner-credit" target="_blank" rel="noopener" aria-label="Visit image source"
@@ -80,7 +87,7 @@ const mainPanelTop = siteConfig.banner.enable
             </a>}
 
 
-            <SideBar class="mb-4 row-start-2 row-end-3 col-span-2 lg:row-start-1 lg:row-end-2 lg:col-span-1 lg:max-w-[17.5rem] onload-animation" headings={headings}></SideBar>
+            <SideBar class="mb-4 row-start-2 row-end-3 col-span-2 lg:row-start-1 lg:row-end-2 lg:col-span-1 lg:max-w-[300px] onload-animation" headings={headings}></SideBar>
 
             <main id="swup-container" class="transition-swup-fade col-span-2 lg:col-span-1 overflow-hidden">
                 <div id="content-wrapper" class="onload-animation">
@@ -102,7 +109,8 @@ const mainPanelTop = siteConfig.banner.enable
 <PageScroll />
 
 <!-- The things that should be under the banner, only the TOC for now -->
-<div class="absolute w-full z-0 hidden 2xl:block">
+<!-- Keep at least 200px beside the wider page for the separate TOC. -->
+<div class="absolute w-full z-0 hidden min-[1840px]:block">
     <div class="relative max-w-[var(--page-width)] mx-auto">
         <!-- TOC component -->
         {siteConfig.toc.enable && <div id="toc-wrapper" class:list={["hidden lg:block transition absolute top-0 -right-[var(--toc-width)] w-[var(--toc-width)] items-center",

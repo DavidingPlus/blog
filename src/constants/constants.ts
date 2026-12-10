@@ -5,13 +5,13 @@ export const LIGHT_MODE = "light",
 	AUTO_MODE = "auto";
 export const DEFAULT_THEME = AUTO_MODE;
 
-// Banner height unit: vh
+// Banner height values are viewport percentages.
 export const BANNER_HEIGHT = 35;
 export const BANNER_HEIGHT_EXTEND = 30;
-export const BANNER_HEIGHT_HOME = BANNER_HEIGHT + BANNER_HEIGHT_EXTEND;
+export const BANNER_HEIGHT_HOME = 100;
 
 // The height the main panel overlaps the banner, unit: rem
 export const MAIN_PANEL_OVERLAPS_BANNER_HEIGHT = 3.5;
 
-// Page width: rem
-export const PAGE_WIDTH = 75;
+// Legacy layout: 975px content + 300px sidebar + 40px gap + 20px padding on each side.
+export const PAGE_WIDTH = 1355;

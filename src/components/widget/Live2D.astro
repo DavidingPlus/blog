@@ -2,6 +2,19 @@
 // The legacy bundle rewrites document.head. Run it in its own document.
 const widget = `<!doctype html><meta charset="utf-8"><script>
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('message', (event) => {
+        const data = event.data;
+        if (event.source !== parent || data?.type !== 'live2d:mouse') return;
+        if (!['mousemove', 'mousedown', 'mouseup', 'mouseleave'].includes(data.eventType)) return;
+        if (!Number.isFinite(data.clientX) || !Number.isFinite(data.clientY)) return;
+        const target = data.eventType === 'mouseleave' ? document : window;
+        target.dispatchEvent(new MouseEvent(data.eventType, {
+            clientX: data.clientX,
+            clientY: data.clientY,
+            button: data.button,
+            buttons: data.buttons,
+        }));
+    });
     const script = document.createElement('script');
     script.src = 'https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js';
     script.onload = () => window.L2Dwidget.init({
@@ -17,3 +30,31 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 <iframe id="live2d" srcdoc={widget} title="Live2D" sandbox="allow-scripts" aria-hidden="true" tabindex="-1"
     class="pointer-events-none fixed bottom-0 left-0 z-[35] h-[290px] w-40 border-0 motion-reduce:hidden max-lg:absolute max-lg:bottom-auto max-lg:top-0 max-lg:h-[174px] max-lg:w-24"></iframe>
+
+<script>
+    const frame = document.querySelector<HTMLIFrameElement>("#live2d");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    function forwardMouse(event: MouseEvent) {
+        if (!frame || reducedMotion.matches || !frame.getClientRects().length) return;
+        const rect = frame.getBoundingClientRect();
+        // The sandbox has an opaque origin. Send only to this frame, in its viewport coordinates.
+        frame.contentWindow?.postMessage({
+            type: "live2d:mouse",
+            eventType: event.type,
+            clientX: event.clientX - rect.left,
+            clientY: event.clientY - rect.top,
+            button: event.button,
+            buttons: event.buttons,
+        }, "*");
+    }
+
+    // Swup reruns inline scripts while keeping this iframe in place.
+    if (frame && !frame.hasAttribute("data-mouse-events-bound")) {
+        frame.dataset.mouseEventsBound = "";
+        for (const type of ["mousemove", "mousedown", "mouseup"] as const) {
+            window.addEventListener(type, forwardMouse, { passive: true });
+        }
+        document.addEventListener("mouseleave", forwardMouse);
+    }
+</script>

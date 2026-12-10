@@ -28,7 +28,6 @@ export const vi: Translation = {
 	[Key.darkMode]: "Tối",
 	[Key.systemMode]: "Hệ thống",
 
-
 	[Key.author]: "Tác giả",
 	[Key.publishedAt]: "Đăng vào lúc",
 	[Key.license]: "Giấy phép bản quyền",

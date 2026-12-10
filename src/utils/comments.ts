@@ -7,7 +7,9 @@ function getTheme() {
 }
 
 function mountComments() {
-	const container = document.querySelector<HTMLElement>("#comments[data-issue-term]");
+	const container = document.querySelector<HTMLElement>(
+		"#comments[data-issue-term]",
+	);
 	const issueTerm = container?.dataset.issueTerm;
 	if (!container || !issueTerm || container.firstElementChild) return;
 
@@ -36,7 +38,8 @@ function mountComments() {
 
 	// The upstream client adds a window resize listener per embed. Share one across Swup visits.
 	const frame = document.createElement("iframe");
-	frame.className = "block w-px min-w-full max-w-full border-0 [color-scheme:light]";
+	frame.className =
+		"block w-px min-w-full max-w-full border-0 [color-scheme:light]";
 	frame.title = "评论";
 	frame.height = "0";
 	frame.loading = "lazy";
@@ -49,12 +52,16 @@ function mountComments() {
 function syncTheme(frame: HTMLIFrameElement) {
 	const theme = getTheme();
 	if (frame.dataset.theme === theme) return;
-	frame.contentWindow?.postMessage({ type: "set-theme", theme }, utterancesOrigin);
+	frame.contentWindow?.postMessage(
+		{ type: "set-theme", theme },
+		utterancesOrigin,
+	);
 	frame.dataset.theme = theme;
 }
 
 window.addEventListener("message", (event) => {
-	if (event.origin !== utterancesOrigin || event.data?.type !== "resize") return;
+	if (event.origin !== utterancesOrigin || event.data?.type !== "resize")
+		return;
 	const frame = document.querySelector<HTMLIFrameElement>("#comments iframe");
 	if (!frame || event.source !== frame.contentWindow) return;
 	const { height } = event.data;
@@ -68,7 +75,10 @@ window.addEventListener("message", (event) => {
 new MutationObserver(() => {
 	const frame = document.querySelector<HTMLIFrameElement>("#comments iframe");
 	if (frame && frame.height !== "0") syncTheme(frame);
-}).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+}).observe(document.documentElement, {
+	attributes: true,
+	attributeFilter: ["class"],
+});
 
 mountComments();
 document.addEventListener("swup:page:view", mountComments);

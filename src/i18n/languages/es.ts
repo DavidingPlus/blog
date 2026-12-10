@@ -28,7 +28,6 @@ export const es: Translation = {
 	[Key.darkMode]: "Oscuro",
 	[Key.systemMode]: "Sistema",
 
-
 	[Key.author]: "Autor",
 	[Key.publishedAt]: "Publicado el",
 	[Key.license]: "Licencia",

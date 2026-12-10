@@ -12,12 +12,7 @@ interface Props {
 	category: string | null;
 	hideUpdateDate?: boolean;
 }
-const {
-	published,
-	updated,
-	category,
-	hideUpdateDate = false,
-} = Astro.props;
+const { published, updated, category, hideUpdateDate = false } = Astro.props;
 const className = Astro.props.class;
 ---
 

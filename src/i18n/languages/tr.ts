@@ -28,7 +28,6 @@ export const tr: Translation = {
 	[Key.darkMode]: "Koyu",
 	[Key.systemMode]: "Sistem",
 
-
 	[Key.author]: "Yazar",
 	[Key.publishedAt]: "Yayınlanma:",
 	[Key.license]: "Lisans",

@@ -1,4 +1,5 @@
-const progress = document.querySelector<HTMLProgressElement>("#reading-progress");
+const progress =
+	document.querySelector<HTMLProgressElement>("#reading-progress");
 let article: HTMLElement | null;
 let pendingFrame = 0;
 
@@ -7,13 +8,15 @@ function updateProgress() {
 	if (!progress || !article) return;
 	const { top, height } = article.getBoundingClientRect();
 	const distance = height - window.innerHeight;
-	progress.value = distance > 0
-		? Math.min(1, Math.max(0, -top / distance))
-		: Number(top + height <= window.innerHeight);
+	progress.value =
+		distance > 0
+			? Math.min(1, Math.max(0, -top / distance))
+			: Number(top + height <= window.innerHeight);
 }
 
 function scheduleProgress() {
-	if (article && !pendingFrame) pendingFrame = requestAnimationFrame(updateProgress);
+	if (article && !pendingFrame)
+		pendingFrame = requestAnimationFrame(updateProgress);
 }
 
 function useCurrentArticle() {

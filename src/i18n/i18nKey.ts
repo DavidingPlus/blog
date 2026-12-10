@@ -25,7 +25,6 @@ enum I18nKey {
 	darkMode = "darkMode",
 	systemMode = "systemMode",
 
-
 	author = "author",
 	publishedAt = "publishedAt",
 	license = "license",

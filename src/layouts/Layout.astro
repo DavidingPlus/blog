@@ -175,17 +175,11 @@ const bannerOffset =
 #reading-progress::-webkit-progress-value { background: var(--primary); }
 #reading-progress::-moz-progress-bar { background: var(--primary); }
 @layer components {
-	.enable-banner {
-		--main-panel-top: 5.5rem;
-	}
 	.enable-banner:not(.is-home) #banner-wrapper {
 		@apply invisible pointer-events-none -translate-y-full;
 	}
-	.enable-banner:not(.is-home) #top-row {
-		@apply h-[4.5rem];
-	}
 	.enable-banner.is-home {
-		--main-panel-offset: calc(var(--banner-height-home) - 5.5rem);
+		--main-panel-offset: calc(var(--banner-height-home) - var(--navbar-offset));
 	}
 	.enable-banner.is-home #banner-wrapper {
 		@apply visible translate-y-0;
@@ -210,21 +204,11 @@ const bannerOffset =
 		@apply translate-y-[var(--main-panel-offset)];
 	}
 	.enable-banner.is-home #sidebar-sticky {
-		top: calc(1rem - var(--main-panel-offset));
-	}
-	.enable-banner #top-row {
-		@apply h-[calc(var(--banner-height-expanded)_-_4.5rem)] transition-all duration-300
-	}
-	.enable-banner.is-home #top-row {
-		@apply h-[calc(var(--banner-height-home)_-_4.5rem)] transition-all duration-300
+		top: calc(var(--navbar-offset) - var(--main-panel-offset));
 	}
 	.enable-banner[data-layout-instant] #banner-wrapper,
-	.enable-banner[data-layout-instant] #main-grid,
-	.enable-banner[data-layout-instant] #top-row {
+	.enable-banner[data-layout-instant] #main-grid {
 		transition: none;
-	}
-	.navbar-hidden {
-		@apply opacity-0 -translate-y-16
 	}
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -253,9 +237,7 @@ import {
 import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
 import {pathsEqual, url} from "../utils/url-utils";
 import {
-	BANNER_HEIGHT,
-	BANNER_HEIGHT_HOME,
-	MAIN_PANEL_OVERLAPS_BANNER_HEIGHT
+	BANNER_HEIGHT
 } from "../constants/constants";
 import { siteConfig } from '../config';
 
@@ -429,6 +411,11 @@ function init() {
 init();
 
 const setup = () => {
+	const scrollPlugin = window.swup.findPlugin('SwupScrollPlugin');
+	if (scrollPlugin) {
+		// Swup scrolls to coordinates, so native scroll-padding alone cannot clear the navbar.
+		scrollPlugin.options.offset = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+	}
 	window.swup.hooks.before('scroll:anchor', (
 		visit: { trigger: { el?: Element }, scroll: { animate: boolean } },
 		{ hash }: { hash: string },
@@ -487,7 +474,6 @@ if (window?.swup?.hooks) {
 }
 
 let toc = document.getElementById('toc-wrapper');
-let navbar = document.getElementById('navbar-wrapper')
 function scrollFunction() {
 	let bannerHeight = window.innerHeight * (BANNER_HEIGHT / 100)
 	const hasVisibleBanner = bannerEnabled && document.body.classList.contains('is-home');
@@ -500,25 +486,6 @@ function scrollFunction() {
 		}
 	}
 
-	if (!hasVisibleBanner) {
-		navbar?.classList.remove('navbar-hidden');
-		return;
-	}
-	if (navbar) {
-		const NAVBAR_HEIGHT = 72
-		const MAIN_PANEL_EXCESS_HEIGHT = MAIN_PANEL_OVERLAPS_BANNER_HEIGHT * 16			// The height the main panel overlaps the banner
-
-		let bannerHeight = BANNER_HEIGHT
-		if (document.body.classList.contains('is-home')) {
-			bannerHeight = BANNER_HEIGHT_HOME
-		}
-		let threshold = window.innerHeight * (bannerHeight / 100) - NAVBAR_HEIGHT - MAIN_PANEL_EXCESS_HEIGHT - 16
-		if (document.body.scrollTop >= threshold || document.documentElement.scrollTop >= threshold) {
-			navbar.classList.add('navbar-hidden')
-		} else {
-			navbar.classList.remove('navbar-hidden')
-		}
-	}
 }
 window.onscroll = scrollFunction
 scrollFunction();

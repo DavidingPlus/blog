@@ -1,24 +1,24 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { remarkExcerpt } from "../src/plugins/remark-excerpt.js";
+import { rehypeExcerpt } from "../src/plugins/rehype-excerpt.js";
 import { remarkMermaid } from "../src/plugins/remark-mermaid.mjs";
 
-const paragraph = (value) => ({ type: "paragraph", children: [{ type: "text", value }] });
-
-test("Hexo excerpt includes the introduction and stops at the more marker", () => {
+test("excerpt preserves rendered lists and images and stops at a nested more marker", () => {
 	const file = { data: { astro: { frontmatter: {} } } };
-	remarkExcerpt()({ children: [
-		{ type: "html", value: '<meta name="referrer" content="no-referrer"/>' },
-		paragraph("第一段"), paragraph("第二段"),
-		{ type: "html", value: "<!-- more -->" }, paragraph("正文"),
-	] }, file);
-	assert.equal(file.data.astro.frontmatter.excerpt, "第一段\n\n第二段");
+	const tree = { type: "root", children: [{ type: "element", tagName: "section", properties: { id: "heading" }, children: [
+		{ type: "element", tagName: "ul", properties: {}, children: [{ type: "element", tagName: "li", properties: {}, children: [{ type: "text", value: "列表" }] }] },
+		{ type: "element", tagName: "img", properties: { src: "image.png", alt: "图片" }, children: [] },
+		{ type: "raw", value: "<!-- more -->" }, { type: "text", value: "正文" },
+	] }] };
+	rehypeExcerpt()(tree, file);
+	assert.equal(file.data.astro.frontmatter.excerpt, '<section><ul><li>列表</li></ul><img src="image.png" alt="图片"></section>');
+	assert.equal(tree.children[0].properties.id, "heading");
 });
 
-test("posts without a more marker retain the first-paragraph fallback", () => {
+test("excerpt uses the whole post without a marker", () => {
 	const file = { data: { astro: { frontmatter: {} } } };
-	remarkExcerpt()({ children: [paragraph("首段"), paragraph("正文")] }, file);
-	assert.equal(file.data.astro.frontmatter.excerpt, "首段");
+	rehypeExcerpt()({ type: "root", children: [{ type: "text", value: "全文" }] }, file);
+	assert.equal(file.data.astro.frontmatter.excerpt, "全文");
 });
 
 test("Mermaid preserves text and escapes markup instead of treating it as HTML", () => {

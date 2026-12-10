@@ -10,9 +10,8 @@ interface Props {
 	published: Date;
 	updated?: Date;
 	category: string | null;
-	hideUpdateDate?: boolean;
 }
-const { published, updated, category, hideUpdateDate = false } = Astro.props;
+const { published, updated, category } = Astro.props;
 const className = Astro.props.class;
 ---
 
@@ -23,17 +22,17 @@ const className = Astro.props.class;
         >
             <Icon name="material-symbols:calendar-today-outline-rounded" class="text-xl"></Icon>
         </div>
-        <span class="text-50 text-sm font-medium">{formatDateToYYYYMMDD(published)}</span>
+        <span class="text-50 text-sm font-medium">发布于 {formatDateToYYYYMMDD(published)}</span>
     </div>
 
     <!-- update date -->
-    {!hideUpdateDate && updated && updated.getTime() !== published.getTime() && (
+    {updated && (
         <div class="flex items-center">
             <div class="meta-icon"
             >
                 <Icon name="material-symbols:edit-calendar-outline-rounded" class="text-xl"></Icon>
             </div>
-            <span class="text-50 text-sm font-medium">{formatDateToYYYYMMDD(updated)}</span>
+            <span class="text-50 text-sm font-medium">更新于 {formatDateToYYYYMMDD(updated)}</span>
         </div>
     )}
 

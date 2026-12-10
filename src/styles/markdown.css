@@ -11,6 +11,22 @@
         @apply text-3xl;
     }
 
+    &.markdown-content h5, &.markdown-content h6 {
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+        color: var(--tw-prose-headings);
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    &.markdown-content h5 {
+        font-size: 0.95em;
+    }
+
+    &.markdown-content h6 {
+        font-size: 0.9em;
+    }
+
     h1, h2, h3, h4, h5, h6 {
         .anchor {
             @apply transition -m-0.5 ml-[0.2ch] p-0.5 select-none opacity-0 no-underline !important;

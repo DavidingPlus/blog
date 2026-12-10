@@ -51,6 +51,9 @@ html.is-animating #swup-container[data-scroll-positioned] {
     animation: 300ms fade-in-up;
     animation-fill-mode: forwards;
 }
+html.is-initializing .onload-animation {
+    animation: none;
+}
 #navbar {
     animation-delay: 0ms
 }

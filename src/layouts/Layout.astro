@@ -114,6 +114,15 @@ const bannerOffset =
 
 		<!-- Set the theme before the page is rendered to avoid a flash -->
 		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, PAGE_WIDTH, configHue}}>
+			// OverlayScrollbars moves body children; start entrance animations after module setup.
+			if (document.readyState === 'loading') {
+				const root = document.documentElement;
+				root.classList.add('is-initializing');
+				document.addEventListener('DOMContentLoaded', () => {
+					root.classList.remove('is-initializing');
+				}, { once: true });
+			}
+
 			// Load the theme from local storage
 			const theme = localStorage.getItem('theme') || DEFAULT_THEME;
 			switch (theme) {

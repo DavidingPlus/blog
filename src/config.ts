@@ -7,7 +7,8 @@ import type {
 } from "./types/config";
 import { LinkPreset } from "./types/config";
 
-export const legacyAssetCdn = "https://cdn.jsdelivr.net/gh/DavidingPlus/blog@fd9b655e86308856b76266344179dc5441f56e24/source";
+export const legacyAssetCdn =
+	"https://cdn.jsdelivr.net/gh/DavidingPlus/blog@fd9b655e86308856b76266344179dc5441f56e24/source";
 
 export const siteConfig: SiteConfig = {
 	title: "DavidingPlus's Blog",
@@ -54,7 +55,6 @@ export const navBarConfig: NavBarConfig = {
 	links: [
 		LinkPreset.Home,
 		LinkPreset.Archive,
-		LinkPreset.About,
 		{
 			name: "友链",
 			url: "/friends/",
@@ -63,9 +63,10 @@ export const navBarConfig: NavBarConfig = {
 			name: "相册",
 			url: "/gallery/",
 		},
+		LinkPreset.About,
 		{
-			name: "GitHub",
-			url: "https://github.com/DavidingPlus", // Internal links should not include the base path, as it is automatically added
+			name: "站点主页",
+			url: "https://davidingplus.cn/", // Internal links should not include the base path, as it is automatically added
 			external: true, // Show an external link icon and will open in a new tab
 		},
 	],

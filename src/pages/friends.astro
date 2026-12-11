@@ -4,7 +4,6 @@ import Markdown from "@components/misc/Markdown.astro";
 import { getEntry, render } from "astro:content";
 import friends from "../data/friends.json";
 import MainGridLayout from "../layouts/MainGridLayout.astro";
-import { legacyAssetCdn } from "@/config";
 
 const friendsPost = await getEntry("spec", "friends");
 
@@ -26,7 +25,7 @@ const { Content } = await render(friendsPost);
                 <li class="min-w-0">
                     <a href={friend.url} target="_blank" rel="noopener noreferrer"
                        class="flex items-center gap-4 h-full p-4 rounded-xl bg-[var(--btn-regular-bg)] hover:bg-[var(--btn-regular-bg-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] transition">
-                        <img src={`${legacyAssetCdn}${friend.avatar}`} alt={`${friend.name} 的头像`}
+                        <img src={friend.avatar} alt={`${friend.name} 的头像`}
                              width="64" height="64" loading="lazy"
                              class="w-16 h-16 shrink-0 rounded-full object-cover" />
                         <div class="min-w-0 [overflow-wrap:anywhere]">

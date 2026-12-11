@@ -1,6 +1,4 @@
 ---
-import { legacyAssetCdn } from "@/config";
-
 const methods = [
 	{ name: "支付宝", image: "alipay.webp", width: 1080, height: 1680 },
 	{ name: "微信", image: "wechat-pay.webp", width: 1118, height: 1524 },
@@ -12,9 +10,9 @@ const methods = [
     <div class="mt-4 flex justify-center gap-3 sm:gap-6">
         {methods.map(({ name, image, width, height }) => (
             <figure class="w-full max-w-40">
-                <a href={`${legacyAssetCdn}/images/reward/${image}`} target="_blank" rel="noopener"
+                <a href={`/images/reward/${image}`} target="_blank" rel="noopener"
                     class="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]">
-                    <img src={`${legacyAssetCdn}/images/reward/${image}`} alt={`${name}收款码`} width={width} height={height}
+                    <img src={`/images/reward/${image}`} alt={`${name}收款码`} width={width} height={height}
                         class="aspect-[2/3] w-full rounded-lg bg-white object-contain" />
                 </a>
                 <figcaption class="mt-2 text-sm text-75">{name}</figcaption>

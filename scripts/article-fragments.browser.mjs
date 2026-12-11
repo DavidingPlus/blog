@@ -109,7 +109,13 @@ try {
         await page.goBack(); await ready(page, base);
         await page.goForward(); await ready(page, target);
         const previous = manifest.pages[index - 1];
-        await page.locator("#article-pagination a[rel=prev]").evaluate(link => link.click());
+        await page.locator("#article-pagination a[rel=prev]").click();
+        await ready(page, previous);
+        await page.waitForFunction(() => window.scrollY === 0);
+        await page.locator("#article-pagination a[rel=next]").click();
+        await ready(page, target);
+        await page.waitForFunction(() => window.scrollY === 0);
+        await page.locator("#article-pagination a[rel=prev]").click();
         await ready(page, previous);
         await page.reload({ waitUntil: "domcontentloaded" }); await ready(page, previous);
         for (let step = 0; step < 10; step++) {

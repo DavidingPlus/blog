@@ -359,17 +359,6 @@ const setup = () => {
 		// Swup scrolls to coordinates, so native scroll-padding alone cannot clear the navbar.
 		scrollPlugin.options.offset = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
 	}
-	window.swup.hooks.before('scroll:anchor', (
-		visit: { trigger: { el?: Element }, scroll: { animate: boolean } },
-		{ hash }: { hash: string },
-	) => {
-		if (!visit.trigger.el?.closest('#toc')) return;
-
-		const heading: Element | null = window.swup.getAnchorElement(hash);
-		if (heading && Math.abs(heading.getBoundingClientRect().top) > 2 * window.innerHeight) {
-			visit.scroll.animate = false;
-		}
-	});
 	window.swup.hooks.on('scroll:anchor', (visit: {scroll: {animate: boolean}}, {hash}: {hash: string}) => {
 		followArticleAnchor(hash, visit.scroll.animate);
 	});

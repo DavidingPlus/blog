@@ -6,9 +6,6 @@ interface ArticleManifest {
 type ArticleVisit = {
     done: boolean;
     to: { url: string; hash?: string };
-    fragmentVisit?: unknown;
-    scroll: { target?: string };
-    history: { popstate: boolean };
 };
 type LoadArgs = { options: RequestInit };
 type PageResponse = { url: string; html: string };
@@ -200,6 +197,16 @@ function setupArticlePagination() {
             });
         });
     };
+    // Route same-page TOC links through the same fragment transition as cross-page links.
+    swup.hooks.replace("link:anchor", (
+        visit: ArticleVisit & { trigger: { el?: Element; event?: Event } },
+        args: { hash: string },
+        next: (visit: ArticleVisit, args: { hash: string }) => void,
+    ) => {
+        const { el, event } = visit.trigger;
+        if (!el?.closest("#toc") || !document.getElementById("article-page")) return next(visit, args);
+        swup.navigate(visit.to.url + args.hash, {}, { el, event });
+    });
     // Resolve old /posts/slug/#anchor links before Swup parses or mounts the response.
     swup.hooks.replace("page:load", async (visit: ArticleVisit, args: LoadArgs, next: (visit: ArticleVisit, args: LoadArgs) => Promise<PageResponse>) => {
         const page = await next(visit, args);
@@ -211,10 +218,7 @@ function setupArticlePagination() {
         const resolved = swup.cache.get(target) || await swup.fetchPage(target, args.options);
         return visit.done ? page : { ...resolved, url: target + visit.to.hash };
     });
-    swup.hooks.on("visit:start", (visit: ArticleVisit) => {
-        cancelPreload();
-        if (visit.fragmentVisit && !visit.to.hash && !visit.history.popstate) visit.scroll.target = "#article-page";
-    });
+    swup.hooks.on("visit:start", cancelPreload);
     swup.hooks.on("page:view", preloadAdjacent);
     swup.hooks.on("page:preload", trimCache);
     const redirectHash = () => {

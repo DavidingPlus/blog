@@ -1,4 +1,22 @@
 .custom-md {
+    .article-part-marker {
+        height: 0;
+        margin: 0;
+        padding: 0;
+        overflow: clip;
+    }
+    .article-fragment {
+        min-height: 100vh;
+        overflow-anchor: none;
+    }
+    .article-fragment-loading, .article-fragment-error {
+        padding: 1rem 0;
+        font-size: 0.875rem;
+        color: var(--primary);
+    }
+    .article-fragment-error { display: none; }
+    .article-fragment.is-error .article-fragment-error { display: block; }
+    .article-fragment.is-error .article-fragment-loading { display: none; }
     pre.mermaid {
         /* Keep arrows readable in both site themes without changing the diagram source. */
         background: white;

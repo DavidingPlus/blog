@@ -233,6 +233,7 @@ const bannerOffset =
 <script>
 import '../utils/comments';
 import '../utils/reading-progress';
+import { followArticleAnchor, revealArticleTarget } from '../utils/article-fragments';
 import '../utils/site-effects';
 import '../utils/visits';
 import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
@@ -369,22 +370,48 @@ const setup = () => {
 			visit.scroll.animate = false;
 		}
 	});
-	window.swup.hooks.before('content:replace', (visit: {to: {url: string}}) => {
-		if (!document.body.hasAttribute('data-layout-instant')) return;
-		document.body.classList.toggle('is-home', pathsEqual(visit.to.url, url('/')));
-		// Commit the non-animated geometry before history/anchor scroll restoration.
-		document.getElementById('main-grid')?.getBoundingClientRect();
+	window.swup.hooks.before('content:scroll', async (visit: {to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {scrolledToContent: boolean}}) => {
+		const article = document.querySelector('.markdown-content[data-article-fragments]');
+		if (!article) return;
+		const top = scrollPlugin?.getCachedScrollPositions(visit.to.url)?.window?.top;
+		if (visit.history.popstate && typeof top === 'number') {
+			await revealArticleTarget(undefined, top);
+			if (!article.isConnected) return;
+			window.swup.scrollTo(top, false);
+			visit.scroll.scrolledToContent = true;
+		} else if (visit.to.hash) {
+			await revealArticleTarget(visit.to.hash);
+		}
 	});
+	window.swup.hooks.on('scroll:anchor', (visit: {scroll: {animate: boolean}}, {hash}: {hash: string}) => {
+		followArticleAnchor(hash, visit.scroll.animate);
+	});
+	window.swup.hooks.on('content:scroll', (visit: {to: {hash?: string}; history: {popstate: boolean}}) => {
+		if (visit.to.hash && !visit.history.popstate) followArticleAnchor(visit.to.hash);
+	});
+	window.swup.hooks.on('content:replace', (visit: {to: {url: string}}) => {
+		// Update geometry after the old article is gone, before Swup restores scroll.
+		if (document.body.hasAttribute('data-layout-instant')) {
+			document.body.classList.toggle('is-home', pathsEqual(visit.to.url, url('/')));
+		}
+		document.getElementById('content-wrapper')?.style.setProperty('--content-delay', '0ms');
+	}, { priority: -1 });
 	window.swup.hooks.on('content:replace', (visit: {to: {hash?: string}; history: {popstate: boolean}}) => {
 		if (visit.history.popstate || visit.to.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			document.getElementById('swup-container')?.setAttribute('data-scroll-positioned', '');
 		}
 	});
-	window.swup.hooks.on('visit:start', (visit: {to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {target?: string}}) => {
+	window.swup.hooks.on('visit:start', (visit: {to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {target?: string}; animation: {animate: boolean; scope: string}}) => {
+		const expandedArticle = !!document.querySelector('.markdown-content[data-article-fragments] [data-article-part="1"]');
+		if (expandedArticle) {
+			// Avoid restyling the expanded article for global Swup animation classes.
+			window.swup.classes.clear();
+			visit.animation.animate = false;
+			visit.animation.scope = 'containers';
+		}
 		// Keep scrolled content in place until it exits; retain the hero's layout motion at the top.
-		const instantLayout = document.body.toggleAttribute('data-layout-instant', window.scrollY > 0 || visit.history.popstate || !!visit.to.hash || visit.scroll.target === '#main-grid' || matchMedia('(prefers-reduced-motion: reduce)').matches);
+		const instantLayout = document.body.toggleAttribute('data-layout-instant', expandedArticle || window.scrollY > 0 || visit.history.popstate || !!visit.to.hash || visit.scroll.target === '#main-grid' || matchMedia('(prefers-reduced-motion: reduce)').matches);
 		if (!instantLayout) document.body.classList.toggle('is-home', pathsEqual(visit.to.url, url('/')));
-		document.documentElement.style.setProperty('--content-delay', '0ms');
 		// increase the page height during page transition to prevent the scrolling animation from jumping
 		const heightExtend = document.getElementById('page-height-extend')
 		if (heightExtend) {
@@ -443,8 +470,10 @@ let lightbox: PhotoSwipeLightbox
 let pswp = import("photoswipe")
 
 function createPhotoSwipe() {
+	lightbox?.destroy();
 	lightbox = new PhotoSwipeLightbox({
-		gallery: ".custom-md img, #post-cover img, .gallery-photo",
+		gallery: "body",
+		children: ".custom-md img, #post-cover img, .gallery-photo",
 		pswpModule: () => pswp,
 		closeSVG: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffffff"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>',
 		zoomSVG: '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffffff"><path d="M340-540h-40q-17 0-28.5-11.5T260-580q0-17 11.5-28.5T300-620h40v-40q0-17 11.5-28.5T380-700q17 0 28.5 11.5T420-660v40h40q17 0 28.5 11.5T500-580q0 17-11.5 28.5T460-540h-40v40q0 17-11.5 28.5T380-460q-17 0-28.5-11.5T340-500v-40Zm40 220q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>',

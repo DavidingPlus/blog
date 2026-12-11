@@ -17,13 +17,21 @@ async function renderMermaid() {
     const { default: mermaid } = await import("mermaid");
     mermaid.initialize({ startOnLoad: false, theme: "neutral" });
     await document.fonts.ready;
-    await mermaid.run({ nodes });
+    const connectedNodes = Array.from(nodes).filter(node => node.isConnected);
+    if (connectedNodes.length) await mermaid.run({ nodes: connectedNodes });
 }
 
-void renderMermaid().catch(console.error);
+let mermaidRender = Promise.resolve();
+function queueMermaid() {
+    mermaidRender = mermaidRender.then(renderMermaid).catch(console.error);
+}
+queueMermaid();
+document.addEventListener("article:fragment-loaded", () => {
+    queueMermaid();
+});
 const setupMermaid = () => {
     window.swup.hooks.on("page:view", () => {
-        void renderMermaid().catch(console.error);
+        queueMermaid();
     });
 };
 if (window.swup) {

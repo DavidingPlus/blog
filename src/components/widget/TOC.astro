@@ -64,9 +64,18 @@ class TableOfContents extends HTMLElement {
     headingIdxMap = new Map<string, number>();
     headings: HTMLElement[] = [];
     sections: HTMLElement[] = [];
+    sectionIdxMap = new Map<Element, number>();
+    visibleSections = new Set<Element>();
     tocEntries: HTMLAnchorElement[] = [];
     active: boolean[] = [];
     activeIndicator: HTMLElement | null = null;
+    updateFrameId: number | null = null;
+    activeRangeKey = "";
+    layoutMedia = matchMedia("(min-width: 1840px)");
+    resizeObserver = new ResizeObserver(() => {
+        this.activeRangeKey = "";
+        this.update();
+    });
 
     constructor() {
         super();
@@ -77,14 +86,18 @@ class TableOfContents extends HTMLElement {
 
     markVisibleSection = (entries: IntersectionObserverEntry[]) => {
         entries.forEach((entry) => {
-            const id = entry.target.children[0]?.getAttribute("id");
-            const idx = id ? this.headingIdxMap.get(id) : undefined;
-            if (idx != undefined)
-                this.active[idx] = entry.isIntersecting;
+            if (entry.isIntersecting) this.visibleSections.add(entry.target);
+            else this.visibleSections.delete(entry.target);
 
             if (entry.isIntersecting && this.anchorNavTarget == entry.target.firstChild)
                 this.anchorNavTarget = null;
         });
+
+        this.active.fill(false);
+        for (const section of this.visibleSections) {
+            const idx = this.sectionIdxMap.get(section);
+            if (idx !== undefined) this.active[idx] = true;
+        }
 
         if (!this.active.includes(true))
             this.fallback();
@@ -133,6 +146,10 @@ class TableOfContents extends HTMLElement {
         const bottommost = activeHeading[activeHeading.length - 1];
         const tocHeight = this.tocEl.clientHeight;
 
+        const viewport = this.tocEl.getBoundingClientRect();
+        if (topmost.getBoundingClientRect().top >= viewport.top + 16 &&
+            bottommost.getBoundingClientRect().bottom <= viewport.bottom - 16) return;
+
         let top;
         if (bottommost.getBoundingClientRect().bottom -
             topmost.getBoundingClientRect().top < 0.9 * tocHeight)
@@ -143,16 +160,22 @@ class TableOfContents extends HTMLElement {
         this.tocEl.scrollTo({
             top,
             left: 0,
-            behavior: "smooth",
+            behavior: "auto",
         });
     };
 
     update = () => {
-        requestAnimationFrame(() => {
+        if (this.updateFrameId !== null) return;
+        this.updateFrameId = requestAnimationFrame(() => {
+            this.updateFrameId = null;
+            const max = this.active.lastIndexOf(true);
+            let min = max;
+            while (min > 0 && this.active[min - 1]) min--;
+            const range = `${min}:${max}`;
+            if (range === this.activeRangeKey && !this.anchorNavTarget) return;
+            this.activeRangeKey = range;
             this.toggleActiveHeading();
-            // requestAnimationFrame(() => {
             this.scrollToActiveHeading();
-            // });
         });
     };
 
@@ -160,13 +183,13 @@ class TableOfContents extends HTMLElement {
         if (!this.sections.length) return;
 
         for (let i = 0; i < this.sections.length; i++) {
-            let offsetTop = this.sections[i].getBoundingClientRect().top;
-            let offsetBottom = this.sections[i].getBoundingClientRect().bottom;
+            const { top: offsetTop, bottom: offsetBottom } = this.sections[i].getBoundingClientRect();
 
             if (this.isInRange(offsetTop, 0, window.innerHeight)
                 || this.isInRange(offsetBottom, 0, window.innerHeight)
                 || (offsetTop < 0 && offsetBottom > window.innerHeight)) {                    
-                this.markActiveHeading(i);
+                const idx = this.sectionIdxMap.get(this.sections[i]);
+                if (idx !== undefined) this.markActiveHeading(idx);
             }
             else if (offsetTop > window.innerHeight) break;
         }
@@ -197,15 +220,19 @@ class TableOfContents extends HTMLElement {
     };
 
     connectedCallback() {
-        // wait for the onload animation to finish, which makes the `getBoundingClientRect` return correct values
-        const element = document.querySelector('.prose');
-        if (element) {
-            element.addEventListener('animationend', () => {
-                this.init();
-            }, { once: true });
-        } else {
-            console.debug('Animation element not found');
-        }
+        this.layoutMedia.addEventListener("change", this.setupLayout);
+        document.addEventListener("article:fragment-loaded", this.setupLayout);
+        this.setupLayout();
+    };
+
+    setupLayout = () => {
+        this.cleanup();
+        if (!this.layoutMedia.matches) return;
+        // Initialize after Swup replaces both containers, including when animations are disabled.
+        this.updateFrameId = requestAnimationFrame(() => {
+            this.updateFrameId = null;
+            this.init();
+        });
     };
 
     init() {
@@ -215,6 +242,8 @@ class TableOfContents extends HTMLElement {
 
         if (!this.tocEl) return;
 
+        this.resizeObserver.observe(this.tocEl);
+
         this.tocEl.addEventListener("click", this.handleAnchorClick, {
             capture: true,
         });
@@ -223,11 +252,10 @@ class TableOfContents extends HTMLElement {
 
         this.tocEntries = Array.from(
             document.querySelectorAll<HTMLAnchorElement>("#toc a[href^='#']")
-        );
+        ).filter(entry => document.getElementById(decodeURIComponent(entry.hash.substring(1))));
 
         if (this.tocEntries.length === 0) return;
 
-        this.sections = new Array(this.tocEntries.length);
         this.headings = new Array(this.tocEntries.length);
         for (let i = 0; i < this.tocEntries.length; i++) {
             const id = decodeURIComponent(this.tocEntries[i].hash?.substring(1));
@@ -235,10 +263,16 @@ class TableOfContents extends HTMLElement {
             const section = heading?.parentElement;
             if (heading instanceof HTMLElement && section instanceof HTMLElement) {
                 this.headings[i] = heading;
-                this.sections[i] = section;
+                this.sectionIdxMap.set(section, i);
                 this.headingIdxMap.set(id, i);
             }
         }
+        document.querySelectorAll<HTMLElement>(".markdown-content section[data-article-heading]").forEach(section => {
+            const idx = this.headingIdxMap.get(decodeURIComponent(section.dataset.articleHeading || ""));
+            if (idx !== undefined) this.sectionIdxMap.set(section, idx);
+        });
+        this.sections = Array.from(this.sectionIdxMap.keys()) as HTMLElement[];
+        this.sections.sort((a, b) => a === b ? 0 : a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
         this.active = new Array(this.tocEntries.length).fill(false);
 
         this.sections.forEach((section) =>
@@ -250,11 +284,22 @@ class TableOfContents extends HTMLElement {
     };
 
     disconnectedCallback() {
-        this.sections.forEach((section) =>
-            this.observer.unobserve(section)
-        );
+        this.layoutMedia.removeEventListener("change", this.setupLayout);
+        document.removeEventListener("article:fragment-loaded", this.setupLayout);
+        this.cleanup();
+    };
+
+    cleanup() {
+        if (this.updateFrameId !== null) cancelAnimationFrame(this.updateFrameId);
+        this.updateFrameId = null;
         this.observer.disconnect();
-        this.tocEl?.removeEventListener("click", this.handleAnchorClick);
+        this.resizeObserver.disconnect();
+        this.tocEl?.removeEventListener("click", this.handleAnchorClick, true);
+        this.headingIdxMap.clear();
+        this.sectionIdxMap.clear();
+        this.visibleSections.clear();
+        this.activeRangeKey = "";
+        this.anchorNavTarget = null;
     };
 }
 

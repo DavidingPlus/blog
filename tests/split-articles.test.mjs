@@ -4,7 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { parse, parseFragment } from "parse5";
-import { splitArticle, splitArticles } from "./split-articles.mjs";
+import { splitArticle, splitArticles } from "../scripts/split-articles.mjs";
 
 function* walk(node) {
     yield node;

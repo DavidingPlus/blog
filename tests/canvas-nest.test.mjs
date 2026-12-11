@@ -4,7 +4,7 @@ import test from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
 
-const legacy = await readFile(new URL("./fixtures/legacy-canvas-nest.js", import.meta.url), "utf8");
+const legacy = await readFile(new URL("./legacy-canvas-nest.js", import.meta.url), "utf8");
 const effects = await readFile(new URL("../src/utils/site-effects.ts", import.meta.url), "utf8");
 const current = ts.transpileModule(effects.slice(effects.indexOf("const canvas =")), {
 	compilerOptions: { target: ts.ScriptTarget.ES2022 },

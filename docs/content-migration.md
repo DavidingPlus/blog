@@ -110,7 +110,7 @@
 
 - 逐篇核对 38 篇文章的标题、发布时间、更新时间、短链接和分类；34 篇正文完全相同，其余 4 篇只修改站内链接或标注缺失图片。
 - 2359 处 CDN 图片引用和 16 段 Mermaid 源码保持不变。
-- `node --test scripts/markdown-compat.test.mjs`：3 项通过，覆盖摘要边界、首段回退及图表源码转义。
+- `node --test tests/markdown-compat.test.mjs`：3 项通过，覆盖摘要边界、首段回退及图表源码转义。
 - `pnpm build`：通过，生成 38 个文章页面、共 45 个页面；Pagefind 索引 39 页（含关于页占位内容）。
 - 检查最终生成的 38 个文章 HTML：站内路径、页内锚点及本地图片引用均有目标；16 个图表容器和 38 个数学公式元素已生成，无 KaTeX 解析错误。
 - Edge 中抽查 Rtems 文章，确认正文、日期、分类、代码块和流程图正常显示。未逐图核对全部 16 张图的布局，也未完成 Swup 导航的浏览器回归。
@@ -251,7 +251,7 @@
 - 单独使用 PostCSS、Tailwind 编译原来的 `src/styles/markdown.css`，稳定复现第 31 行 `The link class does not exist`；该文件还依赖 `main.css` 中的 `btn-regular-dark`。
 - `ImageWrapper.astro` 原来的 `import.meta.glob("../../**")` 把 CSS 等非图片文件也纳入动态导入，构建会独立处理这些 CSS；原布局也没有显式导入全局样式，不能依赖图片导入间接带入样式。
 - 图片 glob 现只匹配 Astro 支持的图片扩展名；布局显式导入 `global.css`、颜色变量和 Markdown 扩展样式。`global.css` 通过 `postcss-import` 合并依赖共享类的 CSS，再由 Astro 集成统一执行 nesting、Tailwind 和 Autoprefixer，移除重复插件配置。
-- 新增 `scripts/styles.test.mjs`，在独立编译上下文中验证样式入口可完整编译、共享组件和 Markdown 规则已生成，且没有遗留 `@apply` 或 `@import` 指令。
+- 新增 `tests/styles.test.mjs`，在独立编译上下文中验证样式入口可完整编译、共享组件和 Markdown 规则已生成，且没有遗留 `@apply` 或 `@import` 指令。
 
 ### 外观来源与适配
 
@@ -272,7 +272,7 @@
 
 - `pnpm check`：60 个文件，0 错误、0 警告、0 提示。
 - 连续两次独立进程执行 `pnpm build` 均通过，每次生成 50 页、Pagefind 索引 44 页；未再触发 `@apply link`。保留已有 Mermaid 大分块及 Pagefind 中文词干匹配提示。
-- `node --test scripts/markdown-compat.test.mjs scripts/styles.test.mjs`：4 项通过。
+- `node --test tests/markdown-compat.test.mjs tests/styles.test.mjs`：4 项通过。
 - 全部 50 个生成 HTML 均包含横幅、背景、页脚图、2023–2026 版权与备案文本；引用的 4 份样式表均返回 HTTP 200，合并检查确认共享组件、Markdown、颜色变量和字体已进入页面样式。
 - 三张图片在旧站原文件、`public`、`dist` 与 HTTP 响应之间 SHA-256 一致，响应均为 HTTP 200 和图片类型；首页、关于、相册与 Rtems 文章页面均返回 HTTP 200。
 - 本轮内置浏览器返回 `Browser is not available: iab`；启动 Edge 后，Computer Use 因无法验证当前浏览器 URL 是否允许访问而停止。未绕过该限制，未完成桌面、手机或深浅色模式的视觉验收，也未验证页面切换后的外观。上述 HTML、CSS 与 HTTP 检查不能替代浏览器验收。
@@ -347,7 +347,7 @@
 - 对照旧站 `themes/stun/_config.yml`、`layout/_scripts/vendors.pug` 及实际 CDN 的 `canvas-nest.js`。此前实现保留了 99 个点和白色连线，但简化了运动、绘线及鼠标交互，因此效果不同。
 - 恢复旧脚本的像素坐标及每帧 `[-1, 1)` 随机速度，取消 30fps 绘制限制；普通点连线的距离平方阈值为 6000，鼠标阈值为 20000。在鼠标吸引区间内，每帧向鼠标移动差值的 3%。
 - 恢复黑色 1px 点、白色连线、画布不透明度 1，以及随距离衰减的线宽 `weight / 2` 和透明度 `weight + 0.2`；按原顺序更新各点并绘线。保留新站所需的画布层级、Swup 复用、隐藏页面暂停及减少动态效果设置。
-- 旧 CDN 脚本快照保存于 `scripts/fixtures/legacy-canvas-nest.js`，仅供回归测试。`scripts/canvas-nest.test.mjs` 以相同随机种子，在 390×844、1440×1000、2000×1000 三种视口下逐帧比较新旧实现的全部绘图指令；连续 20 帧覆盖鼠标移动、离开、窗口缩放，结果一致。另验证暂停及恢复时只有一个动画循环。
+- 旧 CDN 脚本快照保存于 `tests/legacy-canvas-nest.js`，仅供回归测试。`tests/canvas-nest.test.mjs` 以相同随机种子，在 390×844、1440×1000、2000×1000 三种视口下逐帧比较新旧实现的全部绘图指令；连续 20 帧覆盖鼠标移动、离开、窗口缩放，结果一致。另验证暂停及恢复时只有一个动画循环。
 - `pnpm check`：66 个文件，0 错误、0 警告、0 提示；`pnpm build` 通过，生成 50 页，Pagefind 索引 44 页；全部 6 项 Node 测试通过。
 - 独立 Edge 背景绘图检查确认每帧 99 个点、黑色填充、距离衰减线宽和画布不透明度 1；Swup 切换后画布与鼠标监听不重复，390px 缩放及减少动态效果的暂停、恢复均通过。绘图测量时屏蔽 Live2D 加载，另在未拦截资源的完整页面确认 Swup 正常初始化；未捕获浏览器 JavaScript 异常。
 - 已查看桌面截图；本轮未做真机检查，未部署。随机初始位置每次加载都会变化，效果对照以固定随机种子的绘图指令为准。

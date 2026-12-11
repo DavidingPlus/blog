@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
     "build": "astro build && pagefind --site dist && node scripts/split-articles.mjs",
     "preview": "astro preview",
     "astro": "astro",

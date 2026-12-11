@@ -340,7 +340,8 @@ try {
         checks.push("Short pages keep their original loading path and do not load the fragment library");
         const articleDirectory = path.join(root, routes[0].slice(1));
         const initialHtml = await readFile(path.join(articleDirectory, "index.html"), "utf8");
-        const firstFragmentUrl = initialHtml.match(/<include-fragment[^>]*src="([^"]+)"/)[1];
+        const fragmentMatch = initialHtml.match(/<include-fragment[^>]*src=(?:"([^"]+)"|([^\s>]+))/);
+        const firstFragmentUrl = fragmentMatch[1] || fragmentMatch[2];
         const fragmentDirectory = path.dirname(path.join(root, firstFragmentUrl.slice(1)));
         const fragmentFiles = (await readdir(fragmentDirectory)).filter(file => file.endsWith(".html")).sort((a, b) => parseInt(a) - parseInt(b));
         const lastFragment = await readFile(path.join(fragmentDirectory, fragmentFiles.at(-1)), "utf8");

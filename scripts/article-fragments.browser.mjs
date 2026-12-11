@@ -10,7 +10,8 @@ const root = path.resolve(process.env.BENCH_DIST || "dist");
 const label = process.argv[2] || "anchor-review";
 const articlePath = "/posts/ff333d31/";
 const initial = await readFile(path.join(root, articlePath, "index.html"), "utf8");
-const fragmentPath = initial.match(/<include-fragment[^>]+src="([^"]+)"/)[1];
+const fragmentMatch = initial.match(/<include-fragment[^>]+src=(?:"([^"]+)"|([^\s>]+))/);
+const fragmentPath = fragmentMatch[1] || fragmentMatch[2];
 const fragmentHtml = await readFile(path.join(root, fragmentPath), "utf8");
 function* walk(node) { yield node; for (const child of node.childNodes || []) yield* walk(child); }
 const headings = [...walk(parseFragment(fragmentHtml))].filter(node => /^h[1-6]$/.test(node.tagName || ""));

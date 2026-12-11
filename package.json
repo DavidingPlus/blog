@@ -7,7 +7,7 @@
     "start": "astro dev",
     "check": "astro check",
     "test": "node --test tests/*.test.mjs",
-    "build": "astro build",
+    "build": "astro build && node scripts/compress-dist.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",
@@ -69,6 +69,8 @@
     "@types/markdown-it": "^14.1.2",
     "@types/mdast": "^4.0.4",
     "@types/sanitize-html": "^2.16.0",
+    "html-minifier-terser": "^7.2.0",
+    "node-json-minify": "^3.0.0",
     "parse5": "^7.3.0",
     "postcss-import": "^16.1.1",
     "postcss-nesting": "^13.0.2"

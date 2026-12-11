@@ -76,6 +76,13 @@
         isolation: isolate;
     }
 
+    @media (min-width: 1840px) {
+        body:has(#article-pagination) #toc-inner-wrapper:has(table-of-contents) {
+            top: calc(var(--navbar-offset) + 3.75rem);
+            max-height: max(0px, calc(100dvh - var(--navbar-offset) - max(1rem, env(safe-area-inset-bottom)) - 10.25rem));
+        }
+    }
+
     .hide-scrollbar {
         scrollbar-width: none;
         -ms-overflow-style: none;

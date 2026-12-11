@@ -12,18 +12,22 @@ export function articleFragments(sitemapPages = []) {
             "astro:config:setup": ({ command, addMiddleware, updateConfig }) => {
                 if (command === "dev") {
                     addMiddleware({ entrypoint: "./src/utils/dev-article-fragments.js", order: "post" });
-                    updateConfig({ vite: { plugins: [{
-                        name: "invalidate-article-pagination",
-                        configureServer(server) {
-                            const cache = devArticleCache();
-                            cache.clear();
-                            const invalidate = (_event, file) => {
-                                if (/[/\\](src|scripts|\.astro)[/\\]/.test(file)) cache.clear();
-                            };
-                            server.watcher.on("all", invalidate);
-                            server.httpServer?.once("close", () => server.watcher.off("all", invalidate));
-                        },
-                    }] } });
+                    updateConfig({
+                        vite: {
+                            plugins: [{
+                                name: "invalidate-article-pagination",
+                                configureServer(server) {
+                                    const cache = devArticleCache();
+                                    cache.clear();
+                                    const invalidate = (_event, file) => {
+                                        if (/[/\\](src|scripts|\.astro)[/\\]/.test(file)) cache.clear();
+                                    };
+                                    server.watcher.on("all", invalidate);
+                                    server.httpServer?.once("close", () => server.watcher.off("all", invalidate));
+                                },
+                            }]
+                        }
+                    });
                 }
             },
             "astro:build:done": async ({ dir }) => {

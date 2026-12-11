@@ -11,7 +11,7 @@ import { devArticleCache } from "../scripts/dev-article-cache.mjs";
 
 test("dev invalidates after Astro's content store update as well as the original source event", async () => {
     let config;
-    articleFragments().hooks["astro:config:setup"]({ command: "dev", addMiddleware() {}, updateConfig(value) { config = value; } });
+    articleFragments().hooks["astro:config:setup"]({ command: "dev", addMiddleware() { }, updateConfig(value) { config = value; } });
     const watcher = new EventEmitter();
     const httpServer = new EventEmitter();
     config.vite.plugins[0].configureServer({ watcher, httpServer });

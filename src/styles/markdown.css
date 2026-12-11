@@ -164,3 +164,22 @@
 }
 #article-pagination [aria-disabled] { opacity: 0.35; }
 #article-page:focus { outline: none; }
+
+@media (min-width: 1840px) {
+    html.is-animating body:has(#toc table-of-contents) #article-page,
+    body:has(#toc table-of-contents) #article-page.is-changing {
+        transform: none;
+        transition-property: opacity;
+    }
+
+    body:has(#toc table-of-contents) #article-pagination {
+        position: fixed;
+        top: var(--navbar-offset);
+        right: 1rem;
+        width: var(--toc-width);
+        margin: 0;
+        padding: 0 0.5rem;
+        border-radius: var(--radius-large);
+        background: var(--card-bg);
+    }
+}

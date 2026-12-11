@@ -24,6 +24,7 @@ import { rehypeExcerpt } from "./src/plugins/rehype-excerpt.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
+import { articleFragments } from "./scripts/article-fragments-integration.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -31,6 +32,7 @@ export default defineConfig({
 	base: "/",
 	trailingSlash: "always",
 	integrations: [
+		articleFragments(),
 		tailwind({
 			nesting: true,
 		}),

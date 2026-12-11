@@ -7,7 +7,7 @@
     "start": "astro dev",
     "check": "astro check",
     "test": "node --test tests/*.test.mjs",
-    "build": "astro build && pagefind --site dist && node scripts/split-articles.mjs",
+    "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",

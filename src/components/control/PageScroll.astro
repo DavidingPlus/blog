@@ -15,6 +15,8 @@ const buttonClass =
 </div>
 
 <script>
+    import { scrollToMainGrid } from "../../utils/page-scroll";
+
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const grid = document.getElementById("main-grid");
     const topButton = document.getElementById("scroll-to-top");
@@ -54,7 +56,7 @@ const buttonClass =
 
     topButton?.addEventListener("click", () => {
         stopFollowing();
-        grid?.scrollIntoView({ block: "start", behavior: reducedMotion.matches ? "instant" : "smooth" });
+        scrollToMainGrid();
     });
 
     window.addEventListener("resize", followBottom);

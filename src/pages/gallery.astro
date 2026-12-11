@@ -6,7 +6,7 @@ import MainGridLayout from "../layouts/MainGridLayout.astro";
 
 <MainGridLayout title="相册" description="相册，共 12 张图片" lang="zh_CN">
     <meta slot="head" name="referrer" content="no-referrer" />
-    <section class="card-base px-6 sm:px-9 py-6" aria-labelledby="gallery-title" data-pagefind-body>
+    <section class="card-base page-card" aria-labelledby="gallery-title" data-pagefind-body>
         <h1 id="gallery-title" class="text-3xl font-bold text-90 mt-2 mb-6">相册</h1>
         <ul class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
             {photos.map((photo, index) => (

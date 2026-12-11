@@ -121,7 +121,7 @@ class TableOfContents extends HTMLElement {
             this.tocEntries[i].classList.remove(this.visibleClass);
             i--;
         }
-        if (min > max) {
+        if (max === -1) {
             this.activeIndicator?.setAttribute("style", `opacity: 0`);
         } else {
             let parentOffset = this.tocEl?.getBoundingClientRect().top || 0;

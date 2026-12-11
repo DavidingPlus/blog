@@ -1,27 +1,25 @@
 ---
+import type { Page } from "astro";
 import type { CollectionEntry } from "astro:content";
-import { getPostUrlBySlug } from "@utils/url-utils";
 import PostCard from "./PostCard.astro";
+import Pagination from "./control/Pagination.astro";
+
+interface Props {
+	page: Page<CollectionEntry<"posts">>;
+}
 
 const { page } = Astro.props;
 
-let delay = 0;
-const interval = 50;
+const animationStyle = (index: number) =>
+	`animation-delay: calc(var(--content-delay) + ${index * 50}ms);`;
 ---
 <div class="transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-1 md:py-0 md:bg-transparent md:gap-4 mb-4">
-    {page.data.map((entry: CollectionEntry<"posts">) => (
+    {page.data.map((entry, index) => (
         <PostCard
                 entry={entry}
-                title={entry.data.title}
-                category={entry.data.category}
-                published={entry.data.published}
-                updated={entry.data.updated}
-                url={getPostUrlBySlug(entry.slug)}
-                image={entry.data.image}
-                description={entry.data.description}
-                draft={entry.data.draft}
                 class:list="onload-animation"
-                style={`animation-delay: calc(var(--content-delay) + ${delay++ * interval}ms);`}
+                style={animationStyle(index)}
         ></PostCard>
     ))}
 </div>
+<Pagination class="mx-auto onload-animation" page={page} style={animationStyle(page.data.length)} />

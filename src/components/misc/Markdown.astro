@@ -26,16 +26,7 @@ function queueMermaid() {
     mermaidRender = mermaidRender.then(renderMermaid).catch(console.error);
 }
 queueMermaid();
-const setupMermaid = () => {
-    window.swup.hooks.on("page:view", () => {
-        queueMermaid();
-    });
-};
-if (window.swup) {
-    setupMermaid();
-} else {
-    document.addEventListener("swup:enable", setupMermaid, { once: true });
-}
+document.addEventListener("swup:page:view", queueMermaid);
 
 document.addEventListener("click", function (e: MouseEvent) {
     const target = e.target as Element | null;

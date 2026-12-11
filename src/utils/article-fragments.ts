@@ -22,6 +22,10 @@ function anchorId(hash: string) {
 }
 function stopAnchorNavigation() { anchorController?.abort(); }
 
+export function getScrollOffset() {
+    return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+}
+
 function currentManifest(): ArticleManifest | undefined {
     const text = document.getElementById("article-manifest")?.textContent;
     return text ? JSON.parse(text) : undefined;
@@ -50,10 +54,7 @@ export function followArticleAnchor(hash: string, animated = false) {
 			controller.abort();
 			return;
 		}
-		const offset =
-			parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
-			0;
-		const delta = target.getBoundingClientRect().top - offset;
+		const delta = target.getBoundingClientRect().top - getScrollOffset();
         const page = target.closest<HTMLElement>("#article-page");
         const missing = scrollY + delta - (document.documentElement.scrollHeight - innerHeight);
         if (page && missing > 1) {
@@ -100,10 +101,7 @@ export function followArticleAnchor(hash: string, animated = false) {
 			{ capture: true, signal: controller.signal },
 		);
 	}
-	const offset =
-		parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
-		0;
-	if (animated && Math.abs(target.getBoundingClientRect().top - offset) > 1)
+	if (animated && Math.abs(target.getBoundingClientRect().top - getScrollOffset()) > 1)
 		document.addEventListener("swup:scroll:end", start, {
 			once: true,
 			signal: controller.signal,

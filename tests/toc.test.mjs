@@ -66,6 +66,14 @@ test("TOC removes its capturing click listener during cleanup", () => {
     assert.equal(args[2], true);
 });
 
+test("TOC hides the active indicator when there are no headings", () => {
+    const { toc } = fixture();
+    let style;
+    toc.activeIndicator = { setAttribute: (_name, value) => { style = value; } };
+    toc.toggleActiveHeading();
+    assert.equal(style, "opacity: 0");
+});
+
 test("a heading remains active while any of its continuation sections is visible", () => {
     const { toc } = fixture();
     const first = {};

@@ -12,7 +12,7 @@ const { Content } = await render(notFoundPost);
 
 <MainGridLayout title="404 Not Found" description="您似乎找到了不存在的页面" lang="zh_CN">
     <meta slot="head" name="robots" content="noindex" />
-    <section class="card-base px-6 sm:px-9 py-6" aria-label="404 Not Found" data-pagefind-ignore>
+    <section class="card-base page-card" aria-label="404 Not Found" data-pagefind-ignore>
         <Markdown class="mt-2">
             <Content />
         </Markdown>

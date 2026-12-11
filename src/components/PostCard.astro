@@ -4,25 +4,18 @@ import path from "node:path";
 import { Icon } from "astro-icon/components";
 import I18nKey from "../i18n/i18nKey";
 import { i18n } from "../i18n/translation";
-import { getDir } from "../utils/url-utils";
+import { getDir, getPostUrlBySlug } from "../utils/url-utils";
 import ImageWrapper from "./misc/ImageWrapper.astro";
 import PostMetadata from "./PostMeta.astro";
 
 interface Props {
 	class?: string;
 	entry: CollectionEntry<"posts">;
-	title: string;
-	url: string;
-	published: Date;
-	updated?: Date;
-	category: string | null;
-	image: string;
-	description: string;
-	draft: boolean;
 	style: string;
 }
-const { entry, title, url, published, updated, category, image, style } =
-	Astro.props;
+const { entry, style } = Astro.props;
+const { title, published, updated, category, image } = entry.data;
+const url = getPostUrlBySlug(entry.slug);
 const className = Astro.props.class;
 
 const hasCover = image !== undefined && image !== null && image !== "";

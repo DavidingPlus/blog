@@ -199,9 +199,6 @@ const bannerOffset =
 		@apply h-[var(--banner-height-home)];
 	}
 
-	.enable-banner.is-home #banner {
-		@apply h-[var(--banner-height-home)] translate-y-0
-	}
 	.enable-banner #banner {
 		@apply h-[var(--banner-height-home)] translate-y-0;
 	}
@@ -233,7 +230,8 @@ const bannerOffset =
 <script>
 import '../utils/comments';
 import '../utils/reading-progress';
-import { followArticleAnchor } from '../utils/article-fragments';
+import { followArticleAnchor, getScrollOffset } from '../utils/article-fragments';
+import { scrollToMainGrid } from '../utils/page-scroll';
 import '../utils/site-effects';
 import '../utils/visits';
 import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
@@ -290,10 +288,7 @@ function disableAnimation() {
 const bannerEnabled = !!document.getElementById('banner-wrapper')
 document.getElementById('banner-scroll')?.addEventListener('click', async () => {
 	await Promise.allSettled((document.getElementById('main-grid')?.getAnimations() ?? []).map(animation => animation.finished));
-	document.getElementById('main-grid')?.scrollIntoView({
-		behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-		block: 'start',
-	});
+	scrollToMainGrid();
 });
 
 function setClickOutsideToClose(panel: string, ignores: string[]) {
@@ -357,7 +352,7 @@ const setup = () => {
 	const scrollPlugin = window.swup.findPlugin('SwupScrollPlugin');
 	if (scrollPlugin) {
 		// Swup scrolls to coordinates, so native scroll-padding alone cannot clear the navbar.
-		scrollPlugin.options.offset = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+		scrollPlugin.options.offset = getScrollOffset;
 	}
 	window.swup.hooks.on('scroll:anchor', (visit: {scroll: {animate: boolean}}, {hash}: {hash: string}) => {
 		followArticleAnchor(hash, visit.scroll.animate);

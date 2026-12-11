@@ -3,12 +3,13 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils.ts";
 
+function getVisiblePosts() {
+	return getCollection("posts", ({ data }) => !import.meta.env.PROD || data.draft !== true);
+}
+
 // Retrieve posts and sort them by update date, falling back to publication date.
 async function getRawSortedPosts() {
-	const allBlogPosts = await getCollection("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
-
+	const allBlogPosts = await getVisiblePosts();
 	const sorted = allBlogPosts.sort((a, b) => {
 		const dateA = a.data.updated ?? a.data.published;
 		const dateB = b.data.updated ?? b.data.published;
@@ -79,9 +80,7 @@ export async function getCategoryTree(): Promise<Map<string, CategoryNode>> {
 }
 
 export async function getCategoryList(): Promise<Category[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allBlogPosts = await getVisiblePosts();
 	const count: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
 		if (!post.data.category) {

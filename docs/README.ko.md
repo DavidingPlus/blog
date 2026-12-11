@@ -66,7 +66,6 @@ Astro의 기본 [GitHub Flavored Markdown](https://github.github.com/gfm/) 지�
 | `pnpm dev`                          | `localhost:4321`에서 로컬 개발 서버를 시작합니다.      |
 | `pnpm build`                        | `./dist/`에 프로덕션 사이트를 구축합니다.         |
 | `pnpm check`                        | 코드에서 오류를 확인합니다.         |
-| `pnpm format`                        | Biome을 사용하여 코드를 포멧합니다.         |
 | `pnpm preview`                      | 배포하기 전에 로컬에서 빌드 미리보기     |
 | `pnpm new-post <filename>`          | 새 게시물 작성                                |
 | `pnpm astro ...`                    | `astro add`, `astro check`와 같은 CLI 명령어 실행 |

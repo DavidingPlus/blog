@@ -69,7 +69,6 @@ lang: jp      # เขียนค่านี้เมื่อภาษาข�
 | `pnpm build`               | Build เว็บไซต์สำหรับใช้งานจริงไปยังโฟลเดอร์ `./dist/`         |
 | `pnpm preview`             | ดูตัวอย่าง build ของคุณแบบ local ก่อนที่จะ deploy จริง         |
 | `pnpm check`               | ดำเนินการตรวจสอบหาข้อผิดพลาดในโค้ดของคุณ                    |
-| `pnpm format`              | จัดรูปแบบโค้ดของคุณด้วย Biome                               |
 | `pnpm new-post <filename>` | สร้างโพสต์ใหม่                                            |
 | `pnpm astro ...`           | รันคำสั่ง CLI เช่น `astro add`, `astro check`              |
 | `pnpm astro --help`        | แสดงวิธีใช้งาน Astro CLI                                  |

@@ -1,4 +1,7 @@
 .expressive-code {
+    /* Keep code layout and counters local without estimating offscreen heights. */
+    contain: layout style;
+
     .frame {
         @apply !shadow-none;
     }

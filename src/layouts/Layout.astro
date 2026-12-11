@@ -76,7 +76,6 @@ const bannerOffset =
 
 <!DOCTYPE html>
 <html lang={siteLang} class="bg-[var(--page-bg)] transition text-[14px] md:text-[16px]"
-	  data-overlayscrollbars-initialize
 >
 	<head>
 
@@ -114,7 +113,7 @@ const bannerOffset =
 
 		<!-- Set the theme before the page is rendered to avoid a flash -->
 		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, PAGE_WIDTH, configHue}}>
-			// OverlayScrollbars moves body children; start entrance animations after module setup.
+			// Start entrance animations after module setup.
 			if (document.readyState === 'loading') {
 				const root = document.documentElement;
 				root.classList.add('is-initializing');
@@ -157,7 +156,6 @@ const bannerOffset =
 
 	</head>
 	<body class="isolate min-h-screen transition" class:list={[{"is-home": isHomePage, "enable-banner": enableBanner}]}
-		  data-overlayscrollbars-initialize
 	>
 		<div aria-hidden="true" class="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat dark:brightness-[.45]"
 			style={{ backgroundImage: `url('${siteConfig.background.startsWith("/") ? url(siteConfig.background) : siteConfig.background}')` }}></div>
@@ -180,6 +178,7 @@ const bannerOffset =
 	'banner-height': `${BANNER_HEIGHT}vh`,
 }}>
 @tailwind components;
+#reading-progress { contain: strict; }
 #reading-progress::-webkit-progress-bar { background: transparent; }
 #reading-progress::-webkit-progress-value { background: var(--primary); }
 #reading-progress::-moz-progress-bar { background: var(--primary); }
@@ -207,7 +206,7 @@ const bannerOffset =
 		@apply h-[var(--banner-height-home)] translate-y-0;
 	}
 	.enable-banner #main-grid {
-		@apply translate-y-0;
+		transform: none;
 	}
 	.enable-banner.is-home #main-grid {
 		@apply translate-y-[var(--main-panel-offset)];
@@ -232,17 +231,10 @@ const bannerOffset =
 </style>
 
 <script>
-import 'overlayscrollbars/overlayscrollbars.css';
 import '../utils/comments';
 import '../utils/reading-progress';
 import '../utils/site-effects';
 import '../utils/visits';
-import {
-	OverlayScrollbars,
-	// ScrollbarsHidingPlugin,
-	// SizeObserverPlugin,
-	// ClickScrollPlugin
-} from 'overlayscrollbars';
 import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
 import {pathsEqual, url} from "../utils/url-utils";
 import {
@@ -331,71 +323,6 @@ function loadHue() {
 	setHue(getHue())
 }
 
-function initCustomScrollbar() {
-	const bodyElement = document.querySelector('body');
-	if (!bodyElement) return;
-	OverlayScrollbars(
-		// docs say that a initialization to the body element would affect native functionality like window.scrollTo
-		// but just leave it here for now
-		{
-			target: bodyElement,
-			cancel: {
-				nativeScrollbarsOverlaid: true,    // don't initialize the overlay scrollbar if there is a native one
-			}
-		}, {
-		scrollbars: {
-			theme: 'scrollbar-base scrollbar-auto py-1',
-			autoHide: 'move',
-			autoHideDelay: 500,
-			autoHideSuspend: false,
-		},
-	});
-
-	const katexElements = document.querySelectorAll('.katex-display') as NodeListOf<HTMLElement>;
-
-	const katexObserverOptions = {
-		root: null,
-		rootMargin: '100px',
-		threshold: 0.1
-	};
-
-	const processKatexElement = (element: HTMLElement) => {
-		if (!element.parentNode) return;
-		if (element.hasAttribute('data-scrollbar-initialized')) return;
-
-		const container = document.createElement('div');
-		container.className = 'katex-display-container';
-		container.setAttribute('aria-label', 'scrollable container for formulas');
-
-		element.parentNode.insertBefore(container, element);
-		container.appendChild(element);
-
-		OverlayScrollbars(container, {
-			scrollbars: {
-				theme: 'scrollbar-base scrollbar-auto',
-				autoHide: 'leave',
-				autoHideDelay: 500,
-				autoHideSuspend: false
-			}
-		});
-
-		element.setAttribute('data-scrollbar-initialized', 'true');
-	};
-
-	const katexObserver = new IntersectionObserver((entries, observer) => {
-		entries.forEach(entry => {
-			if (entry.isIntersecting) {
-			processKatexElement(entry.target as HTMLElement);
-			observer.unobserve(entry.target);
-			}
-		});
-	}, katexObserverOptions);
-
-	katexElements.forEach(element => {
-		katexObserver.observe(element);
-	});
-}
-
 function showBanner() {
 	if (!siteConfig.banner.enable) return;
 
@@ -412,7 +339,6 @@ function init() {
 	// disableAnimation()()		// TODO
 	loadTheme();
 	loadHue();
-	initCustomScrollbar();
 	showBanner();
 }
 
@@ -443,7 +369,6 @@ const setup = () => {
 			visit.scroll.animate = false;
 		}
 	});
-	window.swup.hooks.on('content:replace', initCustomScrollbar)
 	window.swup.hooks.before('content:replace', (visit: {to: {url: string}}) => {
 		if (!document.body.hasAttribute('data-layout-instant')) return;
 		document.body.classList.toggle('is-home', pathsEqual(visit.to.url, url('/')));

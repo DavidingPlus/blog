@@ -4,8 +4,8 @@ import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { parse, serialize } from "parse5";
 
-const MIN_ARTICLE_BYTES = 192 * 1024;
 const PART_BYTES = 64 * 1024;
+const PART_ELEMENTS = 1000;
 const attr = (node, name) => node.attrs?.find(item => item.name === name)?.value;
 const html = nodes => serialize({ nodeName: "#document-fragment", childNodes: nodes });
 
@@ -25,18 +25,26 @@ function* blocks(nodes) {
     }
 }
 
-export function splitArticle(source) {
-    const document = parse(source, { sourceCodeLocationInfo: true });
+export function prepareArticle(source) {
+    const document = parse(source);
     const article = find(document, node => attr(node, "class")?.split(/\s+/).includes("markdown-content"));
     if (!article || attr(article, "data-article-fragments")) return null;
-    const location = article.sourceCodeLocation;
-    if (!location?.startTag || !location.endTag) return null;
-    const original = source.slice(location.startTag.endOffset, location.endTag.startOffset);
-    if (Buffer.byteLength(original) < MIN_ARTICLE_BYTES) return null;
-
     const canonical = find(document, node => node.tagName === "link" && attr(node, "rel") === "canonical");
+    if (!canonical) return null;
     const pageUrl = new URL(attr(canonical, "href"));
-    const fullUrl = new URL("_full.html", pageUrl).pathname;
+    // Expressive Code emits its shared CSS/module once, inside the first code block.
+    // Keep those prerequisites on every independent page and outside the replaced container.
+    const head = find(document, node => node.tagName === "head");
+    const assets = [];
+    find(article, node => {
+        if ((node.tagName === "link" && attr(node, "rel") === "stylesheet") || (node.tagName === "script" && attr(node, "src"))) assets.push(node);
+        return false;
+    });
+    for (const asset of assets) {
+        asset.parentNode.childNodes.splice(asset.parentNode.childNodes.indexOf(asset), 1);
+        asset.parentNode = head;
+        head.childNodes.push(asset);
+    }
     const toc = find(document, node => attr(node, "id") === "toc");
     const tocIds = new Set();
     if (toc) find(toc, node => {
@@ -45,8 +53,10 @@ export function splitArticle(source) {
         return false;
     });
     const chunks = [];
+    const anchors = Object.create(null);
     let chunk = "";
     let bytes = 0;
+    let elements = 0;
     let group = [];
     let heading = "";
 
@@ -61,6 +71,7 @@ export function splitArticle(source) {
         if (chunk) chunks.push(chunk);
         chunk = "";
         bytes = 0;
+        elements = 0;
     }
 
     for (const node of blocks(article.childNodes)) {
@@ -71,39 +82,98 @@ export function splitArticle(source) {
             if (!tocIds.size || tocIds.has(id)) heading = id;
         }
         const size = Buffer.byteLength(html([node]));
+        let count = 0;
+        const ids = [];
+        find(node, child => {
+            if (child.tagName) count++;
+            const id = attr(child, "id");
+            if (id) ids.push(id);
+            return false;
+        });
         const orphanHeading = group.length === 1 && /^h[1-6]$/.test(group[0].tagName || "");
-        if (bytes && bytes + size > PART_BYTES && !orphanHeading) {
+        // Keep semantic blocks (code, tables, lists, math) intact, even if one exceeds the budget.
+        if (bytes && (bytes + size > PART_BYTES || elements + count > PART_ELEMENTS) && !orphanHeading) {
             flushChunk();
         }
         group.push(node);
+        for (const id of ids) if (!Object.hasOwn(anchors, id)) anchors[id] = chunks.length;
         bytes += size;
+        elements += count;
     }
     flushChunk();
-    if (chunks.length < 2) return null;
+    if (!chunks.length) chunks.push("");
 
     const version = createHash("sha256").update(JSON.stringify(chunks)).digest("hex").slice(0, 12);
 
     const totalBytes = chunks.reduce((total, chunk) => total + Buffer.byteLength(chunk), 0);
+    const pages = chunks.map((_, index) => index ? new URL(`page/${index + 1}/`, pageUrl).pathname : pageUrl.pathname);
+    const manifest = { base: pageUrl.pathname, version, pages, anchors };
+    const manifestJson = JSON.stringify(manifest).replaceAll("<", "\\u003c");
+    // Resolve original hash links before moving content to a deeper static route.
+    function rewriteLinks(node, index) {
+        find(node, child => {
+            for (const item of child.attrs || []) {
+                if (!["href", "src", "poster"].includes(item.name) || !item.value || item.value.startsWith("data:")) continue;
+                const target = new URL(item.value, pageUrl);
+                if (child.tagName === "a" && item.name === "href" && target.origin === pageUrl.origin && target.pathname === pageUrl.pathname && target.hash) {
+                    let id;
+                    try { id = decodeURIComponent(target.hash.slice(1)); } catch { continue; }
+                    const owner = anchors[id];
+                    if (owner !== undefined) item.value = (owner === index ? "" : pages[owner]) + target.hash;
+                } else if (!/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(item.value)) {
+                    item.value = target.href;
+                }
+            }
+            return false;
+        });
+    }
+    const parent = article.parentNode;
+    const articlePosition = parent.childNodes.indexOf(article);
+    const startTag = html([{ ...article, childNodes: [] }]).slice(0, -`</${article.tagName}>`.length);
+    const complete = find(document, node => attr(node, "data-article-complete") !== undefined);
+    const completion = complete ? html([complete]) : "";
+    if (complete) complete.parentNode.childNodes.splice(complete.parentNode.childNodes.indexOf(complete), 1);
     let consumed = 0;
-    const fragments = new Map();
-    const parts = chunks.map((chunk, index) => {
-        const start = consumed / totalBytes;
+    const ranges = chunks.map(chunk => {
+        const start = consumed / (totalBytes || 1);
         consumed += Buffer.byteLength(chunk);
-        const end = consumed / totalBytes;
-        const marker = `<div class="article-part-marker" data-article-part="${index}" data-article-start="${start}" data-article-end="${end}" aria-hidden="true"></div>`;
-        const next = index + 1 < chunks.length
-            ? `<include-fragment class="article-fragment" data-article-next src="${new URL(`_fragments/${version}/${index + 1}.html`, pageUrl).pathname}" loading="lazy"><span class="article-fragment-loading" role="status">正在加载后续内容…</span><a class="article-fragment-error no-styling" href="${fullUrl}" data-no-swup>加载失败，查看完整文章</a></include-fragment>`
-            : "";
-        return marker + chunk + next;
+        return { start, end: consumed / (totalBytes || 1) };
     });
-    for (let index = 1; index < parts.length; index++) fragments.set(`_fragments/${version}/${index}.html`, parts[index]);
-    // DOMParser parses noscript children as live nodes during Swup navigation.
-    const fallback = `<noscript><p><a href="${fullUrl}" data-no-swup>查看完整文章</a></p></noscript>`;
-    return {
-        version,
-        html: source.slice(0, location.startTag.endOffset - 1) + ` data-article-fragments="${parts.length}">` + parts[0] + fallback + source.slice(location.endTag.startOffset),
-        fragments,
-    };
+    // TOC links stay absolute while only the requested body is serialized in dev.
+    if (toc) rewriteLinks(toc, -1);
+    function renderPage(index) {
+        if (!Number.isInteger(index) || index < 0 || index >= chunks.length) return;
+        const chunk = chunks[index];
+        const { start, end } = ranges[index];
+        const link = (offset, label, rel) => pages[index + offset]
+            ? `<a class="btn-card article-page-button" href="${pages[index + offset]}" rel="${rel}">${label}</a>`
+            : `<span class="article-page-button" aria-disabled="true">${label}</span>`;
+        const wrapper = `<div id="article-page" data-article-base="${pageUrl.pathname}" data-article-index="${index}" data-article-start="${start}" data-article-end="${end}" tabindex="-1">` +
+            startTag.slice(0, -1) + ` data-article-fragments="${chunks.length}"><div data-article-part="${index}">${chunk}</div></div>` +
+            `<nav id="article-pagination" aria-label="文章分页" data-pagefind-ignore>${link(-1, "‹ 上一页", "prev")}<span role="status" aria-live="polite">第 ${index + 1} / ${chunks.length} 页</span>${link(1, "下一页 ›", "next")}</nav>` +
+            (index === chunks.length - 1 ? completion : "") +
+            `<script id="article-manifest" type="application/json" data-swup-ignore-script>${manifestJson}</script></div>`;
+        const page = parse(wrapper).childNodes.find(node => node.tagName === "html").childNodes.find(node => node.tagName === "body").childNodes[0];
+        page.parentNode = parent;
+        parent.childNodes[articlePosition] = page;
+        // The TOC is persistent during fragment visits, so its links always name their real page.
+        rewriteLinks(page, index);
+        canonical.attrs.find(item => item.name === "href").value = new URL(pages[index], pageUrl).href;
+        find(document, node => {
+            if (node.tagName === "meta" && attr(node, "property") === "og:url") node.attrs.find(item => item.name === "content").value = new URL(pages[index], pageUrl).href;
+            return false;
+        });
+        return serialize(document);
+    }
+    return { version, manifest, renderPage };
+}
+
+export function splitArticle(source) {
+    const plan = prepareArticle(source);
+    if (!plan) return null;
+    const fragments = new Map();
+    for (let index = 1; index < plan.manifest.pages.length; index++) fragments.set(`page/${index + 1}/index.html`, plan.renderPage(index));
+    return { version: plan.version, manifest: plan.manifest, html: plan.renderPage(0), fragments };
 }
 
 export async function splitArticles(directory = "dist") {
@@ -111,20 +181,24 @@ export async function splitArticles(directory = "dist") {
     const files = await readdir(posts, { recursive: true });
     let articles = 0;
     let fragments = 0;
-    for (const file of files.filter(file => path.basename(file) === "index.html")) {
+    const routes = [];
+    for (const file of files.filter(file => path.basename(file) === "index.html" && !file.split(path.sep).includes("page"))) {
         const filename = path.join(posts, file);
         const source = await readFile(filename, "utf8");
         const result = splitArticle(source);
         if (!result) continue;
         const parent = path.dirname(filename);
-        await mkdir(path.join(parent, "_fragments", result.version), { recursive: true });
-        await writeFile(path.join(parent, "_full.html"), source);
-        for (const [file, contents] of result.fragments) await writeFile(path.join(parent, file), contents);
+        for (const [file, contents] of result.fragments) {
+            await mkdir(path.dirname(path.join(parent, file)), { recursive: true });
+            await writeFile(path.join(parent, file), contents);
+        }
         await writeFile(filename, result.html);
         articles++;
         fragments += result.fragments.size;
+        routes.push(...result.manifest.pages.slice(1));
     }
-    console.log(`Article fragments: ${articles} long articles, ${fragments} deferred HTML files.`);
+    console.log(`Article pagination: ${articles} articles, ${articles + fragments} independent pages.`);
+    return routes;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

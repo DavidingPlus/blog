@@ -4,19 +4,12 @@ import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 
-const source = (await readFile(new URL("../src/utils/article-fragments.ts", import.meta.url), "utf8"))
-    .replace('import("@github/include-fragment-element")', "Promise.resolve()");
+const source = (await readFile(new URL("../src/utils/article-fragments.ts", import.meta.url), "utf8"));
 const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS } }).outputText;
 function fixture() {
-    const loader = new EventTarget();
-    loader.classList = new Set();
-    loader.classList.contains = loader.classList.has.bind(loader.classList);
-    loader.getBoundingClientRect = () => ({ top: 5000 });
-    let requests = 0;
-    Object.defineProperty(loader, "loading", { set() { requests++; } });
-    const article = { isConnected: true, querySelector: () => loader, getBoundingClientRect: () => ({ bottom: 5000 }) };
+    const article = { isConnected: true };
     let targetTop = 2000;
-    const heading = { isConnected: true, closest: () => article, getBoundingClientRect: () => ({ top: targetTop - context.scrollY }) };
+    const heading = { isConnected: true, closest: selector => selector === "#article-page" ? null : article, getBoundingClientRect: () => ({ top: targetTop - context.scrollY }) };
     const document = new EventTarget();
     document.documentElement = {};
     document.fonts = { ready: Promise.resolve() };
@@ -36,43 +29,19 @@ function fixture() {
         cancelAnimationFrame: id => frames.delete(id),
     });
     vm.runInContext(compiled, context);
-    return { ...context.exports, article, loader, document, window, observers, scrolls,
-        get requests() { return requests; },
+    return { ...context.exports, article, document, window, observers, scrolls,
         moveHeading(delta) { targetTop += delta; },
         flush() { const pending = [...frames.values()]; frames.clear(); pending.forEach(callback => callback()); },
     };
 }
 
-test("previously failed fragments return instead of waiting for an event that will never recur", async () => {
-    const f = fixture();
-    f.loader.classList.add("is-error");
-    assert.equal(await f.revealArticleTarget("#missing"), false);
-    assert.equal(f.requests, 0);
-});
-
-test("cancelled fragment navigation resolves while the network is still pending", async () => {
-    const f = fixture();
-    const controller = new AbortController();
-    const pending = f.revealArticleTarget("#missing", undefined, controller.signal);
-    await Promise.resolve();
-    controller.abort();
-    assert.equal(await pending, false);
-});
-
-test("a new Swup visit releases pending restoration work on the old article", async () => {
-    const f = fixture();
-    const pending = f.revealArticleTarget("#missing");
-    await Promise.resolve();
-    f.document.dispatchEvent(new Event("swup:visit:start"));
-    assert.equal(await pending, false);
-});
-
-test("manual input releases a prefix load before Swup can start a queued visit", async () => {
-    const f = fixture();
-    const pending = f.revealArticleTarget("#missing");
-    await Promise.resolve();
-    f.window.dispatchEvent(new Event("pointerdown"));
-    assert.equal(await pending, false);
+test("legacy anchors resolve directly to their owner, including encoded and non-TOC IDs", () => {
+    const { resolveArticleHash } = fixture();
+    const manifest = { pages: ["/posts/a/", "/posts/a/page/2/"], anchors: { "章节": 1, "fn-1": 0 } };
+    assert.equal(resolveArticleHash(manifest, "#%E7%AB%A0%E8%8A%82"), manifest.pages[1]);
+    assert.equal(resolveArticleHash(manifest, "#fn-1"), manifest.pages[0]);
+    for (const hash of ["#unknown", "#%zz", "#__proto__", "#"]) assert.equal(resolveArticleHash(manifest, hash), undefined);
+    assert.equal(resolveArticleHash(undefined, "#heading"), undefined);
 });
 
 test("anchor positioning follows late layout changes and stops when the reader scrolls", () => {

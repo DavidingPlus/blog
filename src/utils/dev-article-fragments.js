@@ -1,30 +1,42 @@
 import { defineMiddleware } from "astro:middleware";
-import { splitArticle } from "../../scripts/split-articles.mjs";
+import { prepareArticle } from "../../scripts/split-articles.mjs";
+import { devArticleCache } from "../../scripts/dev-article-cache.mjs";
 
-const fragments = new Map();
+const cache = devArticleCache();
+
+function pageResponse(article, index) {
+    if (!article.pages.has(index)) {
+        const content = article.plan.renderPage(index);
+        if (content === undefined) return new Response("Not found", { status: 404 });
+        article.pages.set(index, content);
+        if (article.pages.size > 3) article.pages.delete(article.pages.keys().next().value);
+    }
+    return new Response(article.pages.get(index), { headers: article.headers });
+}
 
 export const onRequest = defineMiddleware(async (context, next) => {
-    if (!context.url.pathname.startsWith("/posts/")) return next();
+    if (context.request.method !== "GET" || !context.url.pathname.startsWith("/posts/")) return next();
 
     const pathname = context.url.pathname;
-    if (pathname.includes("/_fragments/") || pathname.endsWith("/_full.html")) {
-        const content = fragments.get(pathname);
-        return content === undefined
+    const pageRoute = pathname.match(/^(.*\/)page\/(\d+)\/$/);
+    if (pageRoute) {
+        if (!cache.get(pageRoute[1])) await context.rewrite(new URL(pageRoute[1], context.url));
+        const article = cache.get(pageRoute[1]);
+        return article === undefined
             ? new Response("Not found", { status: 404 })
-            : new Response(content, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+            : pageResponse(article, Number(pageRoute[2]) - 1);
     }
 
-    const response = await next();
-    if (context.request.method !== "GET" || !response.ok || !response.headers.get("content-type")?.includes("text/html")) return response;
-
-    const source = await response.clone().text();
-    const result = splitArticle(source);
-    if (!result) return response;
-
     const pagePath = pathname.endsWith("/") ? pathname : `${pathname}/`;
-    fragments.set(`${pagePath}_full.html`, source);
-    for (const [file, content] of result.fragments) fragments.set(`${pagePath}${file}`, content);
-    const headers = new Headers(response.headers);
-    headers.delete("content-length");
-    return new Response(result.html, { status: response.status, statusText: response.statusText, headers });
+    let original;
+    const article = await cache.load(pagePath, async () => {
+        original = await next();
+        if (!original.ok || !original.headers.get("content-type")?.includes("text/html")) return;
+        const plan = prepareArticle(await original.clone().text());
+        if (!plan) return;
+        const headers = new Headers(original.headers);
+        headers.delete("content-length");
+        return { plan, headers, pages: new Map() };
+    });
+    return article ? pageResponse(article, 0) : original || next();
 });

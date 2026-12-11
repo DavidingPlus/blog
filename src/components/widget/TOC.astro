@@ -62,7 +62,7 @@ class TableOfContents extends HTMLElement {
     observer: IntersectionObserver;
     anchorNavTarget: HTMLElement | null = null;
     headingIdxMap = new Map<string, number>();
-    headings: HTMLElement[] = [];
+    headings: (HTMLElement | undefined)[] = [];
     sections: HTMLElement[] = [];
     sectionIdxMap = new Map<Element, number>();
     visibleSections = new Set<Element>();
@@ -208,7 +208,7 @@ class TableOfContents extends HTMLElement {
             const id = decodeURIComponent(anchor.hash?.substring(1));
             const idx = this.headingIdxMap.get(id);
             if (idx !== undefined) {
-                this.anchorNavTarget = this.headings[idx];
+                this.anchorNavTarget = this.headings[idx] || null;
             } else {
                 this.anchorNavTarget = null;
             }
@@ -221,7 +221,7 @@ class TableOfContents extends HTMLElement {
 
     connectedCallback() {
         this.layoutMedia.addEventListener("change", this.setupLayout);
-        document.addEventListener("article:fragment-loaded", this.setupLayout);
+        document.addEventListener("swup:page:view", this.setupLayout);
         this.setupLayout();
     };
 
@@ -251,14 +251,16 @@ class TableOfContents extends HTMLElement {
         this.activeIndicator = document.getElementById("active-indicator");
 
         this.tocEntries = Array.from(
-            document.querySelectorAll<HTMLAnchorElement>("#toc a[href^='#']")
-        ).filter(entry => document.getElementById(decodeURIComponent(entry.hash.substring(1))));
+            document.querySelectorAll<HTMLAnchorElement>("#toc a[href*='#']")
+        );
+        this.tocEntries.forEach(entry => entry.classList.remove(this.visibleClass));
 
         if (this.tocEntries.length === 0) return;
 
         this.headings = new Array(this.tocEntries.length);
         for (let i = 0; i < this.tocEntries.length; i++) {
             const id = decodeURIComponent(this.tocEntries[i].hash?.substring(1));
+            this.headingIdxMap.set(id, i);
             const heading = document.getElementById(id);
             const section = heading?.parentElement;
             if (heading instanceof HTMLElement && section instanceof HTMLElement) {
@@ -285,7 +287,7 @@ class TableOfContents extends HTMLElement {
 
     disconnectedCallback() {
         this.layoutMedia.removeEventListener("change", this.setupLayout);
-        document.removeEventListener("article:fragment-loaded", this.setupLayout);
+        document.removeEventListener("swup:page:view", this.setupLayout);
         this.cleanup();
     };
 
@@ -300,6 +302,10 @@ class TableOfContents extends HTMLElement {
         this.visibleSections.clear();
         this.activeRangeKey = "";
         this.anchorNavTarget = null;
+        this.headings = [];
+        this.sections = [];
+        this.tocEntries = [];
+        this.active = [];
     };
 }
 

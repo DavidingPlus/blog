@@ -26,9 +26,6 @@ function queueMermaid() {
     mermaidRender = mermaidRender.then(renderMermaid).catch(console.error);
 }
 queueMermaid();
-document.addEventListener("article:fragment-loaded", () => {
-    queueMermaid();
-});
 const setupMermaid = () => {
     window.swup.hooks.on("page:view", () => {
         queueMermaid();

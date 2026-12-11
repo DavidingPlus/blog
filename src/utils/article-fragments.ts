@@ -1,93 +1,39 @@
-import type { IncludeFragmentElement } from "@github/include-fragment-element";
+interface ArticleManifest {
+    base: string;
+    pages: string[];
+    anchors: Record<string, number>;
+}
+type ArticleVisit = {
+    done: boolean;
+    to: { url: string; hash?: string };
+    fragmentVisit?: unknown;
+    scroll: { target?: string };
+    history: { popstate: boolean };
+};
+type LoadArgs = { options: RequestInit };
+type PageResponse = { url: string; html: string };
 
-let elementReady: Promise<unknown> | undefined;
 let anchorController: AbortController | undefined;
-let navigationController = new AbortController();
-
+let paddedArticle: HTMLElement | undefined;
+let originalPadding = "";
+function resetAnchorSpace() {
+    if (paddedArticle) paddedArticle.style.paddingBottom = originalPadding;
+    paddedArticle = undefined;
+}
 function anchorId(hash: string) {
-	try {
-		return decodeURIComponent(hash.slice(1));
-	} catch {
-		return undefined;
-	}
+    try { return decodeURIComponent(hash.slice(1)); } catch { return undefined; }
+}
+function stopAnchorNavigation() { anchorController?.abort(); }
+
+function currentManifest(): ArticleManifest | undefined {
+    const text = document.getElementById("article-manifest")?.textContent;
+    return text ? JSON.parse(text) : undefined;
 }
 
-function registerElement() {
-	return (elementReady ??= import("@github/include-fragment-element"));
-}
-
-function initArticleFragments() {
-	if (!document.querySelector("include-fragment[data-article-next]")) return;
-	void registerElement().catch(() => {
-		document
-			.querySelectorAll("include-fragment[data-article-next]")
-			.forEach((element) => element.classList.add("is-error"));
-	});
-}
-
-// Navigation asks the library for the missing prefix; normal reading uses its own lazy observer.
-export async function revealArticleTarget(
-	hash?: string,
-	top?: number,
-	signal?: AbortSignal,
-) {
-	const article = document.querySelector<HTMLElement>(
-		".markdown-content[data-article-fragments]",
-	);
-	if (!article) return true;
-	const id = hash ? anchorId(hash) : undefined;
-	if (hash && !id) return false;
-	signal ??= navigationController.signal;
-	try {
-		await registerElement();
-	} catch {
-		return false;
-	}
-	while (article.isConnected && !signal?.aborted) {
-		if (id && document.getElementById(id)) return true;
-		const loader = article.querySelector<IncludeFragmentElement>(
-			"include-fragment[data-article-next]",
-		);
-		const end = (loader || article).getBoundingClientRect();
-		if (
-			!hash &&
-			(top === undefined ||
-				(loader ? end.top : end.bottom) + scrollY >= top + innerHeight)
-		)
-			return true;
-		if (!loader) return !hash;
-		if (loader.classList.contains("is-error")) return false;
-		const replaced = new Promise<boolean>((resolve) => {
-			const done = () => {
-				cleanup();
-				resolve(true);
-			};
-			const failed = () => {
-				cleanup();
-				resolve(false);
-			};
-			const cleanup = () => {
-				loader.removeEventListener("include-fragment-replaced", done);
-				loader.removeEventListener("error", failed);
-				signal.removeEventListener("abort", failed);
-			};
-			loader.addEventListener("include-fragment-replaced", done);
-			loader.addEventListener("error", failed);
-			signal.addEventListener("abort", failed, { once: true });
-			loader.loading = "eager";
-		});
-		if (!(await replaced)) return false;
-	}
-	return false;
-}
-
-function stopAnchorNavigation() {
-	anchorController?.abort();
-}
-
-function cancelArticleNavigation() {
-	stopAnchorNavigation();
-	navigationController.abort();
+export function resolveArticleHash(manifest: ArticleManifest | undefined, hash: string) {
+    const id = anchorId(hash);
+    if (!manifest || !id || !Object.hasOwn(manifest.anchors, id)) return;
+    return manifest.pages[manifest.anchors[id]];
 }
 
 // Keep the heading aligned while late images, fonts and diagrams change the prefix geometry.
@@ -97,6 +43,7 @@ export function followArticleAnchor(hash: string, animated = false) {
 	const article = target?.closest(".markdown-content[data-article-fragments]");
 	if (!target || !article) return;
 	stopAnchorNavigation();
+    resetAnchorSpace();
 	const controller = new AbortController();
 	anchorController = controller;
 	let frame = 0;
@@ -110,6 +57,17 @@ export function followArticleAnchor(hash: string, animated = false) {
 			parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) ||
 			0;
 		const delta = target.getBoundingClientRect().top - offset;
+        const page = target.closest<HTMLElement>("#article-page");
+        const missing = scrollY + delta - (document.documentElement.scrollHeight - innerHeight);
+        if (page && missing > 1) {
+            if (paddedArticle !== page) {
+                paddedArticle = page;
+                originalPadding = page.style.paddingBottom;
+            }
+            // A heading near a short page's end needs scroll space to clear the navbar.
+            const padding = parseFloat(getComputedStyle(page).paddingBottom) || 0;
+            page.style.paddingBottom = `${Math.min(innerHeight, padding + missing)}px`;
+        }
 		if (Math.abs(delta) > 1)
 			window.scrollTo({ top: scrollY + delta, behavior: "instant" });
 	};
@@ -120,6 +78,8 @@ export function followArticleAnchor(hash: string, animated = false) {
 	const observer = new ResizeObserver(schedule);
 	const start = () => {
 		observer.observe(article);
+        const page = target.closest("#article-page");
+        if (page) observer.observe(page);
 		observer.observe(document.documentElement);
 		schedule();
 		void document.fonts.ready.then(schedule);
@@ -154,132 +114,124 @@ export function followArticleAnchor(hash: string, animated = false) {
 	else start();
 }
 
+
 for (const event of ["wheel", "touchmove", "pointerdown"]) {
-	window.addEventListener(event, cancelArticleNavigation, { passive: true });
+    window.addEventListener(event, stopAnchorNavigation, { passive: true });
 }
-window.addEventListener("keydown", (event) => {
-	if (
-		[
-			"ArrowUp",
-			"ArrowDown",
-			"PageUp",
-			"PageDown",
-			"Home",
-			"End",
-			" ",
-			"Tab",
-			"Escape",
-			"Enter",
-		].includes(event.key)
-	)
-		cancelArticleNavigation();
+window.addEventListener("keydown", event => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " ", "Tab", "Escape", "Enter"].includes(event.key)) stopAnchorNavigation();
 });
-
-// Swup's same-page anchor hook is synchronous; replay the original link after its target exists.
-document.addEventListener(
-	"click",
-	(event) => {
-		if (
-			event.defaultPrevented ||
-			event.button !== 0 ||
-			event.ctrlKey ||
-			event.metaKey ||
-			event.shiftKey ||
-			event.altKey ||
-			!(event.target instanceof Element)
-		)
-			return;
-		const link = event.target.closest<HTMLAnchorElement>("a[href]");
-		if (link?.origin === location.origin && link.pathname !== location.pathname)
-			cancelArticleNavigation();
-		const anchor = event.target.closest<HTMLAnchorElement>(
-			"#toc a[href^='#'], .markdown-content a[href^='#']",
-		);
-		if (
-			!anchor?.hash ||
-			anchor.closest("[data-no-swup]") ||
-			anchor.hasAttribute("download") ||
-			(anchor.target && anchor.target !== "_self")
-		)
-			return;
-		stopAnchorNavigation();
-		const id = anchorId(anchor.hash);
-		if (
-			!id ||
-			document.getElementById(id) ||
-			!document.querySelector(
-				".markdown-content include-fragment[data-article-next]",
-			)
-		)
-			return;
-		event.preventDefault();
-		event.stopPropagation();
-		const controller = new AbortController();
-		anchorController = controller;
-		void revealArticleTarget(anchor.hash, undefined, controller.signal).then(
-			async (revealed) => {
-				await new Promise<void>((resolve) =>
-					requestAnimationFrame(() => resolve()),
-				);
-				if (revealed && !controller.signal.aborted && anchor.isConnected)
-					anchor.click();
-			},
-		);
-	},
-	true,
-);
 document.addEventListener("swup:visit:start", () => {
-	stopAnchorNavigation();
-	navigationController.abort();
-	navigationController = new AbortController();
+    stopAnchorNavigation();
+    resetAnchorSpace();
 });
 
-document.addEventListener(
-	"include-fragment-replace",
-	(event) => {
-		const loader = event.target;
-		if (
-			!(loader instanceof HTMLElement) ||
-			!loader.hasAttribute("data-article-next")
-		)
-			return;
-		const article = loader.closest(".markdown-content");
-		const scripts = Array.from(
-			(
-				event as CustomEvent<{ fragment: DocumentFragment }>
-			).detail.fragment.querySelectorAll<HTMLScriptElement>(
-				"script:not([data-swup-ignore-script])",
-			),
-		);
-		queueMicrotask(() => {
-			if (event.defaultPrevented || !article?.isConnected) return;
-			const plugin = window.swup?.findPlugin("SwupScriptsPlugin");
-			for (const script of scripts) plugin?.runScript(script);
-			document.dispatchEvent(new Event("article:fragment-loaded"));
-		});
-	},
-	true,
-);
+// Legacy same-page links must reach Swup with the real page URL before its synchronous anchor hook.
+document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>("a[href]");
+    const manifest = currentManifest();
+    if (!link || !manifest || link.origin !== location.origin || link.pathname !== manifest.base || link.closest("[data-no-swup]") || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+    const target = resolveArticleHash(manifest, link.hash);
+    if (target && target !== link.pathname) link.href = target + link.search + link.hash;
+}, true);
 
-initArticleFragments();
-document.addEventListener("swup:content:replace", initArticleFragments);
-const initialHash = location.hash;
-const initialId = anchorId(initialHash);
-const initialArticle = initialHash
-	? document.querySelector(".markdown-content[data-article-fragments]")
-	: null;
-if (initialId && initialArticle) {
-	const controller = new AbortController();
-	anchorController = controller;
-	void revealArticleTarget(initialHash, undefined, controller.signal).then(
-		(revealed) => {
-			if (
-				revealed &&
-				!controller.signal.aborted &&
-				initialArticle.isConnected &&
-				location.hash === initialHash
-			)
-				followArticleAnchor(initialHash);
-		},
-	);
+function setupArticlePagination() {
+    const swup = window.swup;
+    const preloader = swup.findPlugin("SwupPreloadPlugin");
+    if (preloader) {
+        const shouldPreload = preloader.shouldPreload.bind(preloader);
+        // TOC attention must not fetch a distant page before the reader clicks it.
+        preloader.shouldPreload = (url: string, options: { el?: Element } = {}) =>
+            !options.el?.closest("#toc, #article-pagination") && shouldPreload(url, options);
+        const preload = preloader.preload.bind(preloader);
+        // Preload 3 uses absolute link keys; Swup looks up local URLs during navigation.
+        preloader.preload = (target: string | string[] | HTMLAnchorElement | SVGAElement, options?: { priority?: boolean }) => {
+            if (target instanceof Element) {
+                const href = target.getAttribute("href") || target.getAttribute("xlink:href");
+                if (!href || !preloader.shouldPreload(href, { el: target })) return Promise.resolve();
+                target = href;
+            }
+            if (typeof target === "string") {
+                const url = new URL(target, location.href);
+                if (url.origin === location.origin) target = url.pathname + url.search;
+            }
+            return preload(target, options);
+        };
+        swup.preload = preloader.preload;
+    }
+    let idle = 0;
+    let frame = 0;
+    const cancelPreload = () => {
+        cancelAnimationFrame(frame);
+        window.clearTimeout(idle);
+    };
+    const trimCache = () => {
+        const articles = [...(swup.cache.all as Map<string, PageResponse>)]
+            .filter(([, page]) => /id=["']?article-page["'\s>]/.test(page.html));
+        const keep = new Set(articles.slice(-3).map(([url]) => url));
+        // Keep a hovered article on archive/home pages until the reader clicks it.
+        swup.cache.prune((url: string, page: PageResponse) => /id=["']?article-page["'\s>]/.test(page.html) && !keep.has(url));
+    };
+    const preloadAdjacent = () => {
+        cancelPreload();
+        const article = document.getElementById("article-page");
+        const manifest = currentManifest();
+        if (!article || !manifest) {
+            trimCache();
+            return;
+        }
+        const index = Number(article.dataset.articleIndex);
+        for (const url of [manifest.pages[index - 1], manifest.pages[index + 1], location.pathname + location.search]) {
+            const page = url && swup.cache.get(url);
+            if (!page) continue;
+            swup.cache.delete(url);
+            swup.cache.set(url, page);
+        }
+        trimCache();
+        // Two frames give the current fragment a paint before background requests start.
+        frame = requestAnimationFrame(() => {
+            frame = requestAnimationFrame(() => {
+                idle = window.setTimeout(() => {
+                    if (!article.isConnected || swup.navigating) return;
+                    const neighbors = [manifest.pages[index - 1], manifest.pages[index + 1]].filter((url): url is string => !!url);
+                    void swup.preload?.(neighbors).then(trimCache).catch(() => {});
+                }, 150);
+            });
+        });
+    };
+    // Resolve old /posts/slug/#anchor links before Swup parses or mounts the response.
+    swup.hooks.replace("page:load", async (visit: ArticleVisit, args: LoadArgs, next: (visit: ArticleVisit, args: LoadArgs) => Promise<PageResponse>) => {
+        const page = await next(visit, args);
+        if (!visit.to.hash || visit.done) return page;
+        const json = page.html.match(/<script\b[^>]*\bid=["']?article-manifest["']?[^>]*>([\s\S]*?)<\/script>/)?.[1];
+        const manifest = json ? JSON.parse(json) as ArticleManifest : undefined;
+        const target = resolveArticleHash(manifest, visit.to.hash);
+        if (!target || new URL(visit.to.url, location.href).pathname === target) return page;
+        const resolved = swup.cache.get(target) || await swup.fetchPage(target, args.options);
+        return visit.done ? page : { ...resolved, url: target + visit.to.hash };
+    });
+    swup.hooks.on("visit:start", (visit: ArticleVisit) => {
+        cancelPreload();
+        if (visit.fragmentVisit && !visit.to.hash && !visit.history.popstate) visit.scroll.target = "#article-page";
+    });
+    swup.hooks.on("page:view", preloadAdjacent);
+    swup.hooks.on("page:preload", trimCache);
+    const redirectHash = () => {
+        const target = resolveArticleHash(currentManifest(), location.hash);
+        if (target && target !== location.pathname) {
+            swup.navigate(target + location.search + location.hash, { history: "replace", animate: false });
+            return true;
+        }
+        return false;
+    };
+    window.addEventListener("hashchange", () => {
+        if (!swup.navigating && !redirectHash()) followArticleAnchor(location.hash);
+    });
+    if (!redirectHash()) {
+        if (location.hash) followArticleAnchor(location.hash);
+        preloadAdjacent();
+    }
 }
+if (window.swup) setupArticlePagination();
+else document.addEventListener("swup:enable", setupArticlePagination, { once: true });

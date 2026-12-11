@@ -233,7 +233,7 @@ const bannerOffset =
 <script>
 import '../utils/comments';
 import '../utils/reading-progress';
-import { followArticleAnchor, revealArticleTarget } from '../utils/article-fragments';
+import { followArticleAnchor } from '../utils/article-fragments';
 import '../utils/site-effects';
 import '../utils/visits';
 import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
@@ -370,19 +370,6 @@ const setup = () => {
 			visit.scroll.animate = false;
 		}
 	});
-	window.swup.hooks.before('content:scroll', async (visit: {to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {scrolledToContent: boolean}}) => {
-		const article = document.querySelector('.markdown-content[data-article-fragments]');
-		if (!article) return;
-		const top = scrollPlugin?.getCachedScrollPositions(visit.to.url)?.window?.top;
-		if (visit.history.popstate && typeof top === 'number') {
-			await revealArticleTarget(undefined, top);
-			if (!article.isConnected) return;
-			window.swup.scrollTo(top, false);
-			visit.scroll.scrolledToContent = true;
-		} else if (visit.to.hash) {
-			await revealArticleTarget(visit.to.hash);
-		}
-	});
 	window.swup.hooks.on('scroll:anchor', (visit: {scroll: {animate: boolean}}, {hash}: {hash: string}) => {
 		followArticleAnchor(hash, visit.scroll.animate);
 	});
@@ -401,16 +388,11 @@ const setup = () => {
 			document.getElementById('swup-container')?.setAttribute('data-scroll-positioned', '');
 		}
 	});
-	window.swup.hooks.on('visit:start', (visit: {to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {target?: string}; animation: {animate: boolean; scope: string}}) => {
-		const expandedArticle = !!document.querySelector('.markdown-content[data-article-fragments] [data-article-part="1"]');
-		if (expandedArticle) {
-			// Avoid restyling the expanded article for global Swup animation classes.
-			window.swup.classes.clear();
-			visit.animation.animate = false;
-			visit.animation.scope = 'containers';
-		}
+	window.swup.hooks.on('visit:start', (visit: {fragmentVisit?: unknown; to: {url: string; hash?: string}; history: {popstate: boolean}; scroll: {target?: string}; animation: {animate: boolean; scope: string}}) => {
+		// Same-article visits keep the TOC usable while the requested body is loading.
+		if (visit.fragmentVisit) return;
 		// Keep scrolled content in place until it exits; retain the hero's layout motion at the top.
-		const instantLayout = document.body.toggleAttribute('data-layout-instant', expandedArticle || window.scrollY > 0 || visit.history.popstate || !!visit.to.hash || visit.scroll.target === '#main-grid' || matchMedia('(prefers-reduced-motion: reduce)').matches);
+		const instantLayout = document.body.toggleAttribute('data-layout-instant', window.scrollY > 0 || visit.history.popstate || !!visit.to.hash || visit.scroll.target === '#main-grid' || matchMedia('(prefers-reduced-motion: reduce)').matches);
 		if (!instantLayout) document.body.classList.toggle('is-home', pathsEqual(visit.to.url, url('/')));
 		// increase the page height during page transition to prevent the scrolling animation from jumping
 		const heightExtend = document.getElementById('page-height-extend')

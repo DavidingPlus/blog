@@ -1,22 +1,4 @@
 .custom-md {
-    .article-part-marker {
-        height: 0;
-        margin: 0;
-        padding: 0;
-        overflow: clip;
-    }
-    .article-fragment {
-        min-height: 100vh;
-        overflow-anchor: none;
-    }
-    .article-fragment-loading, .article-fragment-error {
-        padding: 1rem 0;
-        font-size: 0.875rem;
-        color: var(--primary);
-    }
-    .article-fragment-error { display: none; }
-    .article-fragment.is-error .article-fragment-error { display: block; }
-    .article-fragment.is-error .article-fragment-loading { display: none; }
     pre.mermaid {
         /* Keep arrows readable in both site themes without changing the diagram source. */
         background: white;
@@ -161,3 +143,24 @@
     }
     
 }
+
+#article-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    color: var(--primary);
+    font-size: 0.875rem;
+}
+#article-pagination .article-page-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+}
+#article-pagination [aria-disabled] { opacity: 0.35; }
+#article-page:focus { outline: none; }

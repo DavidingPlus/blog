@@ -25,14 +25,17 @@ import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 import { articleFragments } from "./scripts/article-fragments-integration.mjs";
+const articleSitemapPages = [];
 
 // https://astro.build/config
 export default defineConfig({
 	site: "https://blog.davidingplus.cn/",
 	base: "/",
 	trailingSlash: "always",
+	// The development inspector adds synchronous work during Swup updates.
+	devToolbar: { enabled: false },
 	integrations: [
-		articleFragments(),
+		articleFragments(articleSitemapPages),
 		tailwind({
 			nesting: true,
 		}),
@@ -42,6 +45,14 @@ export default defineConfig({
 			// the default value `transition-` cause transition delay
 			// when the Tailwind class `transition-all` is used
 			containers: ["#swup-container", "#toc"],
+			fragments: [{
+				from: /\/posts\//,
+				to: /\/posts\//,
+				if: (visit) => new URL(visit.from.url, location.href).pathname.replace(/page\/\d+\/$/, "") === new URL(visit.to.url, location.href).pathname.replace(/page\/\d+\/$/, ""),
+				containers: ["#article-page"],
+				scroll: true,
+				focus: "#article-page",
+			}],
 			smoothScrolling: {
 				animateScroll: {
 					betweenPages: false,
@@ -123,7 +134,7 @@ export default defineConfig({
 			},
 		},
         svelte(),
-		sitemap(),
+		sitemap({ customPages: articleSitemapPages }),
 	],
 	markdown: {
 		remarkPlugins: [

@@ -15,14 +15,12 @@ const buttonClass =
 </div>
 
 <script>
-    import { revealArticleTarget } from "../../utils/article-fragments";
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const grid = document.getElementById("main-grid");
     const topButton = document.getElementById("scroll-to-top");
     const bottomButton = document.getElementById("scroll-to-bottom");
     const page = document.documentElement;
     let bottomTarget: number | undefined;
-    let bottomLoad: AbortController | undefined;
 
     function bottomPosition() {
         return page.scrollHeight - page.clientHeight;
@@ -41,23 +39,17 @@ const buttonClass =
     const observer = new ResizeObserver(followBottom);
 
     function stopFollowing() {
-        bottomLoad?.abort();
-        bottomLoad = undefined;
         bottomTarget = undefined;
         observer.disconnect();
     }
 
-    bottomButton?.addEventListener("click", async () => {
+    bottomButton?.addEventListener("click", () => {
         stopFollowing();
-        const controller = new AbortController();
-        bottomLoad = controller;
         bottomTarget = bottomPosition();
         window.scrollTo({ top: bottomTarget, behavior: reducedMotion.matches ? "instant" : "smooth" });
         // The grid is absolutely positioned, so the body may not resize as its content grows.
         if (grid) observer.observe(grid);
         observer.observe(page);
-        await revealArticleTarget(undefined, Infinity, controller.signal);
-        if (!controller.signal.aborted) followBottom();
     });
 
     topButton?.addEventListener("click", () => {

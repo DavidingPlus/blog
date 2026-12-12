@@ -2,17 +2,48 @@
 import { Icon } from "astro-icon/components";
 
 const buttonClass =
-	"btn-card pointer-events-auto h-11 w-11 rounded-xl text-2xl text-[var(--primary)] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]";
+	"scroll-button pointer-events-auto relative flex h-11 w-11 items-center justify-center text-[22px] text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]";
 ---
 
-<div class="pointer-events-none fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex flex-col gap-2">
-    <button id="scroll-to-top" type="button" aria-label="回到顶部" title="回到顶部" class={buttonClass}>
-        <Icon name="material-symbols:keyboard-arrow-up-rounded" aria-hidden="true" />
+<div class="scroll-controls pointer-events-none fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex flex-col rounded-full bg-[var(--card-bg)] shadow-sm">
+    <button id="scroll-to-top" type="button" aria-label="回到顶部" class:list={[buttonClass, "rounded-t-full"]}>
+        <Icon name="fa6-solid:rocket" aria-hidden="true" />
     </button>
-    <button id="scroll-to-bottom" type="button" aria-label="跳到底部" title="跳到底部" class={buttonClass}>
-        <Icon name="material-symbols:keyboard-arrow-down-rounded" aria-hidden="true" />
+    <button id="scroll-to-bottom" type="button" aria-label="跳到底部" class:list={[buttonClass, "rounded-b-full"]}>
+        <Icon name="fa6-solid:parachute-box" aria-hidden="true" />
     </button>
 </div>
+
+<style>
+    .scroll-controls::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 25%;
+        width: 50%;
+        height: 1px;
+        background: var(--btn-regular-bg-hover);
+    }
+
+    .scroll-button {
+        transition: background-color 150ms ease;
+    }
+
+    .scroll-button:hover,
+    .scroll-button:focus-visible {
+        background: var(--btn-plain-bg-hover);
+    }
+
+    .scroll-button:active {
+        background: var(--btn-regular-bg-active);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .scroll-button {
+            transition: none;
+        }
+    }
+</style>
 
 <script>
     import { scrollToMainGrid } from "../../utils/page-scroll";

@@ -148,9 +148,14 @@ export function prepareArticle(source) {
         const link = (offset, label, rel) => pages[index + offset]
             ? `<a class="btn-card article-page-button" href="${pages[index + offset]}" rel="${rel}">${label}</a>`
             : `<span class="article-page-button" aria-disabled="true">${label}</span>`;
+        const status = `第 ${index + 1} / ${chunks.length} 页`;
+        const selector = chunks.length > 1
+            ? `<button type="button" class="article-page-selector" aria-expanded="false" aria-controls="article-page-grid" aria-label="${status}，选择页码">${status}<span class="article-page-chevron" aria-hidden="true"></span></button>` +
+              `<div id="article-page-grid" class="article-page-grid" aria-label="选择文章页码" inert>${pages.map((url, page) => `<a href="${url}" aria-label="第 ${page + 1} 页"${page === index ? ' aria-current="page"' : ""}>${page + 1}</a>`).join("")}</div>`
+            : `<span>${status}</span>`;
         const wrapper = `<div id="article-page" class="transition-swup-fade" data-article-base="${pageUrl.pathname}" data-article-index="${index}" data-article-start="${start}" data-article-end="${end}" tabindex="-1">` +
             startTag.slice(0, -1) + ` data-article-fragments="${chunks.length}"><div data-article-part="${index}">${chunk}</div></div>` +
-            `<nav id="article-pagination" aria-label="文章分页" data-pagefind-ignore>${link(-1, "‹ 上一页", "prev")}<span role="status" aria-live="polite">第 ${index + 1} / ${chunks.length} 页</span>${link(1, "下一页 ›", "next")}</nav>` +
+            `<nav id="article-pagination" aria-label="文章分页" data-pagefind-ignore>${link(-1, "‹ 上一页", "prev")}${selector}${link(1, "下一页 ›", "next")}</nav>` +
             (index === chunks.length - 1 ? completion : "") +
             `<script id="article-manifest" type="application/json" data-swup-ignore-script>${manifestJson}</script></div>`;
         const page = parse(wrapper).childNodes.find(node => node.tagName === "html").childNodes.find(node => node.tagName === "body").childNodes[0];

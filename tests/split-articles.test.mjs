@@ -71,8 +71,13 @@ test("TOC links, body links, footnotes, canonical URLs and pager point directly 
             result.manifest.pages[result.manifest.anchors["part-11"]] + "#part-11",
         ]);
         const pager = nodes.find(node => attr(node, "id") === "article-pagination");
-        const links = [...walk(pager)].filter(node => node.tagName === "a");
+        const links = [...walk(pager)].filter(node => node.tagName === "a" && ["prev", "next"].includes(attr(node, "rel")));
         assert.deepEqual(links.map(node => attr(node, "href")), [result.manifest.pages[index - 1], result.manifest.pages[index + 1]].filter(Boolean));
+        const grid = nodes.find(node => attr(node, "id") === "article-page-grid");
+        const pageLinks = [...walk(grid)].filter(node => node.tagName === "a");
+        assert.deepEqual(pageLinks.map(node => attr(node, "href")), result.manifest.pages);
+        assert.equal(pageLinks.filter(node => attr(node, "aria-current") === "page").length, 1);
+        assert.equal(attr(pageLinks[index], "aria-current"), "page");
     }
 });
 

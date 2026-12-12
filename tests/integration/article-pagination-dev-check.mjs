@@ -5,7 +5,7 @@ const suffix=Date.now();
 const slug=`codex-pagination-cache-${suffix}`;
 const marker=`cache-v1-${suffix}`;
 const route=`/posts/${slug}/`;
-const file=new URL(`../src/content/posts/${slug}.md`,import.meta.url);
+const file=new URL(`../../src/content/posts/${slug}.md`,import.meta.url);
 const checks=[], timings=[];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function request(route){const start=performance.now();const response=await fetch(origin+route);const ttfb=performance.now()-start;const body=await response.text();return{status:response.status,body,ttfb};}

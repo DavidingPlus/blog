@@ -49,10 +49,10 @@ Pagefind 仍在分页前索引全文，搜索结果的旧主路由锚点由同�
 pnpm test
 pnpm check
 pnpm build
-node scripts/verify-article-fragments.mjs
+node tests/integration/verify-article-fragments.mjs
 $env:PLAYWRIGHT_MODULE = 'file:///absolute/path/to/playwright/index.mjs'
-node scripts/article-fragments.browser.mjs
-node scripts/article-pagination.benchmark.mjs after
+node tests/integration/article-fragments.browser.mjs
+node tests/bench/article-pagination.benchmark.mjs after
 ```
 
 浏览器测试工具不加入站点依赖。基准通过 `BENCH_DIST`、`BENCH_ROUTES`、`BENCH_RUNS`、`BENCH_CPU` 和 `BENCH_DELAY` 控制构建目录、文章、次数、CPU 降速及分页响应延迟。测量结果写入 `docs/performance/pagination/`；该目录按 `docs/.gitignore` 作为本地测试产物忽略，不纳入版本控制。

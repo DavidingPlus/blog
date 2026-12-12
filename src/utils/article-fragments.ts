@@ -132,15 +132,22 @@ document.addEventListener("click", event => {
 }, true);
 
 function setupPageSelector() {
+    type Popup = "selector" | "progress";
     let timer = 0;
     let suppressHover = false;
     const nav = () => document.querySelector<HTMLElement>("#article-pagination");
+    const trigger = (kind: Popup) => kind === "selector" ? ".article-page-selector" : ".reading-progress-trigger";
+    const content = (kind: Popup) => kind === "selector" ? ".article-page-grid" : ".reading-progress-panel";
+    const active = (element: HTMLElement): Popup | undefined => element.hasAttribute("data-selector-open") ? "selector" : element.hasAttribute("data-progress-open") ? "progress" : undefined;
     const close = () => {
         window.clearTimeout(timer);
         const element = nav();
-        element?.removeAttribute("data-selector-open");
-        element?.querySelector(".article-page-selector")?.setAttribute("aria-expanded", "false");
-        element?.querySelector<HTMLElement>(".article-page-grid")?.setAttribute("inert", "");
+        if (!element) return;
+        for (const kind of ["selector", "progress"] as const) {
+            element.removeAttribute(`data-${kind}-open`);
+            element.querySelector(trigger(kind))?.setAttribute("aria-expanded", "false");
+            element.querySelector(content(kind))?.setAttribute("inert", "");
+        }
     };
     const position = (element: HTMLElement) => {
         const bounds = element.getBoundingClientRect();
@@ -150,41 +157,40 @@ function setupPageSelector() {
         element.toggleAttribute("data-selector-up", upward);
         element.style.setProperty("--selector-height", `${Math.min(280, upward ? above : below)}px`);
     };
-    const open = () => {
+    const open = (kind: Popup) => {
         const element = nav();
-        const grid = element?.querySelector<HTMLElement>(".article-page-grid");
-        if (!element || !grid) return;
-        window.clearTimeout(timer);
+        const popup = element?.querySelector<HTMLElement>(content(kind));
+        if (!element || !popup) return;
+        close();
         position(element);
-        element.setAttribute("data-selector-open", "");
-        element.querySelector(".article-page-selector")?.setAttribute("aria-expanded", "true");
-        grid.removeAttribute("inert");
-        const current = grid.querySelector<HTMLElement>('[aria-current="page"]');
+        element.setAttribute(`data-${kind}-open`, "");
+        element.querySelector(trigger(kind))?.setAttribute("aria-expanded", "true");
+        popup.removeAttribute("inert");
+        const current = popup.querySelector<HTMLElement>('[aria-current="page"]');
         if (current) {
-            const offset = current.getBoundingClientRect().top - grid.getBoundingClientRect().top + grid.scrollTop;
-            grid.scrollTop = offset - (grid.clientHeight - current.offsetHeight) / 2;
+            const offset = current.getBoundingClientRect().top - popup.getBoundingClientRect().top + popup.scrollTop;
+            popup.scrollTop = offset - (popup.clientHeight - current.offsetHeight) / 2;
         }
     };
     document.addEventListener("pointerover", event => {
         if (event.pointerType !== "mouse") return;
-        const target = event.target as Element;
         const element = nav();
+        const target = event.target as Element;
         if (!element?.contains(target)) return;
-        if (target.closest(".article-page-selector")?.contains(event.relatedTarget as Node | null)) return;
+        const kind = (["selector", "progress"] as const).find(item => target.closest(trigger(item)));
+        if (!kind || target.closest(trigger(kind))?.contains(event.relatedTarget as Node | null)) return;
         window.clearTimeout(timer);
-        if (target.closest(".article-page-selector") && !suppressHover && !element.hasAttribute("data-selector-open"))
-            timer = window.setTimeout(open, 120);
+        if (!suppressHover && active(element) !== kind) timer = window.setTimeout(() => open(kind), 120);
     });
     document.addEventListener("pointerout", event => {
         if (event.pointerType !== "mouse") return;
         const element = nav();
         if (!element?.contains(event.target as Node)) return;
-        if (element.contains(event.relatedTarget as Node | null)) {
-            if ((event.target as Element).closest(".article-page-selector") && !(event.relatedTarget as Element | null)?.closest(".article-page-selector, .article-page-grid")) window.clearTimeout(timer);
-            return;
-        }
-        window.clearTimeout(timer);
-        if (!element.querySelector(":focus-visible")) timer = window.setTimeout(close, 180);
+        const target = event.target as Element;
+        const related = event.relatedTarget as Element | null;
+        const kind = (["selector", "progress"] as const).find(item => target.closest(trigger(item)));
+        if (kind && !related?.closest(`${trigger(kind)}, ${content(kind)}`)) window.clearTimeout(timer);
+        if (!element.contains(related) && !element.querySelector(":focus-visible")) timer = window.setTimeout(close, 180);
     });
     document.addEventListener("pointermove", event => {
         if (suppressHover && !nav()?.contains(event.target as Node)) suppressHover = false;
@@ -193,9 +199,10 @@ function setupPageSelector() {
         const target = event.target as Element;
         const element = nav();
         if (!element) return;
-        if (target.closest(".article-page-selector")) {
-            if (element.hasAttribute("data-selector-open")) { close(); suppressHover = true; }
-            else { suppressHover = false; open(); }
+        const kind = (["selector", "progress"] as const).find(item => target.closest(trigger(item)));
+        if (kind) {
+            if (active(element) === kind) { close(); suppressHover = true; }
+            else { suppressHover = false; open(kind); }
         } else if (target.closest(".article-page-grid a")) {
             if (target.closest('[aria-current="page"]')) event.preventDefault();
             suppressHover = true;
@@ -208,14 +215,16 @@ function setupPageSelector() {
     });
     document.addEventListener("keydown", event => {
         const element = nav();
-        if (event.key === "Escape" && element?.hasAttribute("data-selector-open")) {
+        const kind = element && active(element);
+        if (event.key === "Escape" && kind) {
             close();
             suppressHover = true;
-            element.querySelector<HTMLButtonElement>(".article-page-selector")?.focus();
+            element.querySelector<HTMLButtonElement>(trigger(kind))?.focus();
         }
     });
-    window.addEventListener("resize", () => { const element = nav(); if (element?.hasAttribute("data-selector-open")) position(element); });
-    window.addEventListener("scroll", () => { const element = nav(); if (element?.hasAttribute("data-selector-open")) position(element); }, { passive: true });
+    window.addEventListener("resize", () => { const element = nav(); if (element && active(element)) position(element); });
+    window.addEventListener("scroll", () => { const element = nav(); if (element && active(element)) position(element); }, { passive: true });
+    document.addEventListener("swup:visit:start", close);
 }
 
 function setupArticlePagination() {

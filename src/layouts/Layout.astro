@@ -160,8 +160,6 @@ const bannerOffset =
 		<div aria-hidden="true" class="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat dark:brightness-[.45]"
 			style={{ backgroundImage: `url('${siteConfig.background.startsWith("/") ? url(siteConfig.background) : siteConfig.background}')` }}></div>
 		<canvas id="canvas-nest" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 h-full w-full motion-reduce:hidden"></canvas>
-		<progress id="reading-progress" aria-label="文章阅读进度" max="1" value="0" hidden
-			class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-0.5 w-full appearance-none border-0 bg-transparent"></progress>
 		<ConfigCarrier></ConfigCarrier>
 		<slot />
 		<Live2D />
@@ -178,10 +176,6 @@ const bannerOffset =
 	'banner-height': `${BANNER_HEIGHT}vh`,
 }}>
 @tailwind components;
-#reading-progress { contain: strict; }
-#reading-progress::-webkit-progress-bar { background: transparent; }
-#reading-progress::-webkit-progress-value { background: var(--primary); }
-#reading-progress::-moz-progress-bar { background: var(--primary); }
 @layer components {
 	.enable-banner:not(.is-home) #banner-wrapper {
 		@apply invisible pointer-events-none -translate-y-full;

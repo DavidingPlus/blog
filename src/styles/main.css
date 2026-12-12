@@ -78,8 +78,12 @@
 
     @media (min-width: 1840px) {
         body:has(#article-pagination) #toc-inner-wrapper:has(table-of-contents) {
-            top: calc(var(--navbar-offset) + 3.75rem);
-            max-height: max(0px, calc(100dvh - var(--navbar-offset) - max(1rem, env(safe-area-inset-bottom)) - 10.25rem));
+            top: calc(var(--navbar-offset) + 5.75rem);
+            max-height: max(0px, calc(100dvh - var(--navbar-offset) - max(1rem, env(safe-area-inset-bottom)) - 12.25rem));
+        }
+        body:has(#article-pagination:not(:has(.article-page-controls))) #toc-inner-wrapper:has(table-of-contents) {
+            top: calc(var(--navbar-offset) + 3rem);
+            max-height: max(0px, calc(100dvh - var(--navbar-offset) - max(1rem, env(safe-area-inset-bottom)) - 9.5rem));
         }
     }
 

@@ -1,4 +1,6 @@
 ---
+import { url } from "../../utils/url-utils";
+
 // The legacy bundle rewrites document.head. Run it in its own document.
 const widget = `<!doctype html><meta charset="utf-8"><script>
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -16,19 +18,21 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         }));
     });
     const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/live2d-widget@3.1.4/lib/L2Dwidget.min.js';
+    script.src = '__LIVE2D_SCRIPT__';
     script.onload = () => window.L2Dwidget.init({
-        model: { jsonPath: 'https://cdn.davidingplus.cn/files/vscode-live2d-model-library/wanko/wanko.model.json' },
+        model: { jsonPath: '__LIVE2D_MODEL__' },
         display: { position: 'left', width: innerWidth, height: innerHeight },
         mobile: { show: true },
         log: false,
     });
     document.head.append(script);
 }
-</script>`;
+</script>`
+    .replace('__LIVE2D_SCRIPT__', url('/live2d/L2Dwidget.min.js'))
+    .replace('__LIVE2D_MODEL__', url('/live2d/wanko/wanko.model.json'));
 ---
 
-<iframe id="live2d" srcdoc={widget} title="Live2D" sandbox="allow-scripts" aria-hidden="true" tabindex="-1"
+<iframe id="live2d" srcdoc={widget} title="Live2D" sandbox="allow-scripts allow-same-origin" aria-hidden="true" tabindex="-1"
     class="pointer-events-none fixed bottom-0 left-0 z-[35] h-[290px] w-40 border-0 motion-reduce:hidden max-lg:absolute max-lg:bottom-auto max-lg:top-0 max-lg:h-[174px] max-lg:w-24"></iframe>
 
 <script>
@@ -38,7 +42,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     function forwardMouse(event: MouseEvent) {
         if (!frame || reducedMotion.matches || !frame.getClientRects().length) return;
         const rect = frame.getBoundingClientRect();
-        // The sandbox has an opaque origin. Send only to this frame, in its viewport coordinates.
+        // Send only to this frame, in its viewport coordinates.
         frame.contentWindow?.postMessage({
             type: "live2d:mouse",
             eventType: event.type,

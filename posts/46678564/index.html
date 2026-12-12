@@ -1,0 +1,1023 @@
+<!DOCTYPE html><html lang=zh-CN class="bg-[var(--page-bg)] transition text-[14px] md:text-[16px]" data-astro-cid-sckkx6r4="" style="--bannerOffset: 15vh;--banner-height-home: 100dvh;--banner-height-expanded: 65vh;--banner-height: 35vh;--configHue: 240;--page-width: 1355px;"><head><title>计算机组成原理 期末复习 - DavidingPlus's Blog</title><meta charset=UTF-8><meta name=description content="计算机组成原理 期末复习 - DavidingPlus's Blog"><meta name=author content=DavidingPlus><link rel=canonical href=https://blog.davidingplus.cn/posts/46678564/ ><meta property=og:site_name content="DavidingPlus's Blog"><meta property=og:url content=https://blog.davidingplus.cn/posts/46678564/ ><meta property=og:title content="计算机组成原理 期末复习 - DavidingPlus's Blog"><meta property=og:description content="计算机组成原理 期末复习 - DavidingPlus's Blog"><meta property=og:type content=article><meta name=twitter:card content=summary_large_image><meta property=twitter:url content=https://blog.davidingplus.cn/posts/46678564/ ><meta name=twitter:title content="计算机组成原理 期末复习 - DavidingPlus's Blog"><meta name=twitter:description content="计算机组成原理 期末复习 - DavidingPlus's Blog"><meta name=viewport content="width=device-width"><meta name=generator content="Astro v5.13.10"><link rel=icon href=/favicon.ico><link rel=icon href=/assets/favicon-16x16.webp sizes=16x16><link rel=icon href=/assets/favicon-32x32.webp sizes=32x32><link rel=apple-touch-icon href=/assets/apple-touch-icon.webp sizes=180x180><!-- Set the theme before the page is rendered to avoid a flash --><script>(function(){const DEFAULT_THEME = "light";
+const LIGHT_MODE = "light";
+const DARK_MODE = "dark";
+const AUTO_MODE = "auto";
+const PAGE_WIDTH = 1355;
+const configHue = 240;
+
+			// Start entrance animations after module setup.
+			if (document.readyState === 'loading') {
+				const root = document.documentElement;
+				root.classList.add('is-initializing');
+				document.addEventListener('DOMContentLoaded', () => {
+					root.classList.remove('is-initializing');
+				}, { once: true });
+			}
+
+			// Load the theme from local storage
+			const theme = localStorage.getItem('theme') || DEFAULT_THEME;
+			switch (theme) {
+				case LIGHT_MODE:
+					document.documentElement.classList.remove('dark');
+					break
+				case DARK_MODE:
+					document.documentElement.classList.add('dark');
+					break
+				case AUTO_MODE:
+					if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+						document.documentElement.classList.add('dark');
+					} else {
+						document.documentElement.classList.remove('dark');
+					}
+			}
+
+			// Load the hue from local storage
+			const hue = localStorage.getItem('hue') || configHue;
+			document.documentElement.style.setProperty('--hue', hue);
+
+		})();</script><!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why --><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","headline":"计算机组成原理 期末复习","description":"计算机组成原理 期末复习","author":{"@type":"Person","name":"DavidingPlus","url":"https://blog.davidingplus.cn/"},"datePublished":"2023-09-18","inLanguage":"zh-CN"}</script><link rel=alternate type=application/rss+xml title=DavidingPlus href=https://blog.davidingplus.cn/rss.xml><link rel=stylesheet href=/_astro/Layout.DSulWsr7.css>
+<link rel=stylesheet href=/_astro/_page_.BSchUsfm.css>
+<style>input.svelte-1wah7ro:focus{outline:0}.search-panel.svelte-1wah7ro{max-height:calc(100vh - 100px);overflow-y:auto}
+#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k){-webkit-appearance:none;height:1.5rem;background-image:var(--color-selection-bar);transition:background-image .15s ease-in-out}#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k)::-webkit-slider-thumb{-webkit-appearance:none;height:1rem;width:.5rem;border-radius:.125rem;background:#ffffffb3;box-shadow:none}#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k)::-webkit-slider-thumb:hover{background:#fffc}#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k)::-webkit-slider-thumb:active{background:#fff9}#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k)::-moz-range-thumb{-webkit-appearance:none;height:1rem;width:.5rem;border-radius:.125rem;border-width:0;background:#ffffffb3;box-shadow:none}#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k)::-moz-range-thumb:hover{background:#fffc}#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k)::-moz-range-thumb:active{background:#fff9}#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k)::-ms-thumb{-webkit-appearance:none;height:1rem;width:.5rem;border-radius:.125rem;background:#ffffffb3;box-shadow:none}#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k)::-ms-thumb:hover{background:#fffc}#display-setting.svelte-d7tq3k input[type=range]:where(.svelte-d7tq3k)::-ms-thumb:active{background:#fff9}
+</style><script type=module src=/_astro/page.C3Ug8BSU.js></script></head> <body class="isolate min-h-screen transition enable-banner" data-astro-cid-sckkx6r4="" style="--bannerOffset: 15vh;--banner-height-home: 100dvh;--banner-height-expanded: 65vh;--banner-height: 35vh;--configHue: 240;--page-width: 1355px;"> <div aria-hidden=true class="fixed inset-0 -z-10 bg-cover bg-center bg-no-repeat dark:brightness-[.45]" style="background-image:url('/images/home/background.webp');--bannerOffset: 15vh;--banner-height-home: 100dvh;--banner-height-expanded: 65vh;--banner-height: 35vh;--configHue: 240;--page-width: 1355px;" data-astro-cid-sckkx6r4=""></div> <canvas id=canvas-nest aria-hidden=true class="pointer-events-none fixed inset-0 z-0 h-full w-full motion-reduce:hidden" data-astro-cid-sckkx6r4="" style="--bannerOffset: 15vh;--banner-height-home: 100dvh;--banner-height-expanded: 65vh;--banner-height: 35vh;--configHue: 240;--page-width: 1355px;"></canvas> <div id=config-carrier data-hue=240></div>    <div id=top-row class="fixed inset-x-0 top-0 z-50 pointer-events-none h-[var(--navbar-height)] max-w-[var(--page-width)] px-[10px] min-[576px]:px-[15px] md:px-[20px] mx-auto"> <div id=navbar-wrapper class="pointer-events-auto relative"> <div id=navbar class="z-50 onload-animation"> <div class="absolute h-8 left-0 right-0 -top-8 bg-[var(--card-bg)] transition"></div> <!-- used for onload animation --> <div class="card-base !overflow-visible max-w-[var(--page-width)] h-[var(--navbar-height)] !rounded-t-none mx-auto flex items-center justify-between px-4"> <a id=site-title-link href=/ aria-label="DavidingPlus's Blog" class="btn-plain scale-animation min-w-0 rounded-lg h-[3.25rem] px-2 sm:px-5 font-bold active:scale-95"> <div class="flex min-w-0 flex-row text-[var(--primary)] items-center text-md"> <svg width=1em height=1em class="shrink-0 text-[1.75rem] mb-1 mr-2" data-icon=material-symbols:home-outline-rounded>   <symbol id=ai:material-symbols:home-outline-rounded viewBox="0 0 24 24"><path fill=currentColor d="M6 19h3v-5q0-.425.288-.712T10 13h4q.425 0 .713.288T15 14v5h3v-9l-6-4.5L6 10zm-2 0v-9q0-.475.213-.9t.587-.7l6-4.5q.525-.4 1.2-.4t1.2.4l6 4.5q.375.275.588.7T20 10v9q0 .825-.588 1.413T18 21h-4q-.425 0-.712-.288T13 20v-5h-2v5q0 .425-.288.713T10 21H6q-.825 0-1.412-.587T4 19m8-6.75"></path></symbol><use href=#ai:material-symbols:home-outline-rounded></use>  </svg> <span class=truncate>DavidingPlus's Blog</span> </div> </a> <div class="hidden xl:flex shrink-0"> <a aria-label=主页 href=/ class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"> <div class="flex items-center"> 主页  </div> </a><a aria-label=归档 href=/archive/ class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"> <div class="flex items-center"> 归档  </div> </a><a aria-label=友链 href=/friends/ class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"> <div class="flex items-center"> 友链  </div> </a><a aria-label=相册 href=/gallery/ class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"> <div class="flex items-center"> 相册  </div> </a><a aria-label=关于 href=/about/ class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"> <div class="flex items-center"> 关于  </div> </a><a aria-label=站点主页 href=https://davidingplus.cn/ target=_blank class="btn-plain scale-animation rounded-lg h-11 font-bold px-5 active:scale-95"> <div class="flex items-center"> 站点主页 <svg width=1em height=1em class="text-[0.875rem] transition -translate-y-[1px] ml-1 text-black/[0.2] dark:text-white/[0.2]" data-icon=fa6-solid:arrow-up-right-from-square>   <symbol id=ai:fa6-solid:arrow-up-right-from-square viewBox="0 0 512 512"><path fill=currentColor d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32zM80 32C35.8 32 0 67.8 0 112v320c0 44.2 35.8 80 80 80h320c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32v112c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16h112c17.7 0 32-14.3 32-32s-14.3-32-32-32z"></path></symbol><use href=#ai:fa6-solid:arrow-up-right-from-square></use>  </svg> </div> </a> </div> <div class="flex shrink-0"> <!--<SearchPanel client:load>--> <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).only=e;window.dispatchEvent(new Event("astro:only"));})();</script><script>(()=>{var A=Object.defineProperty;var g=(i,o,a)=>o in i?A(i,o,{enumerable:!0,configurable:!0,writable:!0,value:a}):i[o]=a;var d=(i,o,a)=>g(i,typeof o!="symbol"?o+"":o,a);{let i={0:t=>m(t),1:t=>a(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(a(t)),5:t=>new Set(a(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>1/0*t},o=t=>{let[l,e]=t;return l in i?i[l](e):void 0},a=t=>t.map(o),m=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([l,e])=>[l,o(e)]));class y extends HTMLElement{constructor(){super(...arguments);d(this,"Component");d(this,"hydrator");d(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let c=this.querySelectorAll("astro-slot"),n={},h=this.querySelectorAll("template[data-astro-template]");for(let r of h){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(let r of c){let s=r.closest(this.tagName);s!=null&&s.isSameNode(this)&&(n[r.getAttribute("name")||"default"]=r.innerHTML)}let p;try{p=this.hasAttribute("props")?m(JSON.parse(this.getAttribute("props"))):{}}catch(r){let s=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(s+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${s}`,this.getAttribute("props"),r),r}let u;await this.hydrator(this)(this.Component,p,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});d(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),c.disconnect(),this.childrenConnectedCallback()},c=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});c.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}async start(){let e=JSON.parse(this.getAttribute("opts")),c=this.getAttribute("client");if(Astro[c]===void 0){window.addEventListener(`astro:${c}`,()=>this.start(),{once:!0});return}try{await Astro[c](async()=>{let n=this.getAttribute("renderer-url"),[h,{default:p}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),u=this.getAttribute("component-export")||"default";if(!u.includes("."))this.Component=h[u];else{this.Component=h;for(let f of u.split("."))this.Component=this.Component[f]}return this.hydrator=p,this.hydrate},e,this)}catch(n){console.error(`[astro-island] Error hydrating ${this.getAttribute("component-url")}`,n)}}attributeChangedCallback(){this.hydrate()}}d(y,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",y)}})();</script><astro-island uid=jqkUu component-url=/_astro/Search.DrG_lCDl.js component-export=default renderer-url=/_astro/client.svelte.DC4--7Xk.js props={} ssr="" client=only opts={&quot;name&quot;:&quot;Search&quot;,&quot;value&quot;:&quot;svelte&quot;}></astro-island> <button aria-label="Display Settings" class="btn-plain scale-animation rounded-lg h-11 w-11 active:scale-90" id=display-settings-switch> <svg width=1em height=1em class=text-[1.25rem] data-icon=material-symbols:palette-outline>   <symbol id=ai:material-symbols:palette-outline viewBox="0 0 24 24"><path fill=currentColor d="M12 22q-2.05 0-3.875-.788t-3.187-2.15t-2.15-3.187T2 12q0-2.075.813-3.9t2.2-3.175T8.25 2.788T12.2 2q2 0 3.775.688t3.113 1.9t2.125 2.875T22 11.05q0 2.875-1.75 4.413T16 17h-1.85q-.225 0-.312.125t-.088.275q0 .3.375.863t.375 1.287q0 1.25-.687 1.85T12 22m-5.5-9q.65 0 1.075-.425T8 11.5t-.425-1.075T6.5 10t-1.075.425T5 11.5t.425 1.075T6.5 13m3-4q.65 0 1.075-.425T11 7.5t-.425-1.075T9.5 6t-1.075.425T8 7.5t.425 1.075T9.5 9m5 0q.65 0 1.075-.425T16 7.5t-.425-1.075T14.5 6t-1.075.425T13 7.5t.425 1.075T14.5 9m3 4q.65 0 1.075-.425T19 11.5t-.425-1.075T17.5 10t-1.075.425T16 11.5t.425 1.075T17.5 13M12 20q.225 0 .363-.125t.137-.325q0-.35-.375-.825T11.75 17.3q0-1.05.725-1.675T14.25 15H16q1.65 0 2.825-.962T20 11.05q0-3.025-2.312-5.038T12.2 4Q8.8 4 6.4 6.325T4 12q0 3.325 2.338 5.663T12 20"></path></symbol><use href=#ai:material-symbols:palette-outline></use>  </svg> </button> <astro-island uid=Z20StJP component-url=/_astro/LightDarkSwitch.DOdlmjGD.js component-export=default renderer-url=/_astro/client.svelte.DC4--7Xk.js props={} ssr="" client=only opts={&quot;name&quot;:&quot;LightDarkSwitch&quot;,&quot;value&quot;:&quot;svelte&quot;}></astro-island> <button aria-label=Menu name="Nav Menu" class="btn-plain scale-animation rounded-lg w-11 h-11 active:scale-90 xl:!hidden" id=nav-menu-switch> <svg width=1em height=1em class=text-[1.25rem] data-icon=material-symbols:menu-rounded>   <symbol id=ai:material-symbols:menu-rounded viewBox="0 0 24 24"><path fill=currentColor d="M4 18q-.425 0-.712-.288T3 17t.288-.712T4 16h16q.425 0 .713.288T21 17t-.288.713T20 18zm0-5q-.425 0-.712-.288T3 12t.288-.712T4 11h16q.425 0 .713.288T21 12t-.288.713T20 13zm0-5q-.425 0-.712-.288T3 7t.288-.712T4 6h16q.425 0 .713.288T21 7t-.288.713T20 8z"></path></symbol><use href=#ai:material-symbols:menu-rounded></use>  </svg> </button> </div> <div id=nav-menu-panel class="float-panel float-panel-closed absolute transition-all fixed right-4 px-2 py-2"> <a href=/ class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition"> <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]"> 主页 </div> <svg width=1em height=1em class="transition text-[1.25rem] text-[var(--primary)]" data-icon=material-symbols:chevron-right-rounded>   <symbol id=ai:material-symbols:chevron-right-rounded viewBox="0 0 24 24"><path fill=currentColor d="M12.6 12L8.7 8.1q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.6 4.6q.15.15.213.325t.062.375t-.062.375t-.213.325l-4.6 4.6q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7z"></path></symbol><use href=#ai:material-symbols:chevron-right-rounded></use>  </svg>  </a><a href=/archive/ class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition"> <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]"> 归档 </div> <svg width=1em height=1em viewBox="0 0 24 24" class="transition text-[1.25rem] text-[var(--primary)]" data-icon=material-symbols:chevron-right-rounded>   <use href=#ai:material-symbols:chevron-right-rounded></use>  </svg>  </a><a href=/friends/ class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition"> <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]"> 友链 </div> <svg width=1em height=1em viewBox="0 0 24 24" class="transition text-[1.25rem] text-[var(--primary)]" data-icon=material-symbols:chevron-right-rounded>   <use href=#ai:material-symbols:chevron-right-rounded></use>  </svg>  </a><a href=/gallery/ class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition"> <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]"> 相册 </div> <svg width=1em height=1em viewBox="0 0 24 24" class="transition text-[1.25rem] text-[var(--primary)]" data-icon=material-symbols:chevron-right-rounded>   <use href=#ai:material-symbols:chevron-right-rounded></use>  </svg>  </a><a href=/about/ class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition"> <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]"> 关于 </div> <svg width=1em height=1em viewBox="0 0 24 24" class="transition text-[1.25rem] text-[var(--primary)]" data-icon=material-symbols:chevron-right-rounded>   <use href=#ai:material-symbols:chevron-right-rounded></use>  </svg>  </a><a href=https://davidingplus.cn/ class="group flex justify-between items-center py-2 pl-3 pr-1 rounded-lg gap-8 hover:bg-[var(--btn-plain-bg-hover)] active:bg-[var(--btn-plain-bg-active)] transition" target=_blank> <div class="transition text-black/75 dark:text-white/75 font-bold group-hover:text-[var(--primary)] group-active:text-[var(--primary)]"> 站点主页 </div>  <svg width=1em height=1em viewBox="0 0 512 512" class="transition text-[0.75rem] text-black/25 dark:text-white/25 -translate-x-1" data-icon=fa6-solid:arrow-up-right-from-square>   <use href=#ai:fa6-solid:arrow-up-right-from-square></use>  </svg> </a> </div> <astro-island uid=Z2jQKrh component-url=/_astro/DisplaySettings.DqJGZhJC.js component-export=default renderer-url=/_astro/client.svelte.DC4--7Xk.js props={} ssr="" client=only opts={&quot;name&quot;:&quot;DisplaySettings&quot;,&quot;value&quot;:&quot;svelte&quot;}></astro-island> </div> </div> <script type=module>function a(){localStorage.theme==="dark"?(document.documentElement.classList.remove("dark"),localStorage.theme="light"):(document.documentElement.classList.add("dark"),localStorage.theme="dark")}function o(){let t=document.getElementById("scheme-switch");t&&(t.onclick=function(){a()});let n=document.getElementById("display-settings-switch");n&&(n.onclick=function(){let e=document.getElementById("display-setting");e&&e.classList.toggle("float-panel-closed")});let l=document.getElementById("nav-menu-switch");l&&(l.onclick=function(){let e=document.getElementById("nav-menu-panel");e&&e.classList.toggle("float-panel-closed")});const c=document.getElementById("nav-menu-panel");c?.addEventListener("click",e=>{e.target instanceof Element&&e.target.closest("a")&&c.classList.add("float-panel-closed")})}o();</script> <script>(function(){const scriptUrl = "/pagefind/pagefind.js";
+
+async function loadPagefind() {
+    try {
+        const response = await fetch(scriptUrl, { method: 'HEAD' });
+        if (!response.ok) {
+            throw new Error(`Pagefind script not found: ${response.status}`);
+        }
+
+        const pagefind = await import(scriptUrl);
+
+        await pagefind.options({
+            excerptLength: 20
+        });
+
+        window.pagefind = pagefind;
+
+        document.dispatchEvent(new CustomEvent('pagefindready'));
+        console.log('Pagefind loaded and initialized successfully, event dispatched.');
+    } catch (error) {
+        console.error('Failed to load Pagefind:', error);
+        window.pagefind = {
+            search: () => Promise.resolve({ results: [] }),
+            options: () => Promise.resolve(),
+        };
+        document.dispatchEvent(new CustomEvent('pagefindloaderror'));
+        console.log('Pagefind load error, event dispatched.');
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadPagefind);
+} else {
+    loadPagefind();
+}
+})();</script> </div> </div>  <div id=banner-wrapper class="absolute top-0 z-10 w-full transition-[transform,visibility] duration-700 overflow-hidden"> <div id=banner class="object-cover h-full transition duration-700 opacity-0 scale-105 overflow-hidden relative"> <div class="transition absolute inset-0 dark:bg-black/10 bg-opacity-50 pointer-events-none"></div>  <img src=/images/home/top.webp alt="Banner image of the blog" class="w-full h-full object-cover" style="object-position: center"> </div> <div id=banner-brand class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-[clamp(12px,4vh,40px)] px-5 text-center text-[#f5f6f7] drop-shadow-[0_2px_4px_rgba(0,0,0,0.45)]"> <p class="max-w-full break-words text-[clamp(24px,5vw,80px)] font-bold leading-none">DavidingPlus's Blog</p> <p class="text-[clamp(16px,1.5vw,24px)] leading-normal">🕊️ world peace</p> </div> <button id=banner-scroll type=button aria-label=滚动到正文 title=滚动到正文 class="absolute bottom-[20px] left-1/2 z-20 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full text-[40px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"> <span class="banner-scroll-icon inline-flex"><svg width=0.88em height=1em aria-hidden=true data-icon=fa6-solid:angle-down>   <symbol id=ai:fa6-solid:angle-down viewBox="0 0 448 512"><path fill=currentColor d="M201.4 374.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 306.7L86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"></path></symbol><use href=#ai:fa6-solid:angle-down></use>  </svg></span> </button> </div> <div class="absolute w-full z-30 pointer-events-none" style="top: var(--navbar-offset)"> <!-- The pointer-events-none here prevent blocking the click event of the TOC --> <div class="relative max-w-[var(--page-width)] mx-auto pointer-events-none"> <div id=main-grid class="pointer-events-auto transition duration-700 w-full left-0 right-0 grid grid-cols-2 lg:grid-cols-[300px_minmax(0,1fr)] grid-rows-[auto_1fr_auto] lg:grid-rows-[auto] mx-auto gap-4 lg:gap-x-[40px] px-[10px] min-[576px]:px-[15px] md:px-[20px]"> <!-- Banner image credit -->  <div id=sidebar class="mb-4 row-start-2 row-end-3 col-span-2 lg:row-start-1 lg:row-end-2 lg:col-span-1 lg:max-w-[300px] onload-animation w-full"> <div class="flex flex-col w-full gap-4 mb-4"> <div class="card-base p-3"> <a aria-label="Go to About Page" href=/about/ class="group block relative mx-auto mt-1 lg:mx-0 lg:mt-0 mb-3 max-w-[12rem] lg:max-w-none overflow-hidden rounded-xl active:scale-95"> <div class="absolute transition pointer-events-none group-hover:bg-black/30 group-active:bg-black/50 w-full h-full z-50 flex items-center justify-center"> <svg width=1.13em height=1em class="transition opacity-0 scale-90 group-hover:scale-100 group-hover:opacity-100 text-white text-5xl" data-icon=fa6-regular:address-card>   <symbol id=ai:fa6-regular:address-card viewBox="0 0 576 512"><path fill=currentColor d="M512 80c8.8 0 16 7.2 16 16v320c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V96c0-8.8 7.2-16 16-16zM64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zm144 224a64 64 0 1 0 0-128a64 64 0 1 0 0 128m-32 32c-44.2 0-80 35.8-80 80c0 8.8 7.2 16 16 16h192c8.8 0 16-7.2 16-16c0-44.2-35.8-80-80-80zm200-144c-13.3 0-24 10.7-24 24s10.7 24 24 24h80c13.3 0 24-10.7 24-24s-10.7-24-24-24zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24h80c13.3 0 24-10.7 24-24s-10.7-24-24-24z"></path></symbol><use href=#ai:fa6-regular:address-card></use>  </svg> </div> <div class="mx-auto lg:w-full h-full lg:mt-0 overflow-hidden relative"> <div class="transition absolute inset-0 dark:bg-black/10 bg-opacity-50 pointer-events-none"></div>  <img src=/assets/android-chrome-512x512.webp alt="Profile Image of the Author" class="w-full h-full object-cover" style="object-position: center"> </div> </a> <div class=px-2> <div class="font-bold text-xl text-center mb-1 dark:text-neutral-50 transition">DavidingPlus</div> <div class="h-1 w-5 bg-[var(--primary)] mx-auto rounded-full mb-2 transition"></div> <div class="text-center text-neutral-400 mb-2.5 transition">Self-discipline is key in life.</div> <div class="flex flex-wrap gap-2 justify-center mb-1"> <a rel=me aria-label=GitHub href=https://github.com/DavidingPlus target=_blank class="btn-regular rounded-lg h-10 w-10 active:scale-90"> <svg width=0.97em height=1em class=text-[1.5rem] data-icon=fa6-brands:github>   <symbol id=ai:fa6-brands:github viewBox="0 0 496 512"><path fill=currentColor d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6c-3.3.3-5.6-1.3-5.6-3.6c0-2 2.3-3.6 5.2-3.6c3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9c2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9c.3 2 2.9 3.3 5.9 2.6c2.9-.7 4.9-2.6 4.6-4.6c-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2c12.8 2.3 17.3-5.6 17.3-12.1c0-6.2-.3-40.4-.3-61.4c0 0-70 15-84.7-29.8c0 0-11.4-29.1-27.8-36.6c0 0-22.9-15.7 1.6-15.4c0 0 24.9 2 38.6 25.8c21.9 38.6 58.6 27.5 72.9 20.9c2.3-16 8.8-27.1 16-33.7c-55.9-6.2-112.3-14.3-112.3-110.5c0-27.5 7.6-41.3 23.6-58.9c-2.6-6.5-11.1-33.3 2.6-67.9c20.9-6.5 69 27 69 27c20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27c13.7 34.7 5.2 61.4 2.6 67.9c16 17.7 25.8 31.5 25.8 58.9c0 96.5-58.9 104.2-114.8 110.5c9.2 7.9 17 22.9 17 46.4c0 33.7-.3 75.4-.3 83.6c0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252C496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2c1.6 1.6 3.9 2.3 5.2 1c1.3-1 1-3.3-.7-5.2c-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9c1.6 1 3.6.7 4.3-.7c.7-1.3-.3-2.9-2.3-3.9c-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2c2.3 2.3 5.2 2.6 6.5 1c1.3-1.3.7-4.3-1.3-6.2c-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2c-1.4-2.3-4-3.3-5.6-2"></path></symbol><use href=#ai:fa6-brands:github></use>  </svg> </a><a rel=me aria-label=QQ href=/qq/ target=_blank class="btn-regular rounded-lg h-10 w-10 active:scale-90"> <svg width=0.88em height=1em class=text-[1.5rem] data-icon=fa6-brands:qq>   <symbol id=ai:fa6-brands:qq viewBox="0 0 448 512"><path fill=currentColor d="M433.754 420.445c-11.526 1.393-44.86-52.741-44.86-52.741c0 31.345-16.136 72.247-51.051 101.786c16.842 5.192 54.843 19.167 45.803 34.421c-7.316 12.343-125.51 7.881-159.632 4.037c-34.122 3.844-152.316 8.306-159.632-4.037c-9.045-15.25 28.918-29.214 45.783-34.415c-34.92-29.539-51.059-70.445-51.059-101.792c0 0-33.334 54.134-44.859 52.741c-5.37-.65-12.424-29.644 9.347-99.704c10.261-33.024 21.995-60.478 40.144-105.779C60.683 98.063 108.982.006 224 0c113.737.006 163.156 96.133 160.264 214.963c18.118 45.223 29.912 72.85 40.144 105.778c21.768 70.06 14.716 99.053 9.346 99.704"></path></symbol><use href=#ai:fa6-brands:qq></use>  </svg> </a><a rel=me aria-label=微信 href=/wechat/ target=_blank class="btn-regular rounded-lg h-10 w-10 active:scale-90"> <svg width=1.13em height=1em class=text-[1.5rem] data-icon=fa6-brands:weixin>   <symbol id=ai:fa6-brands:weixin viewBox="0 0 576 512"><path fill=currentColor d="M385.2 167.6c6.4 0 12.6.3 18.8 1.1C387.4 90.3 303.3 32 207.7 32C100.5 32 13 104.8 13 197.4c0 53.4 29.3 97.5 77.9 131.6l-19.3 58.6l68-34.1c24.4 4.8 43.8 9.7 68.2 9.7c6.2 0 12.1-.3 18.3-.8c-4-12.9-6.2-26.6-6.2-40.8c-.1-84.9 72.9-154 165.3-154m-104.5-52.9c14.5 0 24.2 9.7 24.2 24.4c0 14.5-9.7 24.2-24.2 24.2c-14.8 0-29.3-9.7-29.3-24.2c.1-14.7 14.6-24.4 29.3-24.4m-136.4 48.6c-14.5 0-29.3-9.7-29.3-24.2c0-14.8 14.8-24.4 29.3-24.4c14.8 0 24.4 9.7 24.4 24.4c0 14.6-9.6 24.2-24.4 24.2M563 319.4c0-77.9-77.9-141.3-165.4-141.3c-92.7 0-165.4 63.4-165.4 141.3S305 460.7 397.6 460.7c19.3 0 38.9-5.1 58.6-9.9l53.4 29.3l-14.8-48.6C534 402.1 563 363.2 563 319.4m-219.1-24.5c-9.7 0-19.3-9.7-19.3-19.6c0-9.7 9.7-19.3 19.3-19.3c14.8 0 24.4 9.7 24.4 19.3c0 10-9.7 19.6-24.4 19.6m107.1 0c-9.7 0-19.3-9.7-19.3-19.6c0-9.7 9.7-19.3 19.3-19.3c14.5 0 24.4 9.7 24.4 19.3c.1 10-9.9 19.6-24.4 19.6"></path></symbol><use href=#ai:fa6-brands:weixin></use>  </svg> </a><a rel=me aria-label=邮箱 href=mailto:davidingplus@qq.com target=_blank class="btn-regular rounded-lg h-10 w-10 active:scale-90"> <svg width=1em height=1em class=text-[1.5rem] data-icon=fa6-solid:envelope>   <symbol id=ai:fa6-solid:envelope viewBox="0 0 512 512"><path fill=currentColor d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l217.6 163.2c11.4 8.5 27 8.5 38.4 0l217.6-163.2c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48zM0 176v208c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V176L294.4 339.2a63.9 63.9 0 0 1-76.8 0z"></path></symbol><use href=#ai:fa6-solid:envelope></use>  </svg> </a>  </div> </div> </div> </div> <div id=sidebar-sticky class="transition-all duration-700 flex flex-col w-full gap-4 sticky top-[var(--navbar-offset)]"> <div class="pb-4 card-base onload-animation" style="animation-delay: 150ms"> <div class="font-bold transition text-lg text-neutral-900 dark:text-neutral-100 relative ml-8 mt-4 mb-2 before:w-1 before:h-4 before:rounded-md before:bg-[var(--primary)] before:absolute before:left-[-16px] before:top-[5.5px]">分类</div> <div id=categories class=px-4>  <ul> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=Cpp%20%E5%AD%A6%E4%B9%A0" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">Cpp 学习</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">3</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <details data-astro-cid-kshc5vmr=""> <summary class="btn-plain flex min-h-9 cursor-pointer list-none gap-2 rounded-lg px-2 py-1 text-left [&amp;::-webkit-details-marker]:hidden" data-astro-cid-kshc5vmr=""> <span class="min-w-0 flex-1 break-words" data-astro-cid-kshc5vmr="">Linux 学习</span> <svg width=1em height=1em viewBox="0 0 24 24" class="category-chevron shrink-0 text-lg text-[var(--primary)]" aria-hidden=true data-astro-cid-kshc5vmr=true data-icon=material-symbols:chevron-right-rounded>   <use href=#ai:material-symbols:chevron-right-rounded></use>  </svg> <span class="shrink-0 px-1 text-xs tabular-nums text-50" data-astro-cid-kshc5vmr="">8</span> </summary> <ul class="ml-4 border-l border-[var(--line-divider)] pl-2" data-astro-cid-kshc5vmr="">  <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=Linux%20%E5%AD%A6%E4%B9%A0%20%2F%20%E5%86%85%E6%A0%B8%E5%B1%82" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">内核层</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">5</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=Linux%20%E5%AD%A6%E4%B9%A0%20%2F%20%E7%94%A8%E6%88%B7%E5%B1%82" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">用户层</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">3</span> </a> </li>  </ul> </details> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E4%B8%80%E4%BA%9B%E6%8A%80%E5%B7%A7" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">一些技巧</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">5</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <details data-astro-cid-kshc5vmr=""> <summary class="btn-plain flex min-h-9 cursor-pointer list-none gap-2 rounded-lg px-2 py-1 text-left [&amp;::-webkit-details-marker]:hidden" data-astro-cid-kshc5vmr=""> <span class="min-w-0 flex-1 break-words" data-astro-cid-kshc5vmr="">实习</span> <svg width=1em height=1em viewBox="0 0 24 24" class="category-chevron shrink-0 text-lg text-[var(--primary)]" aria-hidden=true data-astro-cid-kshc5vmr=true data-icon=material-symbols:chevron-right-rounded>   <use href=#ai:material-symbols:chevron-right-rounded></use>  </svg> <span class="shrink-0 px-1 text-xs tabular-nums text-50" data-astro-cid-kshc5vmr="">7</span> </summary> <ul class="ml-4 border-l border-[var(--line-divider)] pl-2" data-astro-cid-kshc5vmr="">  <li data-astro-cid-kshc5vmr=""> <details data-astro-cid-kshc5vmr=""> <summary class="btn-plain flex min-h-9 cursor-pointer list-none gap-2 rounded-lg px-2 py-1 text-left [&amp;::-webkit-details-marker]:hidden" data-astro-cid-kshc5vmr=""> <span class="min-w-0 flex-1 break-words" data-astro-cid-kshc5vmr="">合迅科技</span> <svg width=1em height=1em viewBox="0 0 24 24" class="category-chevron shrink-0 text-lg text-[var(--primary)]" aria-hidden=true data-astro-cid-kshc5vmr=true data-icon=material-symbols:chevron-right-rounded>   <use href=#ai:material-symbols:chevron-right-rounded></use>  </svg> <span class="shrink-0 px-1 text-xs tabular-nums text-50" data-astro-cid-kshc5vmr="">7</span> </summary> <ul class="ml-4 border-l border-[var(--line-divider)] pl-2" data-astro-cid-kshc5vmr="">  <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E5%AE%9E%E4%B9%A0%20%2F%20%E5%90%88%E8%BF%85%E7%A7%91%E6%8A%80%20%2F%20%E5%AE%9E%E4%B9%A0%E6%84%9F%E6%82%9F" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">实习感悟</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">1</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E5%AE%9E%E4%B9%A0%20%2F%20%E5%90%88%E8%BF%85%E7%A7%91%E6%8A%80%20%2F%20%E5%B7%A5%E4%BD%9C%E6%97%A5%E5%BF%97" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">工作日志</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">1</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E5%AE%9E%E4%B9%A0%20%2F%20%E5%90%88%E8%BF%85%E7%A7%91%E6%8A%80%20%2F%20%E8%AF%BE%E9%A2%98%E7%A0%94%E7%A9%B6" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">课题研究</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">5</span> </a> </li>  </ul> </details> </li>  </ul> </details> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E5%AE%9E%E9%AA%8C%E5%AE%A4" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">实验室</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">1</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <details data-astro-cid-kshc5vmr=""> <summary class="btn-plain flex min-h-9 cursor-pointer list-none gap-2 rounded-lg px-2 py-1 text-left [&amp;::-webkit-details-marker]:hidden" data-astro-cid-kshc5vmr=""> <span class="min-w-0 flex-1 break-words" data-astro-cid-kshc5vmr="">校内课程</span> <svg width=1em height=1em viewBox="0 0 24 24" class="category-chevron shrink-0 text-lg text-[var(--primary)]" aria-hidden=true data-astro-cid-kshc5vmr=true data-icon=material-symbols:chevron-right-rounded>   <use href=#ai:material-symbols:chevron-right-rounded></use>  </svg> <span class="shrink-0 px-1 text-xs tabular-nums text-50" data-astro-cid-kshc5vmr="">13</span> </summary> <ul class="ml-4 border-l border-[var(--line-divider)] pl-2" data-astro-cid-kshc5vmr="">  <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E6%A0%A1%E5%86%85%E8%AF%BE%E7%A8%8B%20%2F%20%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">操作系统</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">3</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E6%A0%A1%E5%86%85%E8%AF%BE%E7%A8%8B%20%2F%20%E6%95%B0%E6%8D%AE%E5%BA%93" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">数据库</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">1</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E6%A0%A1%E5%86%85%E8%AF%BE%E7%A8%8B%20%2F%20%E6%99%BA%E8%83%BD%E6%8E%A7%E5%88%B6" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">智能控制</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">1</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E6%A0%A1%E5%86%85%E8%AF%BE%E7%A8%8B%20%2F%20%E6%AF%9B%E6%A6%82" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">毛概</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">2</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E6%A0%A1%E5%86%85%E8%AF%BE%E7%A8%8B%20%2F%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">计算机组成原理</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">2</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E6%A0%A1%E5%86%85%E8%AF%BE%E7%A8%8B%20%2F%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">计算机网络</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">1</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E6%A0%A1%E5%86%85%E8%AF%BE%E7%A8%8B%20%2F%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E9%AB%98%E7%BA%A7%E5%9B%BE%E5%BD%A2%E5%AD%A6" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">计算机高级图形学</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">1</span> </a> </li> <li data-astro-cid-kshc5vmr=""> <a href="/archive/?category=%E6%A0%A1%E5%86%85%E8%AF%BE%E7%A8%8B%20%2F%20%E9%A9%AC%E5%8E%9F" class="btn-plain flex min-h-9 gap-2 rounded-lg px-2 py-1 text-left"> <span class="min-w-0 flex-1 break-words">马原</span> <span class="shrink-0 px-1 text-xs tabular-nums text-50">2</span> </a> </li>  </ul> </details> </li>  </ul>  </div> </div> </div> </div> <main id=swup-container class="transition-swup-fade col-span-2 lg:col-span-1 overflow-hidden"> <div id=content-wrapper class=onload-animation> <!-- the overflow-hidden here prevent long text break the layout--> <!-- make id different from windows.swup global property -->   <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4"> <div id=post-container data-counter-path=/posts/46678564.html class="card-base z-10 px-6 md:px-[40px] pt-6 pb-4 relative w-full"> <!-- word count and reading time --> <div class="flex flex-row flex-wrap text-black/30 dark:text-white/30 gap-x-5 gap-y-2 mb-3 transition onload-animation"> <div class="flex flex-row items-center"> <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"> <svg width=1em height=1em data-icon=material-symbols:notes-rounded>   <symbol id=ai:material-symbols:notes-rounded viewBox="0 0 24 24"><path fill=currentColor d="M4 18q-.425 0-.712-.288T3 17t.288-.712T4 16h10q.425 0 .713.288T15 17t-.288.713T14 18zm0-5q-.425 0-.712-.288T3 12t.288-.712T4 11h16q.425 0 .713.288T21 12t-.288.713T20 13zm0-5q-.425 0-.712-.288T3 7t.288-.712T4 6h16q.425 0 .713.288T21 7t-.288.713T20 8z"></path></symbol><use href=#ai:material-symbols:notes-rounded></use>  </svg> </div> <div class=text-sm>12753  字</div> </div> <div class="flex flex-row items-center"> <div class="transition h-6 w-6 rounded-md bg-black/5 dark:bg-white/10 text-black/50 dark:text-white/50 flex items-center justify-center mr-2"> <svg width=1em height=1em data-icon=material-symbols:schedule-outline-rounded>   <symbol id=ai:material-symbols:schedule-outline-rounded viewBox="0 0 24 24"><path fill=currentColor d="M13 11.6V8q0-.425-.288-.712T12 7t-.712.288T11 8v3.975q0 .2.075.388t.225.337l3.3 3.3q.275.275.7.275T16 16t.275-.7t-.275-.7zM12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m0-2q3.325 0 5.663-2.337T20 12t-2.337-5.663T12 4T6.337 6.338T4 12t2.338 5.663T12 20"></path></symbol><use href=#ai:material-symbols:schedule-outline-rounded></use>  </svg> </div> <div class=text-sm> 64  分钟 </div> </div> <div data-counter-group="" hidden="" class="text-sm self-center">阅读量 <span data-counter=page_pv></span></div> </div> <!-- title --> <div class="relative onload-animation"> <div data-pagefind-body="" data-pagefind-weight=10 data-pagefind-meta=title class="transition w-full block font-bold mb-3 text-3xl md:text-[2.25rem]/[2.75rem] text-black/90 dark:text-white/90 md:before:w-1 before:h-5 before:rounded-md before:bg-[var(--primary)] before:absolute before:top-[0.75rem] before:left-[-1.125rem]"> 计算机组成原理 期末复习 </div> </div> <!-- metadata --> <div class=onload-animation> <div class="flex flex-wrap text-neutral-500 dark:text-neutral-400 items-center gap-4 gap-x-4 gap-y-2 mb-5"> <!-- publish date --> <div class="flex items-center"> <div class=meta-icon> <svg width=1em height=1em class=text-xl data-icon=material-symbols:calendar-today-outline-rounded>   <symbol id=ai:material-symbols:calendar-today-outline-rounded viewBox="0 0 24 24"><path fill=currentColor d="M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V3q0-.425.288-.712T7 2t.713.288T8 3v1h8V3q0-.425.288-.712T17 2t.713.288T18 3v1h1q.825 0 1.413.588T21 6v14q0 .825-.587 1.413T19 22zm0-2h14V10H5zM5 8h14V6H5zm0 0V6z"></path></symbol><use href=#ai:material-symbols:calendar-today-outline-rounded></use>  </svg> </div> <span class="text-50 text-sm font-medium">发布于 2023-09-18</span> </div> <!-- update date --> <div class="flex items-center"> <div class=meta-icon> <svg width=1em height=1em class=text-xl data-icon=material-symbols:edit-calendar-outline-rounded>   <symbol id=ai:material-symbols:edit-calendar-outline-rounded viewBox="0 0 24 24"><path fill=currentColor d="M5 22q-.825 0-1.412-.587T3 20V6q0-.825.588-1.412T5 4h1V3q0-.425.288-.712T7 2t.713.288T8 3v1h8V3q0-.425.288-.712T17 2t.713.288T18 3v1h1q.825 0 1.413.588T21 6v4.025q0 .425-.288.713t-.712.287t-.712-.288t-.288-.712V10H5v10h6q.425 0 .713.288T12 21t-.288.713T11 22zM5 8h14V6H5zm0 0V6zm9 13v-1.65q0-.2.075-.387t.225-.338l5.225-5.2q.225-.225.5-.325t.55-.1q.3 0 .575.113t.5.337l.925.925q.2.225.313.5t.112.55t-.1.563t-.325.512l-5.2 5.2q-.15.15-.337.225T16.65 22H15q-.425 0-.712-.287T14 21m7.5-5.575l-.925-.925zm-6 5.075h.95l3.025-3.05l-.45-.475l-.475-.45l-3.05 3.025zm3.525-3.525l-.475-.45l.925.925z"></path></symbol><use href=#ai:material-symbols:edit-calendar-outline-rounded></use>  </svg> </div> <span class="text-50 text-sm font-medium">更新于 2023-09-18</span> </div> <!-- categories --> <div class="flex items-center"> <div class=meta-icon> <svg width=1em height=1em class=text-xl data-icon=material-symbols:book-2-outline-rounded>   <symbol id=ai:material-symbols:book-2-outline-rounded viewBox="0 0 24 24"><path fill=currentColor d="M6 15.325q.35-.175.725-.25T7.5 15H8V4h-.5q-.625 0-1.062.438T6 5.5zM10 15h8V4h-8zm-4 .325V4zM7.5 22q-1.45 0-2.475-1.025T4 18.5v-13q0-1.45 1.025-2.475T7.5 2H18q.825 0 1.413.587T20 4v12.525q0 .2-.162.363t-.588.362q-.35.175-.55.5t-.2.75t.2.763t.55.487t.55.413t.2.562v.25q0 .425-.288.725T19 22zm0-2h9.325q-.15-.35-.237-.712T16.5 18.5q0-.4.075-.775t.25-.725H7.5q-.65 0-1.075.438T6 18.5q0 .65.425 1.075T7.5 20"></path></symbol><use href=#ai:material-symbols:book-2-outline-rounded></use>  </svg> </div> <div class="flex flex-row flex-nowrap items-center"> <a href="/archive/?category=%E6%A0%A1%E5%86%85%E8%AF%BE%E7%A8%8B%20%2F%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86" aria-label="View all posts in the 校内课程 / 计算机组成原理 category" class="link-lg transition text-50 text-sm font-medium hover:text-[var(--primary)] dark:hover:text-[var(--primary)] whitespace-nowrap"> 校内课程 / 计算机组成原理 </a> </div> </div> </div> <div class="border-[var(--line-divider)] border-dashed border-b-[1px] mb-5"></div> </div> <!-- always show cover as long as it has one -->  <div id=article-page class=transition-swup-fade data-article-base=/posts/46678564/ data-article-index=0 data-article-start=0 data-article-end=0.8152423051735429 tabindex=-1><div data-pagefind-body="" class="prose dark:prose-invert prose-base !max-w-none custom-md mb-6 markdown-content onload-animation" data-article-fragments=2><div data-article-part=0><section><!--<div class="prose dark:prose-invert max-w-none custom-md">--><!--<div class="max-w-none custom-md">--><meta name=referrer content=no-referrer></section><section data-article-heading=%E8%AE%A1%E7%BB%84%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0><h1 id=计组期末复习>计组期末复习<a class=anchor href=#%E8%AE%A1%E7%BB%84%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0><span class=anchor-icon data-pagefind-ignore="">#</span></a></h1></section><section data-article-heading=%E6%9C%9F%E6%9C%AB%E9%A2%98%E5%9E%8B><h2 id=期末题型>期末题型<a class=anchor href=#%E6%9C%9F%E6%9C%AB%E9%A2%98%E5%9E%8B><span class=anchor-icon data-pagefind-ignore="">#</span></a></h2><p>一、简述题（30分）6题*5分=30
+二、分析题（24分）
+三、设计题（28分）
+四、编程题（18分）</p></section><section data-article-heading=%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98><h2 id=常见问题>常见问题<a class=anchor href=#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98><span class=anchor-icon data-pagefind-ignore="">#</span></a></h2><ul>
+<li><strong>什么是总线</strong>？</li>
+</ul><blockquote>
+<p>一组能为多个部件分时共享的公共的信息传送线c</p>
+</blockquote><ul>
+<li>总线周期</li>
+</ul><blockquote>
+<p>CPU完成一个访存或访问IO端口所需时间</p>
+</blockquote><!-- more --><ul>
+<li>硬件中断</li>
+</ul><blockquote>
+<p>由某个硬件中断请求信号印发的中断</p>
+</blockquote><ul>
+<li>比较CPU内总线和系统总线在互连对象、信号组成、时序控制等方面的不同之处</li>
+</ul><blockquote>
+<p>CPU内总线：连接CPU内部的寄存器、运算部件，通常为单组信号线，采用同步控制</p>
+<p>系统总线：连接计算机系统各个功能部件，包含数据、地址、控制三种信号，同步、异步、扩展同步控制</p>
+</blockquote><ul>
+<li>试举两例说明同步控制方式在实际应用中的变化</li>
+</ul><blockquote>
+<ol>
+<li>总线周期允许插入延长周期</li>
+<li>同步方式中引入异步应答</li>
+</ol>
+</blockquote><ul>
+<li>在系统总线中，什么情况下适合使用同步控制方式？什么情况下适宜使用异步控制方式？</li>
+</ul><blockquote>
+<p>总线上挂接的部件速度差异不大、传送距离近、传送时间确定的情况下适宜用同步控制方式。反之使用异步控制方式。</p>
+</blockquote><hr><ul>
+<li>高速Cache用来存放什么内容？设置它的主要目的是？</li>
+</ul><blockquote>
+<p>主要存放当前活跃的数据或程序</p>
+<p>目的：CPU和主存的速度匹配</p>
+</blockquote><ul>
+<li><strong>什么是随机存储方式</strong>？<strong>什么是直接存储方式？什么是顺序存储方式？</strong></li>
+</ul><blockquote>
+<p>随机：可根据地址访问任一存储空间，访问时间与地址无关</p>
+<p>直接：读写部件先指向一块区域，在区域中顺序查找，访问时间与地址有关</p>
+<p>顺序：顺序查找存储空间，访问时间与地址有关</p>
+</blockquote><ul>
+<li>访问堆栈能否使用随机存取方式？为什么？</li>
+</ul><blockquote>
+<p>每次只能访问栈顶单元，不能访问任一单元</p>
+</blockquote><ul>
+<li>动态存储器存储信息的原理与静态有何不同？集中、分散、异步三种刷新方式如何安排周期？</li>
+</ul><blockquote>
+<p>动态利用电容电荷存储信息，静态利用稳态触发器存储信息。</p>
+<p>集中刷新：在2ms内集中安排所有刷新周期</p>
+<p>分散刷新：各刷新周期分散在存储周期中</p>
+<p>异步刷新：刷新周期分散安排在2ms内</p>
+</blockquote><hr><ul>
+<li><strong>单级/多级中断方式下的中断服务程序处理流程</strong></li>
+</ul><blockquote>
+<p><strong>单级中断</strong>：保护现场、中断服务程序处理、恢复现场、开中断、返回</p>
+<p>**多级中断：**保护现场、开中断送新屏蔽字、中断服务程序处理、关中断、恢复现场和屏蔽字、开中断、返回</p>
+</blockquote><ul>
+<li><strong>描述从接口提出中断请求到转入中断服务程序的过程</strong></li>
+</ul><blockquote>
+<p>接口提出中断请求、CPU响应批准请求、关中断、保存断点、保护现场、接口送出中断号，CPU将中断号转换为中断地址查向量表，取出中断服务程序入口地址，转入中断服务程序</p>
+</blockquote><ul>
+<li><strong>试比较中断处理和子程序调用的区别</strong></li>
+</ul><blockquote>
+<ul>
+<li>子程序的调用是事先人为设置好的，中断处理具有随机性</li>
+<li>子程序执行受主程序控制，而中断服务程序与被中断程序无关</li>
+<li>一段程序中最多调用一次子程序，而中断处理同时可能有多个中断请求</li>
+</ul>
+</blockquote><ul>
+<li><strong>什么是中断方式？</strong></li>
+</ul><blockquote>
+<p>CPU暂停执行现行程序，转而执行中断服务程序以处理随机时间，并在执行完成后返回原程序继续执行。</p>
+</blockquote><ul>
+<li>与转子比较，中断方式的主要特点是什么？试举两例说明</li>
+</ul><blockquote>
+<p>中断方式调用程序是随机的。如键盘、打印机中断</p>
+</blockquote><ul>
+<li>中断和DMA方式有何异同点？各应用于什么场合？</li>
+</ul><blockquote>
+<p>DMA方式仅占用系统总线，不用切换程序，因而不存在保存断点、和现场的保护也不用恢复。</p>
+<p>中断适合中、低速外存，DMA适合高速外存</p>
+</blockquote><ul>
+<li>**在DMA方式的初始化阶段，CPU通过程序分别向DMA控制器和IO接口传送了哪些初始化信息？**为什么要给这些初始化信息？</li>
+</ul><blockquote>
+<ul>
+<li>给DMA控制器传输：数据传输方向、数据传输量、主存缓存首址</li>
+<li>给IO接口传输：外设寻址信息</li>
+</ul>
+<p>因为将初始化信息传给DMA控制器后，CPU不再干预，由DMA控制器控制传送。</p>
+</blockquote><ul>
+<li>DMA操作包含哪三个阶段？每个阶段分别完成哪些操作？</li>
+</ul><blockquote>
+<p>初始化阶段：CPU用程序传送初始化信息</p>
+<p>传送阶段：DMA控制器掌控总线权，控制传送</p>
+<p>善后处理阶段：CPU执行中断操作作结束处理</p>
+</blockquote><ul>
+<li><strong>在程序执行过程中，CPU合适响应中断请求？合适响应DMA请求？</strong></li>
+</ul><blockquote>
+<p>中断请求在一条指令执行完后响应。因为中断程序本质上是程序切换过程，不能影响程序的完整性</p>
+<p>DMA请求在一次总线周期之后响应。因为DMA不是程序切换，在一条数据传送后可响应</p>
+</blockquote><hr><ul>
+<li><strong>简述微程序控制方式的基本思想</strong></li>
+</ul><blockquote>
+<p>答案看到两种</p>
+<ul>
+<li>一条微指令对应一步操作所需要的微命令；一段微程序对应若干微指令，解释执行一条机器指令；微程序存储在控制存储器中</li>
+<li>将CPU工作流程对应的每个微操作命令系列编写称微程序，所有微程序存放在一个只读存储器-控制存储器中。控制器自动按照微程序的逻辑顺序，逐条取出微指令并执行，以实现CPU工作流程的控制。</li>
+</ul>
+</blockquote><ul>
+<li><strong>组合逻辑控制器和微程序控制器在产生微命令的方式上有什么不同</strong>？</li>
+</ul><blockquote>
+<p>组合逻辑控制器通过组合逻辑电路产生微命令</p>
+<p>微程序控制器通过微程序控制产生微命令（考试可答得更详细）</p>
+</blockquote><ul>
+<li><strong>什么是组合逻辑控制方式？什么是微程序控制方式？有哪些优缺点</strong></li>
+</ul><blockquote>
+<p>组合：通过综合化简产生微命令的条件，形成逻辑式，利用组合逻辑电路产生微命令。</p>
+<p>优点：速度快 缺点：设计不规整，不易拓展程序</p>
+<p>微程序控制方式：用微指令产生微命令的方式/设计CPU时，根据指令系统事先编制微程序，存入控制存储器（用程序设计思想产生微命令序列）</p>
+<p>优点:设计规整，易拓展程序 缺点：速度慢</p>
+</blockquote></section><section data-article-heading=%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%A6%82%E8%AE%BA><h2 id=第一章-概论>第一章 概论<a class=anchor href=#%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%A6%82%E8%AE%BA><span class=anchor-icon data-pagefind-ignore="">#</span></a></h2><p>一、基本概念</p><ol>
+<li>冯•诺依曼体制？存储程序方式？</li>
+</ol><blockquote>
+<p><strong>冯诺依曼体制</strong>：</p>
+<p>一、采用二进制来表示信息  二、采用存储程序的工作方式 三、计算机硬件系统由运算器、控制器、存储器、输入输出设备组成</p>
+<p><strong>存储程序方式：</strong></p>
+<ol>
+<li>编制程序</li>
+<li>存储程序</li>
+<li>自动、连续的执行程序</li>
+</ol>
+</blockquote><ol start=2>
+<li>控制流？数据流？</li>
+</ol><blockquote>
+<p>数据流——描述程序运行过程中数据的流转方式及其行为状态</p>
+<p>控制流——控制程序逻辑执行的先后顺序，控制流实际上是数据流融入控制层之后形成的逻辑处理和程序跳转的结果。</p>
+</blockquote><ol>
+<li>模拟信号？数字信号？数字信号有哪两种？</li>
+</ol><blockquote>
+<p><strong>模拟信号：</strong> <strong>幅度</strong>连续随着时间变化的信号</p>
+<p>**数字信号：**幅度不随时间变化，而是跳跃变化</p>
+<p>包括，<strong>电平信号、脉冲信号</strong></p>
+</blockquote><ol start=4>
+<li>总线及其组成？</li>
+</ol><blockquote>
+<p>地址总线、数据总线、控制总线</p>
+</blockquote><ol start=5>
+<li>接口的概念？</li>
+</ol><blockquote>
+<p><em>接口是指系统的(硬件或软件)组件和其他组件的交互点</em></p>
+</blockquote><ol start=6>
+<li>基本字长？</li>
+</ol><blockquote>
+<p><strong>机器字长（基本字长）：<strong>参加一次</strong>定点运算</strong>的操作数的位数，通常与CPU寄存器或内部数据总线的位数有关。</p>
+</blockquote><ol start=7>
+<li>CPU主频？时钟频率？</li>
+</ol><blockquote>
+<p>外部频率或基频，<strong>也叫做系统时钟频率</strong></p>
+<p>CPU<strong>主频</strong> = 外频 * 倍频系数</p>
+<p><strong>CPU的主频</strong></p>
+<p>​    <strong>CPU主频是指CPU内核的工作频率，即CPU的时钟频率，计算机的操作在时钟信号的控制下分步执行，每个时钟信号周期完成一步操作，时钟频率的高低在很大程度上反映了CPU速度的快慢。</strong></p>
+</blockquote><ol start=8>
+<li>数据通路宽度？数据传输率？</li>
+</ol><blockquote>
+<p>（1）数据通络宽度
+数据通路宽度是指数据总线一次能并行传输的数据位数，它会直接影响计算机的性能。一般分为CPU内部和CPU外部两种情况。CPU的内部数据通路宽度一般与CPU的基本字节长相同，也等于CPU内部总线的位宽；CPU外部数据通路宽度则等于系统数据总线的位宽。</p>
+<p>（2）数据传输率（data transfer rate，DTR）
+数据传输率也叫比特率，是指单位时间内信道的数据传输量，它基本单位是bps。</p>
+</blockquote><ol>
+<li>主存容量</li>
+</ol><blockquote>
+<p>指可编制的存储单元个数（<strong>取决于地址码位数</strong>）×存储单元的位数（<strong>表明编址单位</strong>）</p>
+</blockquote></section><section data-article-heading=%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%B8%AD%E7%9A%84%E4%BF%A1%E6%81%AF%E8%A1%A8%E7%A4%BA><h2 id=第二章-计算机中的信息表示>第二章 计算机中的信息表示<a class=anchor href=#%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%B8%AD%E7%9A%84%E4%BF%A1%E6%81%AF%E8%A1%A8%E7%A4%BA><span class=anchor-icon data-pagefind-ignore="">#</span></a></h2><p>一、基本概念</p><ol>
+<li>一个数值型数据的完整表示需三个方面？</li>
+</ol><blockquote>
+<ul>
+<li>数的组合规则—进位计数制</li>
+<li>小数点的位置确定 — 数的定点表示和浮点表示
+<ul>
+<li>符号的选择 —带符号数的代码表示</li>
+</ul>
+</li>
+</ul>
+</blockquote><ol start=2>
+<li>权、基数？</li>
+</ol><blockquote>
+<p><strong>基数：在任一数制中，某一数位上可选用的数码个数</strong></p>
+<p><strong>权：每一数位所表示位置的值</strong></p>
+</blockquote><ol start=3>
+<li>真值？机器数的定义？分类？</li>
+</ol><blockquote>
+<p>真值：数据真实的值</p>
+<p><em>机器数是将符号数字化的数，是数字在计算机中的二进制表示形式</em></p>
+<p><strong>分类：原码补码反码</strong></p>
+</blockquote><ol start=4>
+<li>数的定点表示与浮点表示？</li>
+</ol><blockquote>
+<p>定点表示：分为定点整数、定点小数、不定点整数</p>
+<p>浮点表示：IEEE754的标准，数符（S），阶码（E），尾数（M）</p>
+</blockquote><ol start=5>
+<li>指令？指令系统？</li>
+</ol><blockquote>
+<p>指令：<strong>按某种规律有序排列的、能被CPU识别并执行的二进制代码</strong></p>
+<p>指令系统：<strong>一台计算机能执行的所有指令的集合</strong></p>
+</blockquote><ol start=6>
+<li>地址码？寻址方式？地址结构？</li>
+</ol><blockquote>
+<p><strong>地址码包括指令中给出操作数或操作数的地址、存放运算结果的地址、下一条指令的地址</strong></p>
+<p><strong>将产生操作数有效地址的方式称为寻址方式</strong></p>
+<blockquote>
+<p>操作数可能存在于何处？</p>
+<ul>
+<li>指令直接给出或紧跟指令在下一个存储单元</li>
+<li>寄存器中</li>
+<li>主存的存储单元中</li>
+<li>堆栈中，隐含约定由堆栈指针SP提供地址</li>
+<li>IO接口寄存器中</li>
+</ul>
+</blockquote>
+<p><strong>地址结构：</strong></p>
+<ul>
+<li><strong>显地址</strong>：在指令代码中明确给出了主存储器单元地址码或者寄存器号</li>
+<li><strong>隐地址</strong>：如果地址是以隐含的方式约定，则在指令中并不给出地址码</li>
+</ul>
+</blockquote><ol start=7>
+<li>寻址方式：</li>
+</ol><p>大致可将众多的寻址方式归纳为以下四大类，其它的寻址方式则是它们的变型或组合。</p><p>① 立即寻址。在读取指令时也就从指令之中获得了操作数，即操作数包含在指令中。</p><p>② 直接寻址类。直接给出主存地址或寄存器编号，从CPU内或主存单元内读取操作数。</p><p>③ 间接寻址类。先从某寄存器中或主存中读取地址，再按这个地址访问主存以读取操作数。</p><p>④ 变址类。指令给出的是形式地址（不是最终地址），经过某种变换（例如相加、相减、高低位地址拼接等），才获得有效地址，据此访问主存储器以读取操作数。</p><ol start=8>
+<li>何谓隐式I/O指令？其主要特点是什么？</li>
+</ol><blockquote>
+<p>采用统一编制，IO端口占用CPU提供的地址空间的一部分，比如CPU提供的全部地址空间的低地址部分用于主存单元、高地址部分分配给IO端口以示区分。</p>
+<p>统一编制时，设备接口中的寄存器视为一个存储单元，采用通用的数据传送指令实现IO操作，又称为隐式IO</p>
+<p><strong>特点：地址码本身可区分存储单元地址和IO端口地址，无需其他操作，采用通用的数据传送指令即可</strong></p>
+</blockquote><p>9.主机调用外围设备，外设编址可采用那几种方式？</p><blockquote>
+<p>单独编址：为每个寄存器（IO端口）分配独立的端口地址，IO指令中给出端口地址，在处理器的指令集中，<strong>需要有专门的IO指令来读写端口</strong></p>
+<p>统一编址：IO端口占用CPU提供的地址空间的一部分，比如CPU提供的全部地址空间的低地址部分用于主存单元、高地址部分分配给IO端口以示区分。<strong>地址码本身即可区分存储单元和IO端口</strong></p>
+</blockquote><p><strong>二、计算题</strong></p><p>1.扩展操作码：根据条件计算指令条数？</p><blockquote>
+<p>留出扩展标记。见题目</p>
+</blockquote><p>2.根据寻址方式寻找操作数？</p><p>3.IEEE754短浮点数格式表示？</p><blockquote>
+<p>一位S（0为正数1为负数） 8位E （E采用e+127的移码表示）M（32位，实际为1.M)</p>
+</blockquote></section><section data-article-heading=%E7%AC%AC%E4%B8%89%E7%AB%A0-%E4%B8%AD%E5%A4%AE%E5%A4%84%E7%90%86%E5%99%A8><h2 id=第三章-中央处理器>第三章 中央处理器<a class=anchor href=#%E7%AC%AC%E4%B8%89%E7%AB%A0-%E4%B8%AD%E5%A4%AE%E5%A4%84%E7%90%86%E5%99%A8><span class=anchor-icon data-pagefind-ignore="">#</span></a></h2><p>一、基本概念</p><ol>
+<li>CPU内部各寄存器的功能？</li>
+</ol><blockquote>
+<ul>
+<li><strong>通用寄存器组</strong>：可编程访问的寄存器组，可以提供操作数、运算结果、地址指针、计数器等多种功能
+<ul>
+<li>模型机中：R0、R1、R2、R3</li>
+<li>8086微机中：AX、BX、CX、DX、SP、BP、SI、DI</li>
+</ul>
+</li>
+<li><strong>程序计数器</strong>：PC：用来只是指令在存储器中的存放位置</li>
+<li>**程序状态字寄存器：PSW：**记录现行程序的运行状态和指示程序的工作方式</li>
+<li>**堆栈指针：SP：**设置一个具有加减计数功能的寄存器作为堆栈指针，命名为SP，SP中的内容就是栈顶单元地址</li>
+<li><strong>暂存器： C、D</strong>不能被编程访问，只能CPU内部专用。目的是暂存某些中间过程产生的信息
+<ul>
+<li>模型机中需要从主存中读取源操作数地址或源操作数时，就使用暂存器C；读取目的操作数地址或目的操作数时使用D</li>
+</ul>
+</li>
+<li><strong>指令寄存器：IR：存放正在执行的指令</strong>，它的输出包括操作码信息、地址码信息等，是产生微命令（控制信号）的主要逻辑依据。</li>
+<li><strong>地址寄存器：MAR</strong>：存放被访问单元的地址</li>
+<li>**数据缓存寄存器：MDR：<strong>存放</strong>CPU与主存之间交换的数据。**无论是从主存读出的数据还是写入的数据都要经过MBR（MDR）</li>
+</ul>
+</blockquote><ol start=2>
+<li>数据通路结构？</li>
+</ol><blockquote>
+<ol>
+<li>
+<p>单组内总线、分立寄存器结构</p>
+</li>
+<li>
+<p>单组内总线、集成寄存器结构</p>
+</li>
+<li>
+<p>多组内总线结构</p>
+</li>
+</ol>
+<ul>
+<li>**CPU总线和数据通路结构：**ALU为内部数据传送通路的中心、寄存器采用分立结构、内总线采用单向数据总线，与系统总线的连接通过MAR、MDR实现</li>
+</ul>
+</blockquote><p>3.何谓同步控制方式，何谓异步控制？有何主要特征？应用场合？</p><blockquote>
+<p>**同步控制：**同步控制方式就是指各项操作由统一的时序信号进行同步控制。意味着每个微操作必须在规定的时间内或固定时刻完成。</p>
+<ul>
+<li>特点：时钟周期时间固定；各步操作的衔接、各部件之间的数据传送受严格同步时钟定时控制。</li>
+<li>应用场合：用于CPU内部，设备内部、系统内部。</li>
+</ul>
+<p>**异步控制：**各项操作按不同需求安排时间，不受统一时序控制。</p>
+<ul>
+<li>特点：无统一时钟周期划分，各个操作间的衔接和部件之间的信息交换采用应答的方式</li>
+<li>应用场合：用于异步总线操作（各挂接部件速度差异大,传送时间不确定，传送距离远）。</li>
+</ul>
+</blockquote><p>4.何谓主从设备，试举例说明。</p><blockquote>
+<p>主设备：申请并掌握总线权的设备。
+从设备： 相应主设备请求的设备。
+操作流程:
+主设备获得总线控制权
+主设备询问从设备
+从设备准备好–接收否则再次询问。
+主设备发送/接收数据。
+主设备释放总线控制权
+优缺点：时间安排紧凑、合理；</p>
+<p><strong>DMA?</strong></p>
+</blockquote><p>5.同步控制中如何引入异步应答的，试举例说明.</p><blockquote>
+<p>扩展同步控制：即同步方式中引入了应答机制。</p>
+<p><strong>以固定时钟周期作为时序基础</strong>，引入应答思想
+例如： 8088最大模式，用一根总线请求/应答线实现总线权的转移。</p>
+</blockquote><p>7.判断下面叙述是否正确，说明理由：串行加法器中的进位链是串行进位链，并行加法器中的进位链只有并行进位链。</p><blockquote>
+<p>错，并行加法器中的进位链可以并行串行结合</p>
+</blockquote><p>12.1位全加器的结构及关系表达式。</p><blockquote>
+<p>C<del>i</del> = (ab) 与 (a异或b)C<del>i-1</del></p>
+<p>三个输入量一个输出量</p>
+</blockquote><p>13.并行加法器中的串行进位链结构：Cn = Gn + PnCn-1</p><p>并行进位链结构：Cn = Gn + PnGn-1+ … + Pn…P1C0</p><p>8.常用的加法器进位链结构有哪几种？</p><blockquote>
+<p>串行进位、并行进位</p>
+</blockquote><p><strong>8.影响加法器运算速度的主要因素：</strong></p><blockquote>
+<p>全加器的速度、进位传递速度（主要）</p>
+</blockquote><p>9.组合逻辑控制器、微程序控制器有何区别？</p><blockquote>
+<p>控制器：控制部件的主要功能是负责对指令进行译码，并且发出为完成每条指令所要执行的各种操作的控制信号（微命令）</p>
+<p>组合逻辑控制方式：<strong>综合化简产生微命令的方式，形成逻辑式</strong>，由组合逻辑电路产生微命令；</p>
+<ul>
+<li>优缺点：产生微命令的速度较快、设计不规整，设计效率低、不易修改、扩展指令系统功能。</li>
+<li>应用场合：用于高速计算机，或小规模计算机</li>
+</ul>
+<p>微程序控制方式 ：设计CPU时，根据指令系统事先编制好微程序，并存入控制存储器（CM</p>
+</blockquote><p>10.组合逻辑控制器、微程序控制器的时序系统是如何划分的？</p><blockquote>
+<p>组合逻辑控制器时序系统：采用三级时序系统：工作周期、时钟周期、工作脉冲</p>
+<ul>
+<li>工作周期：FT、ST、DT、ET、DMAT、IT</li>
+<li>时钟周期（节拍）：以访存时间作为一步操作时间</li>
+<li>工作脉冲：同步定时脉冲控制定时操作，每个时钟周期结束时设置一个脉冲</li>
+</ul>
+</blockquote><p>11.微命令、微操作、微指令、微指令周期、微程序？</p><blockquote>
+<p><strong>微命令：各项操作所需要的控制命令</strong>/<strong>控制各功能部件的电平和脉冲信号</strong></p>
+<p>一条机器指令的执行对应一段微程序</p>
+<p>一段微程序可包含多条微指令</p>
+<p>一条微指令包含机器指令一步所需要的微命令</p>
+</blockquote><p>6.微程序控制器思想的基本要点是什么？内部部件？</p><blockquote>
+<p>微程序控制的基本思想是:</p>
+<ul>
+<li>一条机器指令对应一段微程序</li>
+<li>一段微程序包含多条微指令</li>
+<li>一条微指令包含机器指令一步操作所需要的微命令</li>
+</ul>
+<p>将CPU工作流程<strong>对应的每个微操作命令序列编写成微程序(<strong>微程序由若干微指令组成、每条微指令对应一个或几个微操作命令),<strong>所有的微程序存放一个只读存储器中</strong>;控制器自动按照</strong>微程序的逻辑顺序,逐条取出微指令并执行,以实现CPU工作流程的控制</strong></p>
+<hr>
+<p><strong>内部部件</strong></p>
+<ul>
+<li>控制存储器（CM）：存放微程序（在CPU内部）</li>
+<li>微指令寄存器：μIR：存放现行微指令
+<ul>
+<li>微命令字段：提供机器指令一步操作所需要的微命令</li>
+<li>顺序控制字段：指明微地址后续生成方式，用于控制微程序的连续执行</li>
+</ul>
+</li>
+<li>微地址形成电路
+<ul>
+<li>形成依据：现行微指令地址、微程序转移地址、现行微指令顺序控制字段，决定形成方式、机器指令有关代码：操作码、寻址方式、机器运行状态</li>
+</ul>
+</li>
+<li>微地址寄存器μAR：存放下一条微指令在CM中的地址</li>
+</ul>
+<p>微程序执行过程：初始化μAR-&gt;CM-&gt;取机器指令微命令序列</p>
+</blockquote><p>14.时序信号？时序系统？</p><blockquote>
+<p>时序信号：计算机操作的时间标志</p>
+<p>时序系统：即时序信号与操作的关系，用于规定各项操作所需的时间和时机</p>
+</blockquote><p>二、设计题：</p><p>CPU的逻辑组成及工作机制</p><blockquote>
+<p>CPU的工作原理：</p>
+<p>CPU的工作过程就是从主存（缓存）中读取指令，将指令放入指令寄存器，然后对指令译码，把指令分解成一系列的微操作，在发出各种响应的控制命令，控制各功能部件执行相关的操作，从而完成一条指令的执行，实现对应的功能。</p>
+</blockquote><p>1.CPU的逻辑组成（模型机框图）</p><p>（1）CPU的逻辑组成→模型机框图；</p><p>（2）CPU内每个寄存器的作用；</p><p>（3）总线的分类及定义；</p><p>（4）控制器的分类及区别；</p><p>2.CPU的指令流程</p><p>（1）指令类型：MOV指令、双操作数算数逻辑运算指令、单操作数算是逻辑运算指令、转移/返回指令、转子指令；</p><p>（2）核心是寻址方式：立即寻址、R、(R)、—(R)、(R)+、@(R)+、X(R)；</p><blockquote>
+<p>模型机指令系统：定长指令格式16位，采用寄存器型寻址，即指令给出寄存器号</p>
+</blockquote><p>3.操作时间表的安排（微命令的安排）：</p><p>（1）CPU数据通路操作：按照数据的流向分成四段</p><p>ALU输入选择→AUL功能选择→移位器功能选择→分配脉冲（打入到寄存器中的脉冲）；</p><p>（2）与访问主存有关的微命令。</p></section><section data-article-heading=%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E5%AD%98%E5%82%A8%E5%AD%90%E7%B3%BB%E7%BB%9F><h2 id=第四章-存储子系统>第四章 存储子系统<a class=anchor href=#%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E5%AD%98%E5%82%A8%E5%AD%90%E7%B3%BB%E7%BB%9F><span class=anchor-icon data-pagefind-ignore="">#</span></a></h2><p>一、基本概念</p><p>1.主存、缓存、外存？</p><blockquote>
+<p>存储系统层次结构：典型结构：三级存储体系结构</p>
+<p>Cache:容量小、速度高</p>
+<p>主存：容量较大、速度较高</p>
+<p>外存：容量大、速度慢</p>
+</blockquote><p>2.高速缓存Cache用来存放什么内容？设置它的主要目的是什么？</p><blockquote>
+<p>(1)用来存放当前活跃的数据与程序,作为主存活跃区的副本;(2)设置它,是为了解决cpu与主存的速度匹配;</p>
+</blockquote><p>3.存储介质？</p><blockquote>
+<p>按存储介质，分为半导体存储器，磁表面存储器、光盘存储器</p>
+</blockquote><p>4.何谓随机存取？何谓顺序存取？何谓直接存取？请各试举一例。</p><blockquote>
+<p>随机访问存储器（RAM）：<strong>随机存取</strong>：可按地址访问存储器中的任一单元，<strong>访问时间与地址单元位置无关</strong></p>
+<p>如SRAM、DRAM</p>
+<p><strong>顺序访问存储器（SAM）：顺序访问时，读/写部件按照顺序查找目标地址，因此，访问时间与数据位置有关（如磁带）</strong></p>
+<p><strong>直接访问存储器（DAM）：访问时，读/写部件先直接指向一个小区域，再在该区域顺序查找，访问时间与数据位置有关（如磁盘、光盘）</strong></p>
+</blockquote><p>5.数据传输率</p><blockquote>
+<p>单位时间内存取的信息数量，也叫带宽</p>
+<p>数据传输率 = 存储器数据位宽 / 存取周期bps</p>
+</blockquote><p>5.静态存储器SRAM、动态存储器DRAM存储原理？</p><blockquote>
+<p>静态存储器：<strong>利用双稳态触发器存储信息</strong></p>
+<p>动态存储器：<strong>利用电容存储的电荷存储信息</strong></p>
+</blockquote><p>6.动态刷新分为哪几种情况，各有什么特点？</p><blockquote>
+<p>动态MOS存储单元：</p>
+<p><strong>四管单元</strong>：保持原状态需要定期向电容补充电荷。<strong>读出是非破坏性读出，读出过程即实现刷新</strong></p>
+<p><strong>单管单元：</strong> <strong>单管单元是破坏性读出，读出后需重写</strong></p>
+<p><code>注意刷新和重写的区别：</code></p>
+<p>刷新：动态存储器，需要定期补充电容以保持原来信息</p>
+<p>重写：破坏性读出后需要重写，以恢复原来的信息</p>
+<ul>
+<li>最大刷新间隔：大多数DRAM要求：保持2ms-64ms期间一定对所有单元刷新</li>
+<li>刷新方法：
+<ul>
+<li>单管动态存储器，读出时能自动重写补充电荷</li>
+<li><strong>各动态芯片可同时刷新，片内按行刷新</strong></li>
+</ul>
+</li>
+<li>刷新周期（存取周期）：刷新一行需要的时间</li>
+<li>刷新周期数：刷新一片芯片所需的周期数由芯片矩阵的行数决定</li>
+<li>对主存的访问：
+<ul>
+<li>CPU访存：由CPU提供行列地址随机访问</li>
+<li>芯片刷新：由刷新地址计数器提供地址定时刷新</li>
+</ul>
+</li>
+<li>刷新周期的安排方式：
+<ul>
+<li>集中刷新：2ms内集中安排所有刷新周期。用于实时要求不高的场合</li>
+<li>分散刷新：各刷新周期分散安排在存取周期中。造成主存利用率降低，用在低速系统中</li>
+<li>异步刷新：刷新周期分散安排在2ms内。</li>
+</ul>
+</li>
+</ul>
+</blockquote><p>7.全地址译码方式？部分地址译码方式？</p><blockquote>
+<p><strong>全译码方式：将除了与芯片连接的地址以外的所有高位地址用于译码产生片选信号</strong></p>
+<p>**部分译码方式：**将除了与芯片连接的地址外的部分高位地址用于译码产生片选信号（易出现地址重叠）</p>
+</blockquote><p>二、设计题：</p><p>半导体存储器逻辑设计：(地址分配、片选逻辑、逻辑框图)，片选逻辑采用全/部分译码方式。</p><p><strong>易错点：</strong></p><blockquote>
+<ol>
+<li>部分译码时，产生片选信号要用或门，且单个地址线的值取反</li>
+<li>不能增加门电路时，需要保持选用芯片的大小相同，即都为2K</li>
+</ol>
+</blockquote></section><section data-article-heading=%E7%AC%AC%E4%BA%94%E7%AB%A0-io%E7%B3%BB%E7%BB%9F><h2 id=第五章-io系统>第五章 I/O系统<a class=anchor href=#%E7%AC%AC%E4%BA%94%E7%AB%A0-io%E7%B3%BB%E7%BB%9F><span class=anchor-icon data-pagefind-ignore="">#</span></a></h2><p>一、基本概念</p><ol>
+<li>总线是什么？有什么特点？</li>
+</ol><blockquote>
+<p><strong>总线：一组为多个部件分时共享的信息传送线路</strong></p>
+<p>特点：<strong>分时共享：特定时刻只允许一个部件送出数据到总线上</strong></p>
+<p><strong>总线周期：完成一次主存或IO端口访问的时间</strong></p>
+<p>总线分类</p>
+<ul>
+<li>按传输信号的类型
+<ul>
+<li>数据总线</li>
+<li>地址总线</li>
+<li>控制总线</li>
+</ul>
+</li>
+<li>数据传送格式
+<ul>
+<li>并行总线</li>
+<li>串行总线</li>
+</ul>
+</li>
+<li>按时序控制方式
+<ul>
+<li>同步总线：由统一时序信号控制总线完成传送操作，在固定时钟周期内完成数据传送，由同步脉冲打入</li>
+<li>异步总线：无固定时钟周期，以异步应答的形式控制传送</li>
+<li>扩展同步总线：以时钟周期为基础，允许总线周期（完成一次主存或IO端口访问的时间）中时钟数可变【既有统一时序同步时钟，又有异步应答】</li>
+</ul>
+</li>
+<li>按功能
+<ul>
+<li>内总线：CPU内部线</li>
+<li>局部总线：主板各芯片之间互连的总线</li>
+<li>系统总线：主板与插件板之间互连总线</li>
+<li>外总线：计算机系统与外部设备之间互连的总线</li>
+</ul>
+</li>
+<li>按方向分：
+<ul>
+<li>单向总线</li>
+<li>双向总线</li>
+</ul>
+</li>
+</ul>
+</blockquote><ol start=2>
+<li>总线的标准</li>
+</ol><blockquote>
+<p>针对系统总线和外总线</p>
+<ul>
+<li>物理特型</li>
+<li>功能特型</li>
+<li>电器特型</li>
+<li>时间特型</li>
+</ul>
+<p><strong>ISA、EISA、AGP、PCI、USB</strong></p>
+</blockquote><ol start=3>
+<li>接口</li>
+</ol><blockquote>
+<p>外设与系统总线之间的逻辑电路称为输入输出接口，IO接口</p>
+<p><strong>为什么需要IO接口</strong></p>
+<ul>
+<li>工作速度，不同速度外设与CPU连接</li>
+<li>数据格式的转换，外设与CPU的数据格式可能不同</li>
+<li>一次数据传送量的控制</li>
+<li>其他因素（如电平转换</li>
+</ul>
+<p><strong>IO接口的主要功能：</strong></p>
+<ul>
+<li>寻址：接受CPU送来的地址码、选择接口中的寄存器供CPU访问</li>
+<li>数据缓冲：实现主机和外设的速度匹配、缓冲深度与传送的数据量有关</li>
+<li>预处理：串-并格式转换，数据通路宽度转换，电平转换</li>
+<li>控制功能：传送控制命令与状态信息，实现IO传送控制</li>
+</ul>
+</blockquote><ol start=3>
+<li>系统总线上一般包含哪三组信息？</li>
+</ol><blockquote>
+<p>数据总线：传输数据信息，决定总线宽度</p>
+<p>地址总线：传输地址信息，决定寻址能力</p>
+<p>控制总线：传输控制信息和状态信息</p>
+</blockquote><ol start=4>
+<li>主机和外设的信息交换控制方式</li>
+</ol><blockquote>
+<p>直接程序传送：依靠CPU直接执行相关的IO程序来实现数据的输入和输出控制</p>
+<p>中断方式：设备提出中断请求，主机响应后与设备交换信息，接口中包含中断控制请求</p>
+<p>DMA方式：支持<strong>高速外设与主存之间进行DMA方式交换数据</strong></p>
+</blockquote><ol start=2>
+<li>中断方式定义、实质、特点？</li>
+</ol><blockquote>
+<p><strong>中断含义</strong>：CPU<strong>暂时中止现行程序的执行</strong>，转去执行为某个随机事件服务的中断处理程序。处理完毕后自动恢复原程序的执行。</p>
+<p><strong>实质：</strong></p>
+<ul>
+<li>程序切换
+<ul>
+<li>方法：<strong>保存断点、保护现场、恢复现场、返回断点</strong></li>
+<li>时间：<strong>一条指令结束时切换，保证程序的完整性</strong></li>
+</ul>
+</li>
+</ul>
+<p><strong>特点：</strong></p>
+<ul>
+<li>随机性
+<ul>
+<li>随机发生的事态（按键、故障）</li>
+<li>有意调用，随即请求与处理的事态（调用打印机）</li>
+<li>随机插入的事态(软中断指令可插入程序任何位置)</li>
+</ul>
+</li>
+</ul>
+</blockquote><p>\3. 中断向量、中断向量表、向量地址？</p><blockquote>
+<p>中断类型码：每个中断源对应的编号</p>
+<p>中断向量：中断服务程序入口地址</p>
+<p>中断向量表：存放各中断服务程序的入口地址的单元</p>
+<p>向量地址：访问中断向量表的地址码，可通过计算中断类型码得到</p>
+<p><strong>模型机中：向量地址=中断号+2</strong></p>
+<p><strong>IBM PC向量表：向量地址 = 中断号 * 4</strong></p>
+</blockquote><p>\4. 何谓向量中断？何谓非向量中断？各有何优点和缺点？</p><blockquote>
+<p>都是根据中断源获取服务程序入口</p>
+<p><strong>非向量中断：由软件查询提供服务程序入口地址</strong></p>
+<p><strong>向量中断：由硬件直接提供服务程序入口地址</strong></p>
+</blockquote><ol start=4>
+<li>中断响应响应条件</li>
+</ol><blockquote>
+<p>外设有请求且未被屏蔽</p>
+<p>CPU开中断</p>
+<p>中断源优先级高于当前程序优先级</p>
+<p>一条指令（非停机）结束后，即ET过后</p>
+</blockquote><p>\5. 单级中断、多重中断？</p><blockquote>
+<p>中断处理：主要任务：CPU执行中断服务程序</p>
+<p>单级中断流程：</p>
+<ul>
+<li>保护现场、中断服务处理、恢复现场、开中断、返回</li>
+</ul>
+<p>多级中断流程：</p>
+<ul>
+<li>保护现场</li>
+<li>送新屏蔽字、开中断（禁止同级别或更低级别的请求，开发更高级别的请求）</li>
+<li>中断服务处理</li>
+<li>关中断</li>
+<li>恢复现场及原屏蔽字</li>
+<li>开中断</li>
+<li>返回</li>
+</ul>
+</blockquote><p>\6. 程序直传方式定义、实质、特点？</p><blockquote>
+<p>依靠CPU直接执行相关的IO程序来实现数据的输入和输出的控制</p>
+<p>优缺点：硬件开销小、并行程度低，实时性差</p>
+</blockquote><p>\6. DMA定义、实质、特点？</p><blockquote>
+<p>直接依靠硬件系统来控制主存和设备之间的数据传送，传送期间无需CPU干预，传送结束后通常通过中断方式通知CPU</p>
+<p>特点：</p>
+<ul>
+<li>响应随机请求</li>
+<li>不影响CPU程序的执行，仅占用总线、无程序切换</li>
+<li>大批量数据的简单传送</li>
+</ul>
+<p>典型的应用：</p>
+<ul>
+<li>主存和高速IO设备之间的简单数据传送</li>
+<li>大批量数据采集系统</li>
+<li>动态存储器DRAM的自动刷新</li>
+</ul>
+<p>DMA传送过程:</p>
+<ul>
+<li>程序准备：主程序实现初始化（对DMA控制器和接口</li>
+<li>传送请求</li>
+<li>DMA传送：存储器—直传—IO（硬件实现）</li>
+<li>善后处理：执行中断处理程序</li>
+</ul>
+</blockquote><p>\7. 程序直传方式，中断方式，DMA方式之间的区别？</p><blockquote>
+<p>直接程序传送：依靠CPU直接执行相关的IO程序来实现数据的输入和输出控制</p>
+<p>中断方式：设备提出中断请求，主机响应后与设备交换信息，接口中包含中断控制请求</p>
+<p>DMA方式：直接依靠硬件系统来控制主存和设备之间的数据传送，传送期间无需CPU干预，传送结束后通常通过中断方式通知CPU,支持<strong>高速外设与主存之间进行DMA方式交换数据</strong></p>
+</blockquote></section><section data-article-heading=%E5%BE%AE%E5%9E%8B%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%8A%80%E6%9C%AF%E9%87%8D%E8%A6%81%E7%9F%A5%E8%AF%86%E7%82%B9><h1 id=微型计算机原理与接口技术重要知识点>《微型计算机原理与接口技术》重要知识点<a class=anchor href=#%E5%BE%AE%E5%9E%8B%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%8A%80%E6%9C%AF%E9%87%8D%E8%A6%81%E7%9F%A5%E8%AF%86%E7%82%B9><span class=anchor-icon data-pagefind-ignore="">#</span></a></h1></section><section data-article-heading=%E7%AC%AC%E4%B8%80%E7%AB%A0--%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8%E4%B8%8E%E6%80%BB%E7%BA%BF><h2 id=第一章--微处理器与总线>第一章  微处理器与总线<a class=anchor href=#%E7%AC%AC%E4%B8%80%E7%AB%A0--%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8%E4%B8%8E%E6%80%BB%E7%BA%BF><span class=anchor-icon data-pagefind-ignore="">#</span></a></h2><p>一、基本概念</p><p>6.8088/8086 CPU的特点？</p><blockquote>
+<p><strong>指令流水线：8088/8085CPU并行完成程序的执行，假设不考虑存储器操作数</strong></p>
+<p><strong>内存分段管理：</strong></p>
+<ul>
+<li>8088/8086CPU的内部结构为16位【内部1M的存储单元，但寄存器只有16位】</li>
+<li>作为地址时，则只能访问64k存储单元</li>
+<li>采用分段管理的方法，将内存空间分为多个逻辑段，每个逻辑段最大64k存储单元，段内每个单元的相对地址码用16位表示</li>
+<li>每个段设置段地址用16位寄存器存储，以区分不同的逻辑段</li>
+</ul>
+<p><strong>支持多处理器系统：</strong></p>
+<ul>
+<li>8086 8088 具有最小与最大两种工作模式：</li>
+<li>最小模式，也称为单处理器模式，系统控制总线的信号由CPU直接产生</li>
+<li>最大模式，也称为多处理器模式，由总线控制器8288提供所有总线信号</li>
+</ul>
+</blockquote><p>7.8088/8086的差异</p><blockquote>
+<ul>
+<li>外部数据总线宽度不同：
+<ul>
+<li>8088的外部宽度是8位，8086是16位</li>
+</ul>
+</li>
+<li>访问存储器和IO控制的信号不同
+<ul>
+<li>8088 低电平访问内存</li>
+<li>8086 高电平访问内存</li>
+</ul>
+</li>
+</ul>
+</blockquote><p>1.微处理器主要由哪几部分构成？</p><p>2.说明8088CPU中EU和BIU的主要功能。在执行指令时，EU能直接访问存储器吗？</p><blockquote>
+<p>CPU内部结构由两部分组成：执行单元（EU）、总线接口单元（BIU）</p>
+<p><strong>执行单元EU：包括ALU、8个通用寄存器、标志寄存器FLAGS和EU控制部件</strong></p>
+<p>**从指令队列不断取出指令代码，译码后产生执行指令的控制信号。**ALU完成算术和逻辑运算，通用寄存器存放操作数和运算结果，而运算结果的状态特征则保存到标志寄存器中</p>
+<p><strong>总线接口单元BIU：包括四个段寄存器、程序计数器、指令队列、地址加法器、总线控制逻辑</strong></p>
+<p><strong>负责CPU与存储器和IO接口之间的信息传送</strong>。由于8086/8088CPU中的寄存器均为16位，而CPU外部地址线为20根，因此BIU中采用地址加法器得到20位的物理地址，可以寻址的存储单元为1M。</p>
+</blockquote><p>3.8086/8088CPU中，有哪些通用寄存器和专用寄存器？说明他们的作用。</p><blockquote>
+<p>内部由8个通用寄存器、4个段寄存器、2个控制寄存器</p>
+<ul>
+<li>通用寄存器包括
+<ul>
+<li>数据类寄存器：AX、BX、CX、DX，常用于存放操作数或运算结果</li>
+<li>地址指针寄存器：包括堆栈指针寄存器SP和基址指针寄存器BP。处理可以存放操作数外，还可以作为地址指针，常用于在堆栈操作中存放偏移地址。
+<ul>
+<li>SP：在堆栈操作中用来存放栈顶单元的偏移地址，永远指向堆栈的栈顶</li>
+<li>BP：默认用于存放当前堆栈内某个单元的偏移地址，即可以对堆栈内任意单元的数据进行操作。</li>
+</ul>
+</li>
+<li>变址寄存器：包括源变址寄存器SI和目的变址寄存器DI，处理可以存放操作数和作为地址指针外，还分别固定应用于数据的串操作指令中，提供串操作数的索引地址。
+<ul>
+<li>SI：串操作指令中隐含作为源操作数偏移地址</li>
+<li>DI：串操作指令中隐含作为目的操作数的偏移地址</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>段寄存器：
+<ul>
+<li>CS，代码段寄存器
+<ul>
+<li>DS：数据段寄存器</li>
+</ul>
+</li>
+<li>ES：附加段寄存器</li>
+<li>SS：堆栈段寄存器</li>
+</ul>
+</li>
+<li>控制寄存器：
+<ul>
+<li>IP：指令指针寄存器，用以存放预取指令的偏移地址</li>
+<li>FLAGS：标志寄存器或程序状态字
+<ul>
+<li>算术或逻辑运算结果的特征位</li>
+<li>控制标志位</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</blockquote><p>4.8086/8088系统中，存储器为什么要分段？一个段最大为多少字节？最小为多少字节？</p><blockquote>
+<p>8086/8088的地址总线宽度为20位,其最大寻址空间是1 MB.
+在16位字长的机器里怎么提供20位地址的问题,而解决的办法是采用存储器地址分段的方法.
+程序员在编制程序时要把存储器划分成段,在每个段内地址空间是线性增长的.每个段的大小可达64 KB,这样段内地址可以用16位表示.</p>
+<p>每段最长64KB，最短16B</p>
+</blockquote><p>5.8086/8088系统中，物理地址和逻辑地址是指什么？</p><blockquote>
+<p>物理地址：</p>
+<ul>
+<li>指每个内存单元在整个内存空间中具有的唯一的地址</li>
+<li>8086/8088CPU有20根地址线，它可以产生20位的地址码，寻址范围为2^20^.同时存储器按字节进行编制，索引存储器最大容量为1MB</li>
+</ul>
+<p>逻辑地址：</p>
+<ul>
+<li><em>是指由程序产生的与段相关的偏移地址部分</em></li>
+</ul>
+</blockquote><p>6.段地址，段基地址：</p><blockquote>
+<p>段地址：段寄存器中保存的16位地址</p>
+<p>段基地址：段地址*16</p>
+</blockquote><p>二、计算题：</p><p>8086/8088系统中，物理地址和逻辑地址的转换？</p><blockquote>
+<p>段地址*16+偏移地址=物理地址</p>
+</blockquote></section><section data-article-heading=%E7%AC%AC%E4%BA%8C%E7%AB%A0-80868088%E6%8C%87%E4%BB%A4%E7%B3%BB%E7%BB%9F><h2 id=第二章-80868088指令系统>第二章 8086/8088指令系统<a class=anchor href=#%E7%AC%AC%E4%BA%8C%E7%AB%A0-80868088%E6%8C%87%E4%BB%A4%E7%B3%BB%E7%BB%9F><span class=anchor-icon data-pagefind-ignore="">#</span></a></h2><p>一、基本概念</p><p>1.8086/8088指令系统的8种寻址方式</p><p>二、六大类指令</p><p>1.数据传送：</p><p>1）<strong>通用数据传送：MOV</strong>、堆栈操作指令push/pop、</p><p>交换指令XCHG：将源地址和，目标地址中的内容进行互换。</p><p><strong>要求：操作数中至少有一个是通用寄存器；段寄存器不能为操作数</strong></p><p>查表转换指令XLAT：[BX+AL]-&gt;AL</p><p>、（字位扩展指令不要求）</p><p>2）<strong>输入输出IN、OUT</strong></p><blockquote>
+<p>IN AL/AX port</p>
+<p>OUT port AL/AX</p>
+<p>根据端口地址码的长度，指令具有两种不同的寻址方式</p>
+<ul>
+<li>直接寻址
+<ul>
+<li>端口地址为8位，指令中直接给</li>
+</ul>
+</li>
+<li>间接寻址
+<ul>
+<li>端口地址为16位，<strong>指令中的端口地址必须由DX指定</strong></li>
+</ul>
+</li>
+</ul>
+</blockquote><p>3）地址传送LEA：取偏移地址指令，将存储器操作数的16位偏移地址送到指定的通用寄存器</p><blockquote>
+<p>LEA Reg16 Mem</p>
+</blockquote><p>、LDS、LES：装入地址指针指令</p><blockquote>
+<p>LDS Reg16 Mem32</p>
+<p>作用：把Mem32存储单元开始的四个字节单元的内容送入通用寄存器和段寄存器DS（LDS指令）或ES（LES）</p>
+<p><strong>低字单元作为偏移量送通用寄存器，高字单元为段基值送DS或ES</strong></p>
+</blockquote><p>4）标志位操作PUSHF、POPF、LAHF、SAHF</p><p>LAHF、SAHF:隐含操作数AH和FLAGS</p><p>PUSHF、POPF：隐含操作数FLAGS和堆栈单元</p><blockquote>
+<p>LAHF：将FLAGS的低八位内容装入AH</p>
+<p>SAHF：将AH的内容送入到FLAGS的低八位</p>
+<p>PUSHF，将FLAGS的内容压栈保存</p>
+<p>POPF：将当前栈顶的内容送到FLAGS</p>
+</blockquote><p>2.算术运算类指令：</p><p>1）加法运算指令ADD、ADC、INC</p><blockquote>
+<ul>
+<li>普通加法ADD：ADD的执行对全部6个状态标志位都产生影响</li>
+<li>带进位位的加法ADC：主要用于多字节加法运算，高16位（高八位）相加时，必须考虑低16位（低8位）产生的进位
+<ul>
+<li>ADC的执行对全部6个状态标志位都产生影响</li>
+</ul>
+</li>
+<li>加1指令INC:操作数可以是通用寄存器也可以是存储单元
+<ul>
+<li>设置PF、AF、OF、ZF、SF，但不影响CF</li>
+</ul>
+</li>
+</ul>
+</blockquote><p>2）减法运算指令SUB、SBB、DEC、CMP（求补指令NEG不要求）</p><blockquote>
+<ul>
+<li>
+<p>普通减法SUB：全部影响</p>
+</li>
+<li>
+<p>带借位的减法SBB：全部</p>
+</li>
+<li>
+<p>减1指令DEC：不影响CF</p>
+</li>
+<li>
+<p>求补NEG：全部影响</p>
+<ul>
+<li>当操作数位0时，CF置0，其他均1</li>
+<li>字节操作数为-128或字操作数为-32768时，结果无变化，OF置1</li>
+</ul>
+</li>
+<li>
+<p><strong>比较CMP</strong></p>
+<ul>
+<li>CMP OPRD1，OPRD2 ，对六个标志位全部产生影响，用于比较两个数的大小，可作为条件转移指令的转移条件</li>
+</ul>
+</li>
+<li>
+<p>简单条件转移指令</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>标志位</th><th>指令</th><th>转移条件</th><th>含义</th></tr></thead><tbody><tr><td>CF</td><td>JC</td><td>CF=1</td><td>有进位/借位转移</td></tr><tr><td>CF</td><td>JNC</td><td>CF=0</td><td>无进位/借位转移</td></tr><tr><td>ZF</td><td>JZ/JE</td><td>ZF=1</td><td>等于0/相等转移</td></tr><tr><td>ZF</td><td>JNE/JNE</td><td>ZF=0</td><td>不等于0/不等转移</td></tr><tr><td>OF</td><td>JO</td><td>OF=1</td><td>溢出转移</td></tr><tr><td>OF</td><td>JNO</td><td>OF=0</td><td>非溢出转移</td></tr><tr><td>SF</td><td>JS</td><td>SF=1</td><td>负数转移</td></tr><tr><td>SF</td><td>JNS</td><td>SF=0</td><td>正数转移</td></tr><tr><td>PF</td><td>JP/JPE</td><td>PF=1</td><td>偶数转移</td></tr><tr><td>PF</td><td>JNP/JPO</td><td>PF=0</td><td>奇数转移</td></tr></tbody></table>
+</li>
+<li>
+<p>CMP A B</p>
+<ul>
+<li>
+<p>无符号数条件转移指令</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>转移指令</th><th>转移条件</th><th>含义</th></tr></thead><tbody><tr><td>JA/JNBE（A大/B不大且不等）</td><td>CF = 0 and ZF = 0</td><td>A大</td></tr><tr><td>JAE/JNB(A大于等于B/B小于A)</td><td>CF = 0</td><td>A大于等于B</td></tr><tr><td>JB/JNAE</td><td>CF = 1</td><td>B大于A</td></tr><tr><td>JBE/JNA</td><td>CF = 1 or ZF = 1</td><td>B大于等于A</td></tr></tbody></table>
+</li>
+<li>
+<p>有符号数条件转移指令</p>
+</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>转移指令</th><th>转移条件</th><th>含义</th></tr></thead><tbody><tr><td>JG/JNLE （G代表A，L代表B）</td><td>SF = OF and ZF = 0</td><td>A大</td></tr><tr><td>JGE/JNL(A大于等于B/B小于A)</td><td>SF = OF</td><td>A大于等于B</td></tr><tr><td>JL/JNGE</td><td>SF != OF  and ZF = 0</td><td>B大于A</td></tr><tr><td>JLE/JNG</td><td>SF != OF or ZF = 1</td><td>B大于等于A</td></tr></tbody></table>
+</blockquote><p>3）乘法指令（不要求）</p><p>4）除法指令（不要求）</p><p>3.逻辑运算和移位指令：AND、OR、NOT、XOR</p><blockquote>
+<p>and：CF = OF = 0</p>
+<p>OR ： CF = OF = 0</p>
+<p>NOT：取反，对符号位无影响</p>
+<p>XOR：CF = 0 = OF</p>
+<p>Test：两操作数相与但结果不送回目的操作数，只改变状态标志位CF=OF=0</p>
+</blockquote><p>TEST、</p><p>SHL、SHR、SAL、SAR、ROL、ROR、RCR、RCL</p></section></div></div><nav id=article-pagination aria-label=文章阅读与分页 data-pagefind-ignore=""><div class=article-page-controls><span class=article-page-button aria-disabled=true>‹ 上一页</span><button type=button class=article-page-selector aria-expanded=false aria-controls=article-page-grid aria-label="第 1 / 2 页，选择页码">第 1 / 2 页<span class=article-page-chevron aria-hidden=true></span></button><div id=article-page-grid class=article-page-grid aria-label=选择文章页码 inert=""><a href=/posts/46678564/ aria-label="第 1 页" aria-current=page>1</a><a href=/posts/46678564/page/2/ aria-label="第 2 页">2</a></div><a class="btn-card article-page-button" href=/posts/46678564/page/2/ rel=next>下一页 ›</a></div><button type=button class=reading-progress-trigger aria-label=阅读进度详情 aria-expanded=false aria-controls=reading-progress-panel><span class=reading-progress-track><span data-progress-bar=total></span></span><span data-progress-value=total>0.0%</span></button><div id=reading-progress-panel class=reading-progress-panel inert=""><div class=reading-progress-row><span>全文阅读进度</span><span data-progress-value=total>0.0%</span><span class=reading-progress-track><span data-progress-bar=total></span></span></div><div class=reading-progress-row><span>当前页阅读进度</span><span data-progress-value=page>0.0%</span><span class=reading-progress-track><span data-progress-bar=page></span></span></div></div></nav><script id=article-manifest type=application/json data-swup-ignore-script="">{"base":"/posts/46678564/","version":"2ab245485f2c","pages":["/posts/46678564/","/posts/46678564/page/2/"],"anchors":{"计组期末复习":0,"期末题型":0,"常见问题":0,"第一章-概论":0,"第二章-计算机中的信息表示":0,"第三章-中央处理器":0,"第四章-存储子系统":0,"第五章-io系统":0,"微型计算机原理与接口技术重要知识点":0,"第一章--微处理器与总线":0,"第二章-80868088指令系统":0,"第三章-汇编语言程序设计":1,"第四章--输入输出和中断技术":1}}</script></div> <script type=module src=/_astro/Markdown.astro_astro_type_script_index_0_lang.CpxfD66o.js></script>  <details class="my-6 text-center"> <summary class="btn-regular mx-auto w-fit cursor-pointer rounded-lg px-4 py-2 font-medium">打赏</summary> <div class="mt-4 flex justify-center gap-3 sm:gap-6"> <figure class="w-full max-w-40"> <a href=/images/reward/alipay.webp target=_blank rel=noopener class="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"> <img src=/images/reward/alipay.webp alt=支付宝收款码 width=1080 height=1680 class="aspect-[2/3] w-full rounded-lg bg-white object-contain"> </a> <figcaption class="mt-2 text-sm text-75">支付宝</figcaption> </figure><figure class="w-full max-w-40"> <a href=/images/reward/wechat-pay.webp target=_blank rel=noopener class="block rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"> <img src=/images/reward/wechat-pay.webp alt=微信收款码 width=1118 height=1524 class="aspect-[2/3] w-full rounded-lg bg-white object-contain"> </a> <figcaption class="mt-2 text-sm text-75">微信</figcaption> </figure> </div> </details> <div class="relative transition overflow-hidden bg-[var(--license-block-bg)] py-5 px-6 mb-6 rounded-xl license-container onload-animation"> <div class="transition font-bold text-black/75 dark:text-white/75"> 计算机组成原理 期末复习 </div> <a href=https://blog.davidingplus.cn/posts/46678564/ class="link text-[var(--primary)]"> https://blog.davidingplus.cn/posts/46678564/ </a> <div class="flex gap-6 mt-2"> <div> <div class="transition text-black/30 dark:text-white/30 text-sm">作者</div> <div class="transition text-black/75 dark:text-white/75 line-clamp-2">DavidingPlus</div> </div> <div> <div class="transition text-black/30 dark:text-white/30 text-sm">发布于</div> <div class="transition text-black/75 dark:text-white/75 line-clamp-2">2023-09-18</div> </div> <div> <div class="transition text-black/30 dark:text-white/30 text-sm">许可协议</div> <a href=https://creativecommons.org/licenses/by-nc-sa/4.0/ target=_blank class="link text-[var(--primary)] line-clamp-2">CC BY-NC-SA 4.0</a> </div> </div> <svg width=0.97em height=1em class="transition text-[15rem] absolute pointer-events-none right-6 top-1/2 -translate-y-1/2 text-black/5 dark:text-white/5" data-icon=fa6-brands:creative-commons>   <symbol id=ai:fa6-brands:creative-commons viewBox="0 0 496 512"><path fill=currentColor d="m245.83 214.87l-33.22 17.28c-9.43-19.58-25.24-19.93-27.46-19.93c-22.13 0-33.22 14.61-33.22 43.84c0 23.57 9.21 43.84 33.22 43.84c14.47 0 24.65-7.09 30.57-21.26l30.55 15.5c-6.17 11.51-25.69 38.98-65.1 38.98c-22.6 0-73.96-10.32-73.96-77.05c0-58.69 43-77.06 72.63-77.06c30.72-.01 52.7 11.95 65.99 35.86m143.05 0l-32.78 17.28c-9.5-19.77-25.72-19.93-27.9-19.93c-22.14 0-33.22 14.61-33.22 43.84c0 23.55 9.23 43.84 33.22 43.84c14.45 0 24.65-7.09 30.54-21.26l31 15.5c-2.1 3.75-21.39 38.98-65.09 38.98c-22.69 0-73.96-9.87-73.96-77.05c0-58.67 42.97-77.06 72.63-77.06c30.71-.01 52.58 11.95 65.56 35.86M247.56 8.05C104.74 8.05 0 123.11 0 256.05c0 138.49 113.6 248 247.56 248c129.93 0 248.44-100.87 248.44-248c0-137.87-106.62-248-248.44-248m.87 450.81c-112.54 0-203.7-93.04-203.7-202.81c0-105.42 85.43-203.27 203.72-203.27c112.53 0 202.82 89.46 202.82 203.26c-.01 121.69-99.68 202.82-202.84 202.82"></path></symbol><use href=#ai:fa6-brands:creative-commons></use>  </svg> </div> </div> </div> <div class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full"> <a href=/posts/9ef2b034/ class="w-full font-bold overflow-hidden active:scale-95"> <div class="btn-card rounded-2xl w-full h-[3.75rem] max-w-full px-4 flex items-center !justify-start gap-4"> <svg width=1em height=1em class="text-[2rem] text-[var(--primary)]" data-icon=material-symbols:chevron-left-rounded>   <symbol id=ai:material-symbols:chevron-left-rounded viewBox="0 0 24 24"><path fill=currentColor d="m10.8 12l3.9 3.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275l-4.6-4.6q-.15-.15-.212-.325T8.425 12t.063-.375t.212-.325l4.6-4.6q.275-.275.7-.275t.7.275t.275.7t-.275.7z"></path></symbol><use href=#ai:material-symbols:chevron-left-rounded></use>  </svg> <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75"> 计算机组成原理 汇编部分 </div> </div> </a> <a href=# class="w-full font-bold overflow-hidden active:scale-95 pointer-events-none">  </a> </div> <section class="card-base mt-4 min-w-0 px-3 py-6 sm:px-9" aria-labelledby=comments-title> <h2 id=comments-title class="mx-auto mb-4 max-w-[760px] text-xl font-bold text-90">评论</h2> <div id=comments class="mx-auto w-full max-w-[760px]" data-issue-term="计算机组成原理 期末复习 | DavidingPlus's Blog"></div> </section>  <div class="footer col-span-2 onload-animation hidden lg:block"> <footer class="mb-8 mt-6 rounded-[var(--radius-large)] bg-cover bg-center px-4 py-8 text-center text-sm leading-7 text-white" style="background-image:linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)), url('/images/home/bottom.webp')" data-astro-cid-sz7xmlte=""> <div data-astro-cid-sz7xmlte="">
+© 2023–2026 <span aria-hidden=true class=text-red-400 data-astro-cid-sz7xmlte="">♥</span> DavidingPlus<br data-astro-cid-sz7xmlte=""> <a href=https://beian.miit.gov.cn/ target=_blank rel="noopener noreferrer" data-astro-cid-sz7xmlte="">蜀 ICP 备 2024088070 号</a> </div> <div data-astro-cid-sz7xmlte="">
+Powered by <a href=https://astro.build target=_blank rel="noopener noreferrer" data-astro-cid-sz7xmlte="">Astro</a> &amp;
+<a href=https://github.com/saicaca/fuwari target=_blank rel="noopener noreferrer" data-astro-cid-sz7xmlte="">Fuwari</a> </div> <div data-astro-cid-sz7xmlte="">小破站已经运行 <span data-site-uptime="" data-astro-cid-sz7xmlte=""></span></div> <div data-counter-group="" hidden="" data-astro-cid-sz7xmlte=""> <span class=inline-block data-astro-cid-sz7xmlte="">访客数 <span data-counter=site_uv data-astro-cid-sz7xmlte=""></span></span> <span class=mx-2 aria-hidden=true data-astro-cid-sz7xmlte="">·</span> <span class=inline-block data-astro-cid-sz7xmlte="">浏览量 <span data-counter=site_pv data-astro-cid-sz7xmlte=""></span></span> </div> </footer> <script type=module>const r=Date.parse("2023-09-18T00:00:00+08:00");function o(){const t=Math.max(0,Math.floor((Date.now()-r)/1e3)),e=Math.floor(t/86400),n=Math.floor(t%86400/3600),s=Math.floor(t%3600/60),a=t%60;for(const c of document.querySelectorAll("[data-site-uptime]"))c.textContent=`${e} 天 ${n} 小时 ${s} 分 ${a} 秒`}o();window.setInterval(o,1e3);</script>  </div> </div> </main> <div class="footer col-span-2 onload-animation block lg:hidden"> <footer class="mb-8 mt-6 rounded-[var(--radius-large)] bg-cover bg-center px-4 py-8 text-center text-sm leading-7 text-white" style="background-image:linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)), url('/images/home/bottom.webp')" data-astro-cid-sz7xmlte=""> <div data-astro-cid-sz7xmlte="">
+© 2023–2026 <span aria-hidden=true class=text-red-400 data-astro-cid-sz7xmlte="">♥</span> DavidingPlus<br data-astro-cid-sz7xmlte=""> <a href=https://beian.miit.gov.cn/ target=_blank rel="noopener noreferrer" data-astro-cid-sz7xmlte="">蜀 ICP 备 2024088070 号</a> </div> <div data-astro-cid-sz7xmlte="">
+Powered by <a href=https://astro.build target=_blank rel="noopener noreferrer" data-astro-cid-sz7xmlte="">Astro</a> &amp;
+<a href=https://github.com/saicaca/fuwari target=_blank rel="noopener noreferrer" data-astro-cid-sz7xmlte="">Fuwari</a> </div> <div data-astro-cid-sz7xmlte="">小破站已经运行 <span data-site-uptime="" data-astro-cid-sz7xmlte=""></span></div> <div data-counter-group="" hidden="" data-astro-cid-sz7xmlte=""> <span class=inline-block data-astro-cid-sz7xmlte="">访客数 <span data-counter=site_uv data-astro-cid-sz7xmlte=""></span></span> <span class=mx-2 aria-hidden=true data-astro-cid-sz7xmlte="">·</span> <span class=inline-block data-astro-cid-sz7xmlte="">浏览量 <span data-counter=site_pv data-astro-cid-sz7xmlte=""></span></span> </div> </footer>   </div> </div> </div> </div> <div class="scroll-controls pointer-events-none fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex flex-col rounded-full bg-[var(--card-bg)] shadow-sm" data-astro-cid-5dyyx44o=""> <button id=scroll-to-top type=button aria-label=回到顶部 class="scroll-button pointer-events-auto relative flex h-11 w-11 items-center justify-center text-[22px] text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] rounded-t-full" data-astro-cid-5dyyx44o=""> <svg width=1em height=1em aria-hidden=true data-astro-cid-5dyyx44o=true data-icon=fa6-solid:rocket>   <symbol id=ai:fa6-solid:rocket viewBox="0 0 512 512"><path fill=currentColor d="M156.6 384.9L125.7 354c-8.5-8.5-11.5-20.8-7.7-32.2c3-8.9 7-20.5 11.8-33.8H24c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7.2-24.1l52.5-88.5c13-21.9 36.5-35.3 61.9-35.3H200c2.4-4 4.8-7.7 7.2-11.3C289.1-4.1 411.1-8.1 483.9 5.3c11.6 2.1 20.6 11.2 22.8 22.8c13.4 72.9 9.3 194.8-111.4 276.7c-3.5 2.4-7.3 4.8-11.3 7.2v82.3c0 25.4-13.4 49-35.3 61.9l-88.5 52.5c-7.4 4.4-16.6 4.5-24.1.2S224 496.7 224 488V380.8c-14.1 4.9-26.4 8.9-35.7 11.9c-11.2 3.6-23.4.5-31.8-7.8zM384 168a40 40 0 1 0 0-80a40 40 0 1 0 0 80"></path></symbol><use href=#ai:fa6-solid:rocket></use>  </svg> </button> <button id=scroll-to-bottom type=button aria-label=跳到底部 class="scroll-button pointer-events-auto relative flex h-11 w-11 items-center justify-center text-[22px] text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] rounded-b-full" data-astro-cid-5dyyx44o=""> <svg width=1em height=1em aria-hidden=true data-astro-cid-5dyyx44o=true data-icon=fa6-solid:parachute-box>   <symbol id=ai:fa6-solid:parachute-box viewBox="0 0 512 512"><path fill=currentColor d="M383.5 192c.3-5.3.5-10.6.5-16c0-51-15.9-96-40.2-127.6C319.5 16.9 288.2 0 256 0s-63.5 16.9-87.8 48.4C143.9 80 128 125 128 176c0 5.4.2 10.7.5 16H240v128h-32c-7 0-13.7 1.5-19.7 4.2L68.2 192h28.3c-.3-5.3-.5-10.6-.5-16c0-64 22.2-121.2 57.1-159.3C62 49.3 18.6 122.6 4.2 173.6C1.5 183.1 9 192 18.9 192h6l140.3 154.3c-3.3 6.5-5.2 13.9-5.2 21.7v96c0 26.5 21.5 48 48 48h96c26.5 0 48-21.5 48-48v-96c0-7.8-1.9-15.2-5.2-21.7L487.1 192h6c9.9 0 17.4-8.9 14.7-18.4c-14.4-51-57.8-124.3-148.9-156.9C393.8 54.8 416 112.1 416 176c0 5.4-.2 10.7-.5 16h28.3L323.7 324.2c-6-2.7-12.7-4.2-19.7-4.2h-32V192z"></path></symbol><use href=#ai:fa6-solid:parachute-box></use>  </svg> </button> </div>  <script type=module src=/_astro/PageScroll.astro_astro_type_script_index_0_lang.7wwLvGB6.js></script>   <div class="absolute w-full z-0 hidden min-[1840px]:block"> <div class="relative max-w-[var(--page-width)] mx-auto"> <!-- TOC component --> <div id=toc-wrapper class="hidden lg:block transition absolute top-0 -right-[var(--toc-width)] w-[var(--toc-width)] items-center toc-hide"> <div id=toc-inner-wrapper class="fixed top-[var(--navbar-offset)] w-[var(--toc-width)] max-h-[max(0px,calc(100dvh_-_var(--navbar-offset)_-_max(1rem,env(safe-area-inset-bottom))_-_6.5rem))] overflow-y-auto overflow-x-hidden hide-scrollbar"> <div id=toc class="w-full h-full transition-swup-fade"> <div class="h-8 w-full"></div> <table-of-contents class="group block relative"><a href=/posts/46678564/#%E8%AE%A1%E7%BB%84%E6%9C%9F%E6%9C%AB%E5%A4%8D%E4%B9%A0 class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold bg-[var(--toc-badge-bg)] text-[var(--btn-content)]" style="margin-left: 0rem">1</div><div class="transition text-sm text-50">计组期末复习</div></a><a href=/posts/46678564/#%E6%9C%9F%E6%9C%AB%E9%A2%98%E5%9E%8B class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">期末题型</div></a><a href=/posts/46678564/#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98 class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">常见问题</div></a><a href=/posts/46678564/#%E7%AC%AC%E4%B8%80%E7%AB%A0-%E6%A6%82%E8%AE%BA class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">第一章 概论</div></a><a href=/posts/46678564/#%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%B8%AD%E7%9A%84%E4%BF%A1%E6%81%AF%E8%A1%A8%E7%A4%BA class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">第二章 计算机中的信息表示</div></a><a href=/posts/46678564/#%E7%AC%AC%E4%B8%89%E7%AB%A0-%E4%B8%AD%E5%A4%AE%E5%A4%84%E7%90%86%E5%99%A8 class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">第三章 中央处理器</div></a><a href=/posts/46678564/#%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E5%AD%98%E5%82%A8%E5%AD%90%E7%B3%BB%E7%BB%9F class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">第四章 存储子系统</div></a><a href=/posts/46678564/#%E7%AC%AC%E4%BA%94%E7%AB%A0-io%E7%B3%BB%E7%BB%9F class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">第五章 I/O系统</div></a><a href=/posts/46678564/#%E5%BE%AE%E5%9E%8B%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%8E%9F%E7%90%86%E4%B8%8E%E6%8E%A5%E5%8F%A3%E6%8A%80%E6%9C%AF%E9%87%8D%E8%A6%81%E7%9F%A5%E8%AF%86%E7%82%B9 class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold bg-[var(--toc-badge-bg)] text-[var(--btn-content)]" style="margin-left: 0rem">2</div><div class="transition text-sm text-50">《微型计算机原理与接口技术》重要知识点</div></a><a href=/posts/46678564/#%E7%AC%AC%E4%B8%80%E7%AB%A0--%E5%BE%AE%E5%A4%84%E7%90%86%E5%99%A8%E4%B8%8E%E6%80%BB%E7%BA%BF class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">第一章  微处理器与总线</div></a><a href=/posts/46678564/#%E7%AC%AC%E4%BA%8C%E7%AB%A0-80868088%E6%8C%87%E4%BB%A4%E7%B3%BB%E7%BB%9F class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">第二章 8086/8088指令系统</div></a><a href=/posts/46678564/page/2/#%E7%AC%AC%E4%B8%89%E7%AB%A0-%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1 class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">第三章 汇编语言程序设计</div></a><a href=/posts/46678564/page/2/#%E7%AC%AC%E5%9B%9B%E7%AB%A0--%E8%BE%93%E5%85%A5%E8%BE%93%E5%87%BA%E5%92%8C%E4%B8%AD%E6%96%AD%E6%8A%80%E6%9C%AF class="px-2 flex gap-2 relative transition w-full min-h-9 rounded-xl hover:bg-[var(--toc-btn-hover)] active:bg-[var(--toc-btn-active)] py-2"><div class="transition w-5 h-5 shrink-0 rounded-lg text-xs flex items-center justify-center font-bold" style="margin-left: 1rem"><div class="transition w-2 h-2 rounded-[0.1875rem] bg-[var(--toc-badge-bg)]"></div></div><div class="transition text-sm text-50">第四章  输入输出和中断技术</div></a><div id=active-indicator style="opacity: 0" class="-z-10 absolute bg-[var(--toc-btn-hover)] left-0 right-0 rounded-xl transition-all group-hover:bg-transparent border-2 border-[var(--toc-btn-hover)] group-hover:border-[var(--toc-btn-active)] border-dashed"></div></table-of-contents><script type=module src=/_astro/TOC.astro_astro_type_script_index_0_lang.BxWC-0qw.js></script> <div class="h-8 w-full"></div> </div> </div> </div> <!-- #toc needs to exist for Swup to work normally -->  </div> </div>  <iframe id=live2d srcdoc="<!doctype html><meta charset=&quot;utf-8&quot;><script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('message', (event) => {
+        const data = event.data;
+        if (event.source !== parent || data?.type !== 'live2d:mouse') return;
+        if (!['mousemove', 'mousedown', 'mouseup', 'mouseleave'].includes(data.eventType)) return;
+        if (!Number.isFinite(data.clientX) || !Number.isFinite(data.clientY)) return;
+        const target = data.eventType === 'mouseleave' ? document : window;
+        target.dispatchEvent(new MouseEvent(data.eventType, {
+            clientX: data.clientX,
+            clientY: data.clientY,
+            button: data.button,
+            buttons: data.buttons,
+        }));
+    });
+    const script = document.createElement('script');
+    script.src = '/live2d/L2Dwidget.min.js';
+    script.onload = () => window.L2Dwidget.init({
+        model: { jsonPath: '/live2d/wanko/wanko.model.json' },
+        display: { position: 'left', width: innerWidth, height: innerHeight },
+        mobile: { show: true },
+        log: false,
+    });
+    document.head.append(script);
+}
+</script>" title=Live2D sandbox="allow-scripts allow-same-origin" aria-hidden=true tabindex=-1 class="pointer-events-none fixed bottom-0 left-0 z-[35] h-[290px] w-40 border-0 motion-reduce:hidden max-lg:absolute max-lg:bottom-auto max-lg:top-0 max-lg:h-[174px] max-lg:w-24"></iframe> <script type=module>const t=document.querySelector("#live2d"),s=matchMedia("(prefers-reduced-motion: reduce)");function n(e){if(!t||s.matches||!t.getClientRects().length)return;const o=t.getBoundingClientRect();t.contentWindow?.postMessage({type:"live2d:mouse",eventType:e.type,clientX:e.clientX-o.left,clientY:e.clientY-o.top,button:e.button,buttons:e.buttons},"*")}if(t&&!t.hasAttribute("data-mouse-events-bound")){t.dataset.mouseEventsBound="";for(const e of["mousemove","mousedown","mouseup"])window.addEventListener(e,n,{passive:!0});document.addEventListener("mouseleave",n)}</script> <!-- increase the page height during page transition to prevent the scrolling animation from jumping --> <div id=page-height-extend class="hidden h-[300vh]" data-astro-cid-sckkx6r4="" style="--bannerOffset: 15vh;--banner-height-home: 100dvh;--banner-height-expanded: 65vh;--banner-height: 35vh;--configHue: 240;--page-width: 1355px;"></div>  <script type=module src=/_astro/Layout.astro_astro_type_script_index_0_lang.Cy6-s6E-.js></script> <script type=module src=/_astro/Layout.astro_astro_type_script_index_1_lang.C9pC6TM-.js></script></body></html>

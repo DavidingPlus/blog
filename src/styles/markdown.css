@@ -171,7 +171,7 @@
 }
 #article-pagination [aria-disabled] { opacity: 0.35; }
 #article-pagination:is([data-selector-open], [data-progress-open]) { z-index: 30; }
-#article-pagination .article-page-selector {
+#article-pagination :is(.article-page-selector, .article-page-status) {
     display: inline-flex;
     align-items: center;
     justify-content: center;

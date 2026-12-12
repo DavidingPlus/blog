@@ -21,7 +21,9 @@ test("every post uses the same page format, including short and empty posts", ()
         assert.equal(result.manifest.pages.length, 1);
         assert.equal(result.fragments.size, 0);
         assert.match(result.html, /全文阅读进度/);
-        assert.doesNotMatch(result.html, /当前页阅读进度|article-page-controls/);
+        assert.match(result.html, /第 1 \/ 1 页/);
+        assert.equal((result.html.match(/aria-disabled="true"/g) || []).length, 2);
+        assert.doesNotMatch(result.html, /当前页阅读进度|article-page-grid/);
         assert.equal(splitArticle(result.html), null);
     }
 });

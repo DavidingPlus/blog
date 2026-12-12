@@ -152,13 +152,13 @@ export function prepareArticle(source) {
         const selector = chunks.length > 1
             ? `<button type="button" class="article-page-selector" aria-expanded="false" aria-controls="article-page-grid" aria-label="${status}，选择页码">${status}<span class="article-page-chevron" aria-hidden="true"></span></button>` +
               `<div id="article-page-grid" class="article-page-grid" aria-label="选择文章页码" inert>${pages.map((url, page) => `<a href="${url}" aria-label="第 ${page + 1} 页"${page === index ? ' aria-current="page"' : ""}>${page + 1}</a>`).join("")}</div>`
-            : "";
+            : `<span class="article-page-status">${status}</span>`;
         const meter = (kind, label) => `<div class="reading-progress-row"><span>${label}</span><span data-progress-value="${kind}">0.0%</span><span class="reading-progress-track"><span data-progress-bar="${kind}"></span></span></div>`;
         const progress = `<button type="button" class="reading-progress-trigger" aria-label="阅读进度详情" aria-expanded="false" aria-controls="reading-progress-panel"><span class="reading-progress-track"><span data-progress-bar="total"></span></span><span data-progress-value="total">0.0%</span></button>` +
             `<div id="reading-progress-panel" class="reading-progress-panel" inert>${meter("total", "全文阅读进度")}${chunks.length > 1 ? meter("page", "当前页阅读进度") : ""}</div>`;
         const wrapper = `<div id="article-page" class="transition-swup-fade" data-article-base="${pageUrl.pathname}" data-article-index="${index}" data-article-start="${start}" data-article-end="${end}" tabindex="-1">` +
             startTag.slice(0, -1) + ` data-article-fragments="${chunks.length}"><div data-article-part="${index}">${chunk}</div></div>` +
-            `<nav id="article-pagination" aria-label="文章阅读与分页" data-pagefind-ignore>${chunks.length > 1 ? `<div class="article-page-controls">${link(-1, "‹ 上一页", "prev")}${selector}${link(1, "下一页 ›", "next")}</div>` : ""}${progress}</nav>` +
+            `<nav id="article-pagination" aria-label="文章阅读与分页" data-pagefind-ignore><div class="article-page-controls">${link(-1, "‹ 上一页", "prev")}${selector}${link(1, "下一页 ›", "next")}</div>${progress}</nav>` +
             (index === chunks.length - 1 ? completion : "") +
             `<script id="article-manifest" type="application/json" data-swup-ignore-script>${manifestJson}</script></div>`;
         const page = parse(wrapper).childNodes.find(node => node.tagName === "html").childNodes.find(node => node.tagName === "body").childNodes[0];

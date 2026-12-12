@@ -1,99 +1,80 @@
-# 🍥Fuwari  
-![Node.js >= 20](https://img.shields.io/badge/node.js-%3E%3D20-brightgreen) 
-![pnpm >= 9](https://img.shields.io/badge/pnpm-%3E%3D9-blue) 
-[![DeepWiki](https://img.shields.io/badge/DeepWiki-saicaca%2Ffuwari-blue.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK/AIi+QuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06/uv1saEDv4O3n3dV60RfP947Mm9/SQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH//PB8mnKqScAhsD0kYP3j/Yt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY/56ebRWeraTjMt/00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ+fXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB/imwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE+gO0SsWmPiXB+jikdf6SizrT5qKasx5j8ABbHpFTx+vFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa+Ax283gghmj+vj7feE2KBBRMW3FzOpLOADl0Isb5587h/U4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5/XFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb/vA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU+3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26/HfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr/FGaKiG+T+v+TQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r/cKaoqr+27/XcrS5UwSMbQAAAABJRU5ErkJggg==)](https://deepwiki.com/saicaca/fuwari)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari.svg?type=shield&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari?ref=badge_shield&issueType=license)
+# DavidingPlus's Blog
 
-A static blog template built with [Astro](https://astro.build).
+这是 [DavidingPlus 的个人博客](https://blog.davidingplus.cn/)源码，基于 [Fuwari](https://github.com/saicaca/fuwari) 改造，使用 Astro 构建。项目包含博客内容及针对本站的主题、页面和构建配置。
 
-[**🖥️ Live Demo (Vercel)**](https://fuwari.vercel.app)
+## 功能
 
-![Preview Image](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+- 响应式布局、明暗模式、主题配色和页面过渡。
+- 文章归档、分类、目录、阅读进度，以及基于 Pagefind 的全文搜索。
+- Markdown 扩展：代码高亮、数学公式、Mermaid 图表、提示块和 GitHub 仓库卡片。
+- 长文章按页面拆分，支持目录和正文锚点跳转；搜索仍索引完整文章。
+- 友链、相册、关于页面、RSS 和 sitemap，以及基于 utterances 的文章评论。
 
-🌏 README in
-[**中文**](https://github.com/saicaca/fuwari/blob/main/docs/README.zh-CN.md) /
-[**日本語**](https://github.com/saicaca/fuwari/blob/main/docs/README.ja.md) /
-[**한국어**](https://github.com/saicaca/fuwari/blob/main/docs/README.ko.md) /
-[**Español**](https://github.com/saicaca/fuwari/blob/main/docs/README.es.md) /
-[**ไทย**](https://github.com/saicaca/fuwari/blob/main/docs/README.th.md) /
-[**Tiếng Việt**](https://github.com/saicaca/fuwari/blob/main/docs/README.vi.md) /
-[**Bahasa Indonesia**](https://github.com/saicaca/fuwari/blob/main/docs/README.id.md) (Provided by the community and may not always be up-to-date)
+## 本地开发
 
-## ✨ Features
+项目使用 pnpm，`package.json` 指定的版本为 9.14.4；GitHub Actions 使用 Node.js 22。
 
-- [x] Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com)
-- [x] Smooth animations and page transitions
-- [x] Light / dark mode
-- [x] Customizable theme colors & banner
-- [x] Responsive design
-- [x] Search functionality with [Pagefind](https://pagefind.app/)
-- [x] [Markdown extended features](https://github.com/saicaca/fuwari?tab=readme-ov-file#-markdown-extended-syntax)
-- [x] Table of contents
-- [x] RSS feed
-
-## 🚀 Getting Started
-
-1. Create your blog repository:
-    - [Generate a new repository](https://github.com/saicaca/fuwari/generate) from this template or fork this repository.
-    - Or run one of the following commands:
-       ```sh
-       npm create fuwari@latest
-       yarn create fuwari
-       pnpm create fuwari@latest
-       bun create fuwari@latest
-       deno run -A npm:create-fuwari@latest
-       ```
-2. To edit your blog locally, clone your repository, run `pnpm install` to install dependencies.
-    - Install [pnpm](https://pnpm.io) `npm install -g pnpm` if you haven't.
-3. Edit the config file `src/config.ts` to customize your blog.
-4. Run `pnpm new-post <filename>` to create a new post and edit it in `src/content/posts/`. The script generates a CRC-32 hexadecimal slug from the title, which determines the post URL; keep it unchanged to preserve the URL.
-5. Deploy your blog to Vercel, Netlify, GitHub Pages, etc. following [the guides](https://docs.astro.build/en/guides/deploy/). You need to edit the site configuration in `astro.config.mjs` before deployment.
-
-## 📝 Frontmatter of Posts
-
-```yaml
----
-title: "My First Blog Post"
-slug: "7b4288a9"
-published: 2023-09-09 12:00:00
-updated: 2023-09-09 12:00:00
-category: ""
-draft: false
-lang: zh_CN
----
-
-<meta name="referrer" content="no-referrer"/>
+```bash
+pnpm install
+pnpm dev
 ```
 
-## 🧩 Markdown Extended Syntax
+启动后访问终端输出的地址，默认为 `http://localhost:4321/`。开发环境中的搜索使用示例结果；要体验实际搜索，请先构建再预览：
 
-In addition to Astro's default support for [GitHub Flavored Markdown](https://github.github.com/gfm/), several extra Markdown features are included:
+```bash
+pnpm build
+pnpm preview
+```
 
-- Admonitions ([Preview and Usage](https://fuwari.vercel.app/posts/markdown-extended/#admonitions))
-- GitHub repository cards ([Preview and Usage](https://fuwari.vercel.app/posts/markdown-extended/#github-repository-cards))
-- Enhanced code blocks with Expressive Code ([Preview](https://fuwari.vercel.app/posts/expressive-code/) / [Docs](https://expressive-code.com/))
+| 命令 | 用途 |
+| --- | --- |
+| `pnpm dev` | 启动本地开发服务器 |
+| `pnpm build` | 构建站点至 `dist/`，生成搜索索引并处理文章分页和输出压缩 |
+| `pnpm preview` | 预览构建结果 |
+| `pnpm check` | 运行 Astro 检查 |
+| `pnpm test` | 运行项目测试 |
+| `pnpm new-post <文件名>` | 创建文章 |
 
-## ⚡ Commands
+## 写作与配置
 
-All commands are run from the root of the project, from a terminal:
+文章位于 `src/content/posts/`，支持按目录组织。创建文章时，文件名参数会用于标题并生成 CRC-32 十六进制 `slug`；文章链接依赖该值，发布后应保持不变。
 
-| Command                    | Action                                              |
-|:---------------------------|:----------------------------------------------------|
-| `pnpm install`             | Installs dependencies                               |
-| `pnpm dev`                 | Starts local dev server at `localhost:4321`         |
-| `pnpm build`               | Build your production site to `./dist/`             |
-| `pnpm preview`             | Preview your build locally, before deploying        |
-| `pnpm check`               | Run checks for errors in your code                  |
-| `pnpm new-post <filename>` | Create a new post                                   |
-| `pnpm astro ...`           | Run CLI commands like `astro add`, `astro check`    |
-| `pnpm astro --help`        | Get help using the Astro CLI                        |
+```bash
+pnpm new-post "文章标题"
+```
 
-## ✏️ Contributing
+生成的文章包含 `title`、`slug`、`published`、`updated`、`category`、`draft` 和 `lang` 等 frontmatter。文章字段定义见 [`src/content/config.ts`](src/content/config.ts)，长文章分页机制见 [`docs/article-pagination.md`](docs/article-pagination.md)。
 
-Check out the [Contributing Guide](https://github.com/saicaca/fuwari/blob/main/CONTRIBUTING.md) for details on how to contribute to this project.
+主要配置和内容入口：
 
-## 📄 License
+- [`src/config.ts`](src/config.ts)：站点信息、导航、个人资料、主题、页脚和文章许可展示。
+- [`astro.config.mjs`](astro.config.mjs)：站点地址、基础路径、Markdown 插件和构建集成；部署到其他地址时需按实际情况调整。
+- [`src/data/`](src/data/)：友链和相册数据；[`src/content/spec/`](src/content/spec/)：关于等独立页面内容。
+- [`public/`](public/)：站点图片等静态资源。
 
-This project is licensed under the MIT License.
+评论仓库和文章标题映射目前针对本站配置，分别见 [`src/utils/comments.ts`](src/utils/comments.ts) 和 [`src/components/misc/Comments.astro`](src/components/misc/Comments.astro)。复用本项目时需根据自己的 utterances 仓库和评论迁移需求调整。
 
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari.svg?type=large&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari?ref=badge_large&issueType=license)
+## 部署
+
+运行 `pnpm build` 后可将 `dist/` 部署到静态托管服务。仓库的 [GitHub Actions 工作流](.github/workflows/build.yml)会检查、构建并上传产物；指定条件下还会部署到 `gh-pages-deprecated` 分支，该步骤需要配置 `PERSONAL_ACCESS_TOKEN`。
+
+## 致谢与许可
+
+感谢 [saicaca/Fuwari](https://github.com/saicaca/fuwari) 提供原主题，原项目说明保留在 [`FUWARI.md`](FUWARI.md)。项目代码遵循 [MIT License](LICENSE)；文章页面展示的内容许可配置见 [`src/config.ts`](src/config.ts)。
+
+## TODO LIST
+
+1. Linux 下 gcc 对 map 和 unordered_map 底层的红黑树和哈希表的实现部分细节的总结。
+
+2. gitalk 和 utterances 的博客评论系统的使用和对比的文章。
+
+3. 博客图床的对比以及 Cloudflare R2 对象存储的使用步骤的文章。
+
+4. 解决 LarkSDK 依赖 Conan 包下载慢的问题的文章，详见 DavidingPlus/larksdk-dep-cairo#1。
+
+5. Linux 编译内核，同时解决根文件系统 / 和 /boot 分区空间不足的问题。其中根文件系统 / 手动扩充，/boot 分区专门新开一个虚拟硬盘建立分区存储。后续安装新内核后如何删除老内核以及如何修改 bios 通过新硬盘启动 grub 引导菜单。这部分的内容总结成一篇文章。
+
+6. 搭建 Frp + STcp + Windows 远程桌面连接的流程的文章，参考 https://www.cnblogs.com/drcode/p/18455476/panel-frps-reverse-proxy-https 和 https://www.bilibili.com/video/BV1hZtme2Esu/。
+
+7. 使用 1Panel 自动续签 Https 证书的文章，参考 https://hin.cool/posts/sslfor1panel.html。
+

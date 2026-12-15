@@ -111,7 +111,11 @@ try {
         const previous = manifest.pages[index - 1];
         await page.locator("#article-pagination a[rel=prev]").click();
         await ready(page, previous);
-        await page.waitForFunction(() => window.scrollY === 0);
+        await page.waitForFunction(() => Math.abs(document.querySelector('.markdown-content[data-article-fragments]').getBoundingClientRect().bottom - innerHeight + 40) < 10);
+        const beforeCommentResize = await page.evaluate(() => document.querySelector('.markdown-content[data-article-fragments]').getBoundingClientRect().bottom);
+        await page.evaluate(() => { const comments = document.getElementById('comments'); if (comments) comments.style.height = '1200px'; });
+        await page.waitForTimeout(200);
+        assert.ok(Math.abs(await page.evaluate(() => document.querySelector('.markdown-content[data-article-fragments]').getBoundingClientRect().bottom) - beforeCommentResize) < 10, 'Late comment sizing must not move the body end');
         await page.locator("#article-pagination a[rel=next]").click();
         await ready(page, target);
         await page.waitForFunction(() => window.scrollY === 0);

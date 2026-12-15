@@ -109,6 +109,36 @@ export function followArticleAnchor(hash: string, animated = false) {
 	else start();
 }
 
+// Keep the end of the body visible as images or the comment frame finish loading.
+function followArticleEnd() {
+    const article = document.querySelector<HTMLElement>(".markdown-content[data-article-fragments]");
+    if (!article) return;
+    stopAnchorNavigation();
+    resetAnchorSpace();
+    const controller = new AbortController();
+    anchorController = controller;
+    let frame = 0;
+    const align = () => {
+        frame = 0;
+        if (!article.isConnected) { controller.abort(); return; }
+        const top = scrollY + article.getBoundingClientRect().bottom - innerHeight + 40;
+        window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    };
+    const schedule = () => {
+        if (!controller.signal.aborted && !frame) frame = requestAnimationFrame(align);
+    };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(article);
+    observer.observe(document.documentElement);
+    controller.signal.addEventListener("abort", () => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+    }, { once: true });
+    window.addEventListener("resize", schedule, { signal: controller.signal });
+    void document.fonts.ready.then(schedule);
+    schedule();
+}
+
 
 for (const event of ["wheel", "touchmove", "pointerdown"]) {
     window.addEventListener(event, stopAnchorNavigation, { passive: true });
@@ -230,6 +260,9 @@ function setupPageSelector() {
 function setupArticlePagination() {
     setupPageSelector();
     const swup = window.swup;
+    swup.hooks.on("content:scroll", (visit: ArticleVisit & { trigger: { el?: Element }; history: { popstate: boolean } }) => {
+        if (!visit.history.popstate && visit.trigger.el?.closest('#article-pagination a[rel="prev"]')) followArticleEnd();
+    });
     const preloader = swup.findPlugin("SwupPreloadPlugin");
     if (preloader) {
         const shouldPreload = preloader.shouldPreload.bind(preloader);

@@ -21,15 +21,17 @@ import { AdmonitionComponent } from "./src/plugins/rehype-component-admonition.m
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { rehypeExcerpt } from "./src/plugins/rehype-excerpt.js";
+import { rehypeExternalLinks } from "./src/plugins/rehype-external-links.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.mjs";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 import { articleFragments } from "./scripts/article-fragments-integration.mjs";
 const articleSitemapPages = [];
+const site = "https://blog.davidingplus.cn/";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://blog.davidingplus.cn/",
+	site,
 	base: "/",
 	trailingSlash: "always",
 	// The development inspector adds synchronous work during Swup updates.
@@ -147,6 +149,7 @@ export default defineConfig({
 			parseDirectiveNode,
 		],
 		rehypePlugins: [
+			[rehypeExternalLinks, { site }],
 			[rehypeKatex, { strict: false }],
 			rehypeSlug,
 			[

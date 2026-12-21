@@ -7,14 +7,31 @@ const copyrightYears =
 	footerConfig.since === currentYear
 		? `${currentYear}`
 		: `${footerConfig.since}–${currentYear}`;
+const beian = footerConfig.beian?.trim();
+const policeBeian = footerConfig.policeBeian?.trim();
+const policeBeianCode = footerConfig.policeBeianCode?.trim();
+const policeBeianUrl = policeBeian && policeBeianCode
+	? `https://beian.mps.gov.cn/#/query/webSearch?code=${encodeURIComponent(policeBeianCode)}`
+	: "";
 ---
 
 <footer class="mb-8 mt-6 rounded-[var(--radius-large)] bg-cover bg-center px-4 py-8 text-center text-sm leading-7 text-white"
     style={{ backgroundImage: `linear-gradient(rgb(0 0 0 / 30%), rgb(0 0 0 / 30%)), url('${footerConfig.image.startsWith("/") ? url(footerConfig.image) : footerConfig.image}')` }}>
     <div>
-        &copy; {copyrightYears} <span aria-hidden="true" class="text-red-400">♥</span> {profileConfig.name}<br>
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{footerConfig.beian}</a>
+        &copy; {copyrightYears} <span aria-hidden="true" class="text-red-400">♥</span> {profileConfig.name}
     </div>
+    {(beian || policeBeianUrl) && (
+        <div class="beian-links flex flex-col items-center [overflow-wrap:anywhere]">
+            {beian && <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{beian}</a>}
+            {beian && policeBeianUrl && <span class="beian-separator h-3 w-px shrink-0 bg-white/30" aria-hidden="true"></span>}
+            {policeBeianUrl && (
+                <a class="inline-flex min-w-0 items-center gap-[4px]" href={policeBeianUrl} target="_blank" rel="noopener noreferrer">
+                    <img class="shrink-0" src={url("/assets/mps.png")} width="16" height="16" alt="" />
+                    <span>{policeBeian}</span>
+                </a>
+            )}
+        </div>
+    )}
     <div>
         Powered by <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> &
         <a href="https://github.com/saicaca/fuwari" target="_blank" rel="noopener noreferrer">Fuwari</a>
@@ -44,7 +61,15 @@ const copyrightYears =
 </script>
 
 <style>
-    footer { text-shadow: 0 1px 3px rgb(0 0 0 / 70%); }
+    footer {
+        container-type: inline-size;
+        text-shadow: 0 1px 3px rgb(0 0 0 / 70%);
+    }
+    .beian-separator { display: none; }
+    @container (min-width: 25rem) {
+        .beian-links { flex-direction: row; justify-content: center; gap: 0.5rem; }
+        .beian-separator { display: block; }
+    }
     a { text-decoration: underline; text-underline-offset: 0.2em; }
     a:hover { text-decoration-thickness: 2px; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

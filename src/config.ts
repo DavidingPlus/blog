@@ -42,10 +42,18 @@ export const siteConfig: SiteConfig = {
 	],
 };
 
-export const footerConfig = {
+export const footerConfig: {
+	since: number;
+	image: string;
+	beian?: string;
+	policeBeian?: string;
+	policeBeianCode?: string;
+} = {
 	since: 2023,
 	image: "/images/home/bottom.webp",
-	beian: "蜀 ICP 备 2024088070 号",
+	beian: "蜀ICP备2024088070号",
+	policeBeian: "川公网安备51019002011222号",
+	policeBeianCode: "51019002011222",
 };
 
 export const navBarConfig: NavBarConfig = {
